@@ -1,0 +1,1036 @@
+{
+  "origin": "MUC",
+  "destination": "GRU",
+  "window_start": "2027-01-10",
+  "window_end": "2027-01-20",
+  "observed_at": "2026-11-17T19:24:24.831050Z",
+  "day_prices": [
+    {
+      "departure_date": "2027-01-10",
+      "price": 781.0,
+      "currency": "USD",
+      "price_status": "unverified"
+    },
+    {
+      "departure_date": "2027-01-11",
+      "price": 781.0,
+      "currency": "USD",
+      "price_status": "unverified"
+    },
+    {
+      "departure_date": "2027-01-12",
+      "price": 781.0,
+      "currency": "USD",
+      "price_status": "unverified"
+    },
+    {
+      "departure_date": "2027-01-13",
+      "price": 645.0,
+      "currency": "USD",
+      "price_status": "unverified"
+    },
+    {
+      "departure_date": "2027-01-14",
+      "price": 645.0,
+      "currency": "USD",
+      "price_status": "unverified"
+    },
+    {
+      "departure_date": "2027-01-15",
+      "price": 645.0,
+      "currency": "USD",
+      "price_status": "unverified"
+    },
+    {
+      "departure_date": "2027-01-16",
+      "price": 645.0,
+      "currency": "USD",
+      "price_status": "unverified"
+    },
+    {
+      "departure_date": "2027-01-17",
+      "price": 645.0,
+      "currency": "USD",
+      "price_status": "unverified"
+    },
+    {
+      "departure_date": "2027-01-18",
+      "price": 645.0,
+      "currency": "USD",
+      "price_status": "unverified"
+    },
+    {
+      "departure_date": "2027-01-19",
+      "price": 645.0,
+      "currency": "USD",
+      "price_status": "unverified"
+    },
+    {
+      "departure_date": "2027-01-20",
+      "price": 611.0,
+      "currency": "USD",
+      "price_status": "unverified"
+    }
+  ],
+  "offers": [
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "66f5a43a70374ecd9d3acd5785af1876",
+      "price": 611.0,
+      "currency": "USD",
+      "carrier": "Royal Air Maroc",
+      "stops": 1,
+      "duration_minutes": 1990,
+      "departs_local": "2027-01-20T17:15:00",
+      "arrives_local": "2027-01-21T22:25:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "AT",
+          "flight_number": "823",
+          "operating_carrier_name": "Royal Air Maroc",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T17:15:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T16:15:00Z",
+          "arrival_airport": "CMN",
+          "arrival_time_local": "2027-01-20T19:50:00",
+          "arrival_timezone": "Africa/Casablanca",
+          "arrival_time_utc": "2027-01-20T19:50:00Z",
+          "duration_minutes": 215,
+          "aircraft": "Boeing 737MAX 8 Passenger"
+        },
+        {
+          "marketing_carrier_code": "AT",
+          "flight_number": "215",
+          "operating_carrier_name": "Royal Air Maroc",
+          "departure_airport": "CMN",
+          "departure_time_local": "2027-01-21T15:35:00",
+          "departure_timezone": "Africa/Casablanca",
+          "departure_time_utc": "2027-01-21T15:35:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-21T22:25:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-22T01:25:00Z",
+          "duration_minutes": 590,
+          "aircraft": "Boeing 787"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "5786389142d748589fd597079bc68923",
+      "price": 645.0,
+      "currency": "USD",
+      "carrier": "Tap Air Portugal",
+      "stops": 1,
+      "duration_minutes": 1070,
+      "departs_local": "2027-01-20T06:05:00",
+      "arrives_local": "2027-01-20T19:55:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "TP",
+          "flight_number": "557",
+          "operating_carrier_name": "Tap Air Portugal",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T06:05:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T05:05:00Z",
+          "arrival_airport": "LIS",
+          "arrival_time_local": "2027-01-20T08:30:00",
+          "arrival_timezone": "Europe/Lisbon",
+          "arrival_time_utc": "2027-01-20T08:30:00Z",
+          "duration_minutes": 205,
+          "aircraft": "Airbus A320neo"
+        },
+        {
+          "marketing_carrier_code": "TP",
+          "flight_number": "89",
+          "operating_carrier_name": "Tap Air Portugal",
+          "departure_airport": "LIS",
+          "departure_time_local": "2027-01-20T12:20:00",
+          "departure_timezone": "Europe/Lisbon",
+          "departure_time_utc": "2027-01-20T12:20:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-20T19:55:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-20T22:55:00Z",
+          "duration_minutes": 635,
+          "aircraft": "Airbus A330-900neo"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "2038937159f64d13aa3fa1ba0706644b",
+      "price": 645.0,
+      "currency": "USD",
+      "carrier": "Tap Air Portugal",
+      "stops": 1,
+      "duration_minutes": 1825,
+      "departs_local": "2027-01-20T17:30:00",
+      "arrives_local": "2027-01-21T19:55:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "TP",
+          "flight_number": "555",
+          "operating_carrier_name": "Tap Air Portugal",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T17:30:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T16:30:00Z",
+          "arrival_airport": "LIS",
+          "arrival_time_local": "2027-01-20T20:15:00",
+          "arrival_timezone": "Europe/Lisbon",
+          "arrival_time_utc": "2027-01-20T20:15:00Z",
+          "duration_minutes": 225,
+          "aircraft": "Airbus A321neo"
+        },
+        {
+          "marketing_carrier_code": "TP",
+          "flight_number": "89",
+          "operating_carrier_name": "Tap Air Portugal",
+          "departure_airport": "LIS",
+          "departure_time_local": "2027-01-21T12:30:00",
+          "departure_timezone": "Europe/Lisbon",
+          "departure_time_utc": "2027-01-21T12:30:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-21T19:55:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-21T22:55:00Z",
+          "duration_minutes": 625,
+          "aircraft": "Airbus A330-900neo"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "7a58080fcc234108828e2bc3bb26a89c",
+      "price": 705.0,
+      "currency": "USD",
+      "carrier": "Tap Air Portugal",
+      "stops": 1,
+      "duration_minutes": 1040,
+      "departs_local": "2027-01-20T17:30:00",
+      "arrives_local": "2027-01-21T06:50:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "TP",
+          "flight_number": "555",
+          "operating_carrier_name": "Tap Air Portugal",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T17:30:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T16:30:00Z",
+          "arrival_airport": "LIS",
+          "arrival_time_local": "2027-01-20T20:15:00",
+          "arrival_timezone": "Europe/Lisbon",
+          "arrival_time_utc": "2027-01-20T20:15:00Z",
+          "duration_minutes": 225,
+          "aircraft": "Airbus A321neo"
+        },
+        {
+          "marketing_carrier_code": "TP",
+          "flight_number": "87",
+          "operating_carrier_name": "Tap Air Portugal",
+          "departure_airport": "LIS",
+          "departure_time_local": "2027-01-20T23:25:00",
+          "departure_timezone": "Europe/Lisbon",
+          "departure_time_utc": "2027-01-20T23:25:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-21T06:50:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-21T09:50:00Z",
+          "duration_minutes": 625,
+          "aircraft": "Airbus A330-900neo"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "2a013be7c2ed49be8ce5242321d21adb",
+      "price": 781.0,
+      "currency": "USD",
+      "carrier": "Air Europa",
+      "stops": 1,
+      "duration_minutes": 935,
+      "departs_local": "2027-01-20T18:55:00",
+      "arrives_local": "2027-01-21T06:30:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "UX",
+          "flight_number": "1518",
+          "operating_carrier_name": "Air Europa",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T18:55:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T17:55:00Z",
+          "arrival_airport": "MAD",
+          "arrival_time_local": "2027-01-20T21:45:00",
+          "arrival_timezone": "Europe/Madrid",
+          "arrival_time_utc": "2027-01-20T20:45:00Z",
+          "duration_minutes": 170,
+          "aircraft": "Boeing 737MAX 8 Passenger"
+        },
+        {
+          "marketing_carrier_code": "UX",
+          "flight_number": "57",
+          "operating_carrier_name": "Air Europa",
+          "departure_airport": "MAD",
+          "departure_time_local": "2027-01-20T23:55:00",
+          "departure_timezone": "Europe/Madrid",
+          "departure_time_utc": "2027-01-20T22:55:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-21T06:30:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-21T09:30:00Z",
+          "duration_minutes": 635,
+          "aircraft": "Boeing 787"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "04d6285fe3f545358c5d61f3fa3113a7",
+      "price": 795.0,
+      "currency": "USD",
+      "carrier": "Air France",
+      "stops": 1,
+      "duration_minutes": 920,
+      "departs_local": "2027-01-20T07:05:00",
+      "arrives_local": "2027-01-20T18:25:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "AF",
+          "flight_number": "1123",
+          "operating_carrier_name": "Air France",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T07:05:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T06:05:00Z",
+          "arrival_airport": "CDG",
+          "arrival_time_local": "2027-01-20T09:00:00",
+          "arrival_timezone": "Europe/Paris",
+          "arrival_time_utc": "2027-01-20T08:00:00Z",
+          "duration_minutes": 115,
+          "aircraft": "Airbus A220-300 Passenger"
+        },
+        {
+          "marketing_carrier_code": "AF",
+          "flight_number": "460",
+          "operating_carrier_name": "Air France",
+          "departure_airport": "CDG",
+          "departure_time_local": "2027-01-20T10:25:00",
+          "departure_timezone": "Europe/Paris",
+          "departure_time_utc": "2027-01-20T09:25:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-20T18:25:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-20T21:25:00Z",
+          "duration_minutes": 720,
+          "aircraft": "Airbus A350"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "b7b0e871666e42ab9d498c9c7fd1462d",
+      "price": 818.0,
+      "currency": "USD",
+      "carrier": "KLM",
+      "stops": 1,
+      "duration_minutes": 950,
+      "departs_local": "2027-01-20T07:00:00",
+      "arrives_local": "2027-01-20T18:50:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "KL",
+          "flight_number": "1848",
+          "operating_carrier_name": "KLM",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T07:00:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T06:00:00Z",
+          "arrival_airport": "AMS",
+          "arrival_time_local": "2027-01-20T08:45:00",
+          "arrival_timezone": "Europe/Amsterdam",
+          "arrival_time_utc": "2027-01-20T07:45:00Z",
+          "duration_minutes": 105,
+          "aircraft": "Boeing 737"
+        },
+        {
+          "marketing_carrier_code": "KL",
+          "flight_number": "791",
+          "operating_carrier_name": "KLM",
+          "departure_airport": "AMS",
+          "departure_time_local": "2027-01-20T10:45:00",
+          "departure_timezone": "Europe/Amsterdam",
+          "departure_time_utc": "2027-01-20T09:45:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-20T18:50:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-20T21:50:00Z",
+          "duration_minutes": 725,
+          "aircraft": "Boeing 777"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "a92a9ea27d0742af92362d8331670bf2",
+      "price": 917.0,
+      "currency": "USD",
+      "carrier": "Iberia",
+      "stops": 1,
+      "duration_minutes": 930,
+      "departs_local": "2027-01-20T19:35:00",
+      "arrives_local": "2027-01-21T07:05:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "IB",
+          "flight_number": "1314",
+          "operating_carrier_name": "Iberia",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T19:35:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T18:35:00Z",
+          "arrival_airport": "MAD",
+          "arrival_time_local": "2027-01-20T22:25:00",
+          "arrival_timezone": "Europe/Madrid",
+          "arrival_time_utc": "2027-01-20T21:25:00Z",
+          "duration_minutes": 170,
+          "aircraft": "Canadair RJ 1000"
+        },
+        {
+          "marketing_carrier_code": "IB",
+          "flight_number": "267",
+          "operating_carrier_name": "Iberia",
+          "departure_airport": "MAD",
+          "departure_time_local": "2027-01-20T23:55:00",
+          "departure_timezone": "Europe/Madrid",
+          "departure_time_utc": "2027-01-20T22:55:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-21T07:05:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-21T10:05:00Z",
+          "duration_minutes": 670,
+          "aircraft": "Airbus A330"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "c04c47e37e0b4284aa5a1bf875c2a783",
+      "price": 917.0,
+      "currency": "USD",
+      "carrier": "Iberia",
+      "stops": 1,
+      "duration_minutes": 945,
+      "departs_local": "2027-01-20T07:15:00",
+      "arrives_local": "2027-01-20T19:00:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "IB",
+          "flight_number": "1316",
+          "operating_carrier_name": "Iberia",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T07:15:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T06:15:00Z",
+          "arrival_airport": "MAD",
+          "arrival_time_local": "2027-01-20T10:05:00",
+          "arrival_timezone": "Europe/Madrid",
+          "arrival_time_utc": "2027-01-20T09:05:00Z",
+          "duration_minutes": 170,
+          "aircraft": "Canadair RJ 1000"
+        },
+        {
+          "marketing_carrier_code": "IB",
+          "flight_number": "271",
+          "operating_carrier_name": "Iberia",
+          "departure_airport": "MAD",
+          "departure_time_local": "2027-01-20T11:50:00",
+          "departure_timezone": "Europe/Madrid",
+          "departure_time_utc": "2027-01-20T10:50:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-20T19:00:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-20T22:00:00Z",
+          "duration_minutes": 670,
+          "aircraft": "Airbus A330"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "e116678174444f72ba4269d7aa8b0f2e",
+      "price": 1287.0,
+      "currency": "USD",
+      "carrier": "Lufthansa",
+      "stops": 1,
+      "duration_minutes": 850,
+      "departs_local": "2027-01-20T20:30:00",
+      "arrives_local": "2027-01-21T06:40:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "LH",
+          "flight_number": "2374",
+          "operating_carrier_name": "Lufthansa",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T20:30:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T19:30:00Z",
+          "arrival_airport": "ZRH",
+          "arrival_time_local": "2027-01-20T21:25:00",
+          "arrival_timezone": "Europe/Zurich",
+          "arrival_time_utc": "2027-01-20T20:25:00Z",
+          "duration_minutes": 55,
+          "aircraft": "Airbus A320"
+        },
+        {
+          "marketing_carrier_code": "LX",
+          "flight_number": "92",
+          "operating_carrier_name": "SWISS",
+          "departure_airport": "ZRH",
+          "departure_time_local": "2027-01-20T22:35:00",
+          "departure_timezone": "Europe/Zurich",
+          "departure_time_utc": "2027-01-20T21:35:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-21T06:40:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-21T09:40:00Z",
+          "duration_minutes": 725,
+          "aircraft": "Boeing 777"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "e9dd42c6574641a9b748efe0c3fa9748",
+      "price": 1290.0,
+      "currency": "USD",
+      "carrier": "Lufthansa",
+      "stops": 0,
+      "duration_minutes": 750,
+      "departs_local": "2027-01-20T11:45:00",
+      "arrives_local": "2027-01-20T20:15:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "LH",
+          "flight_number": "504",
+          "operating_carrier_name": "Lufthansa",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T11:45:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T10:45:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-20T20:15:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-20T23:15:00Z",
+          "duration_minutes": 750,
+          "aircraft": "Airbus A350"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-20",
+      "ignav_id": "e27c740bed6c441081ea18969b2942c1",
+      "price": 1606.0,
+      "currency": "USD",
+      "carrier": "Lufthansa",
+      "stops": 1,
+      "duration_minutes": 905,
+      "departs_local": "2027-01-20T18:00:00",
+      "arrives_local": "2027-01-21T05:05:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "LH",
+          "flight_number": "115",
+          "operating_carrier_name": "Lufthansa",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-20T18:00:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T17:00:00Z",
+          "arrival_airport": "FRA",
+          "arrival_time_local": "2027-01-20T19:00:00",
+          "arrival_timezone": "Europe/Berlin",
+          "arrival_time_utc": "2027-01-20T18:00:00Z",
+          "duration_minutes": 60,
+          "aircraft": "Airbus A320"
+        },
+        {
+          "marketing_carrier_code": "LA",
+          "flight_number": "8071",
+          "operating_carrier_name": "LATAM",
+          "departure_airport": "FRA",
+          "departure_time_local": "2027-01-20T20:50:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-20T19:50:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-21T05:05:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-21T08:05:00Z",
+          "duration_minutes": 735,
+          "aircraft": "Boeing 777"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-13",
+      "ignav_id": "abec52ab79da47aea0432a6cd01309dc",
+      "price": 645.0,
+      "currency": "USD",
+      "carrier": "Tap Air Portugal",
+      "stops": 1,
+      "duration_minutes": 1040,
+      "departs_local": "2027-01-13T17:30:00",
+      "arrives_local": "2027-01-14T06:50:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "TP",
+          "flight_number": "555",
+          "operating_carrier_name": "Tap Air Portugal",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-13T17:30:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-13T16:30:00Z",
+          "arrival_airport": "LIS",
+          "arrival_time_local": "2027-01-13T20:15:00",
+          "arrival_timezone": "Europe/Lisbon",
+          "arrival_time_utc": "2027-01-13T20:15:00Z",
+          "duration_minutes": 225,
+          "aircraft": "Airbus A321neo"
+        },
+        {
+          "marketing_carrier_code": "TP",
+          "flight_number": "87",
+          "operating_carrier_name": "Tap Air Portugal",
+          "departure_airport": "LIS",
+          "departure_time_local": "2027-01-13T23:25:00",
+          "departure_timezone": "Europe/Lisbon",
+          "departure_time_utc": "2027-01-13T23:25:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-14T06:50:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-14T09:50:00Z",
+          "duration_minutes": 625,
+          "aircraft": "Airbus A330-900neo"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-13",
+      "ignav_id": "3c72757f30a44c908b9d379dbf3eead5",
+      "price": 781.0,
+      "currency": "USD",
+      "carrier": "Air Europa",
+      "stops": 1,
+      "duration_minutes": 935,
+      "departs_local": "2027-01-13T18:55:00",
+      "arrives_local": "2027-01-14T06:30:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "UX",
+          "flight_number": "1518",
+          "operating_carrier_name": "Air Europa",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-13T18:55:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-13T17:55:00Z",
+          "arrival_airport": "MAD",
+          "arrival_time_local": "2027-01-13T21:45:00",
+          "arrival_timezone": "Europe/Madrid",
+          "arrival_time_utc": "2027-01-13T20:45:00Z",
+          "duration_minutes": 170,
+          "aircraft": "Boeing 737MAX 8 Passenger"
+        },
+        {
+          "marketing_carrier_code": "UX",
+          "flight_number": "57",
+          "operating_carrier_name": "Air Europa",
+          "departure_airport": "MAD",
+          "departure_time_local": "2027-01-13T23:55:00",
+          "departure_timezone": "Europe/Madrid",
+          "departure_time_utc": "2027-01-13T22:55:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-14T06:30:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-14T09:30:00Z",
+          "duration_minutes": 635,
+          "aircraft": "Boeing 787"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-13",
+      "ignav_id": "319253a502824272b84d6ee82c1281ea",
+      "price": 784.0,
+      "currency": "USD",
+      "carrier": "Tap Air Portugal",
+      "stops": 1,
+      "duration_minutes": 1070,
+      "departs_local": "2027-01-13T06:05:00",
+      "arrives_local": "2027-01-13T19:55:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "TP",
+          "flight_number": "557",
+          "operating_carrier_name": "Tap Air Portugal",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-13T06:05:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-13T05:05:00Z",
+          "arrival_airport": "LIS",
+          "arrival_time_local": "2027-01-13T08:30:00",
+          "arrival_timezone": "Europe/Lisbon",
+          "arrival_time_utc": "2027-01-13T08:30:00Z",
+          "duration_minutes": 205,
+          "aircraft": "Airbus A320neo"
+        },
+        {
+          "marketing_carrier_code": "TP",
+          "flight_number": "89",
+          "operating_carrier_name": "Tap Air Portugal",
+          "departure_airport": "LIS",
+          "departure_time_local": "2027-01-13T12:20:00",
+          "departure_timezone": "Europe/Lisbon",
+          "departure_time_utc": "2027-01-13T12:20:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-13T19:55:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-13T22:55:00Z",
+          "duration_minutes": 635,
+          "aircraft": "Airbus A330-900neo"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-13",
+      "ignav_id": "d015594ea5934ce0a8cdf53ef153e31a",
+      "price": 795.0,
+      "currency": "USD",
+      "carrier": "Royal Air Maroc",
+      "stops": 1,
+      "duration_minutes": 1990,
+      "departs_local": "2027-01-13T17:15:00",
+      "arrives_local": "2027-01-14T22:25:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "AT",
+          "flight_number": "823",
+          "operating_carrier_name": "Royal Air Maroc",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-13T17:15:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-13T16:15:00Z",
+          "arrival_airport": "CMN",
+          "arrival_time_local": "2027-01-13T19:50:00",
+          "arrival_timezone": "Africa/Casablanca",
+          "arrival_time_utc": "2027-01-13T19:50:00Z",
+          "duration_minutes": 215,
+          "aircraft": "Boeing 737MAX 8 Passenger"
+        },
+        {
+          "marketing_carrier_code": "AT",
+          "flight_number": "215",
+          "operating_carrier_name": "Royal Air Maroc",
+          "departure_airport": "CMN",
+          "departure_time_local": "2027-01-14T15:35:00",
+          "departure_timezone": "Africa/Casablanca",
+          "departure_time_utc": "2027-01-14T15:35:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-14T22:25:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-15T01:25:00Z",
+          "duration_minutes": 590,
+          "aircraft": "Boeing 787"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-13",
+      "ignav_id": "39107bfb3f204a01a35962dfd4080cc8",
+      "price": 818.0,
+      "currency": "USD",
+      "carrier": "KLM",
+      "stops": 1,
+      "duration_minutes": 950,
+      "departs_local": "2027-01-13T07:00:00",
+      "arrives_local": "2027-01-13T18:50:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "KL",
+          "flight_number": "1848",
+          "operating_carrier_name": "KLM",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-13T07:00:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-13T06:00:00Z",
+          "arrival_airport": "AMS",
+          "arrival_time_local": "2027-01-13T08:45:00",
+          "arrival_timezone": "Europe/Amsterdam",
+          "arrival_time_utc": "2027-01-13T07:45:00Z",
+          "duration_minutes": 105,
+          "aircraft": "Boeing 737"
+        },
+        {
+          "marketing_carrier_code": "KL",
+          "flight_number": "791",
+          "operating_carrier_name": "KLM",
+          "departure_airport": "AMS",
+          "departure_time_local": "2027-01-13T10:45:00",
+          "departure_timezone": "Europe/Amsterdam",
+          "departure_time_utc": "2027-01-13T09:45:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-13T18:50:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-13T21:50:00Z",
+          "duration_minutes": 725,
+          "aircraft": "Boeing 777"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-13",
+      "ignav_id": "cea637abf36940c0b43ef6113970da8a",
+      "price": 834.0,
+      "currency": "USD",
+      "carrier": "Air France",
+      "stops": 1,
+      "duration_minutes": 920,
+      "departs_local": "2027-01-13T07:05:00",
+      "arrives_local": "2027-01-13T18:25:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "AF",
+          "flight_number": "1123",
+          "operating_carrier_name": "Air France",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-13T07:05:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-13T06:05:00Z",
+          "arrival_airport": "CDG",
+          "arrival_time_local": "2027-01-13T09:00:00",
+          "arrival_timezone": "Europe/Paris",
+          "arrival_time_utc": "2027-01-13T08:00:00Z",
+          "duration_minutes": 115,
+          "aircraft": "Airbus A220-300 Passenger"
+        },
+        {
+          "marketing_carrier_code": "AF",
+          "flight_number": "460",
+          "operating_carrier_name": "Air France",
+          "departure_airport": "CDG",
+          "departure_time_local": "2027-01-13T10:25:00",
+          "departure_timezone": "Europe/Paris",
+          "departure_time_utc": "2027-01-13T09:25:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-13T18:25:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-13T21:25:00Z",
+          "duration_minutes": 720,
+          "aircraft": "Airbus A350"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-13",
+      "ignav_id": "6abdc5a06a4240e49916bc60ad3214ed",
+      "price": 917.0,
+      "currency": "USD",
+      "carrier": "Iberia",
+      "stops": 1,
+      "duration_minutes": 945,
+      "departs_local": "2027-01-13T07:15:00",
+      "arrives_local": "2027-01-13T19:00:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "IB",
+          "flight_number": "1316",
+          "operating_carrier_name": "Iberia",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-13T07:15:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-13T06:15:00Z",
+          "arrival_airport": "MAD",
+          "arrival_time_local": "2027-01-13T10:05:00",
+          "arrival_timezone": "Europe/Madrid",
+          "arrival_time_utc": "2027-01-13T09:05:00Z",
+          "duration_minutes": 170,
+          "aircraft": "Canadair RJ 1000"
+        },
+        {
+          "marketing_carrier_code": "IB",
+          "flight_number": "271",
+          "operating_carrier_name": "Iberia",
+          "departure_airport": "MAD",
+          "departure_time_local": "2027-01-13T11:50:00",
+          "departure_timezone": "Europe/Madrid",
+          "departure_time_utc": "2027-01-13T10:50:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-13T19:00:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-13T22:00:00Z",
+          "duration_minutes": 670,
+          "aircraft": "Airbus A330"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-13",
+      "ignav_id": "909885dd7e4b4769896775be0dcfd0e8",
+      "price": 953.0,
+      "currency": "USD",
+      "carrier": "Iberia",
+      "stops": 1,
+      "duration_minutes": 930,
+      "departs_local": "2027-01-13T19:35:00",
+      "arrives_local": "2027-01-14T07:05:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "IB",
+          "flight_number": "1314",
+          "operating_carrier_name": "Iberia",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-13T19:35:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-13T18:35:00Z",
+          "arrival_airport": "MAD",
+          "arrival_time_local": "2027-01-13T22:25:00",
+          "arrival_timezone": "Europe/Madrid",
+          "arrival_time_utc": "2027-01-13T21:25:00Z",
+          "duration_minutes": 170,
+          "aircraft": "Canadair RJ 1000"
+        },
+        {
+          "marketing_carrier_code": "IB",
+          "flight_number": "267",
+          "operating_carrier_name": "Iberia",
+          "departure_airport": "MAD",
+          "departure_time_local": "2027-01-13T23:55:00",
+          "departure_timezone": "Europe/Madrid",
+          "departure_time_utc": "2027-01-13T22:55:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-14T07:05:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-14T10:05:00Z",
+          "duration_minutes": 670,
+          "aircraft": "Airbus A330"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-13",
+      "ignav_id": "61af4a5329df4186bb8ff2c8bbce3a37",
+      "price": 977.0,
+      "currency": "USD",
+      "carrier": "British Airways",
+      "stops": 1,
+      "duration_minutes": 920,
+      "departs_local": "2027-01-13T17:40:00",
+      "arrives_local": "2027-01-14T05:00:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "BA",
+          "flight_number": "953",
+          "operating_carrier_name": "British Airways",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-13T17:40:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-13T16:40:00Z",
+          "arrival_airport": "LHR",
+          "arrival_time_local": "2027-01-13T18:45:00",
+          "arrival_timezone": "Europe/London",
+          "arrival_time_utc": "2027-01-13T18:45:00Z",
+          "duration_minutes": 125,
+          "aircraft": "Airbus A320neo"
+        },
+        {
+          "marketing_carrier_code": "LA",
+          "flight_number": "8085",
+          "operating_carrier_name": "LATAM",
+          "departure_airport": "LHR",
+          "departure_time_local": "2027-01-13T20:15:00",
+          "departure_timezone": "Europe/London",
+          "departure_time_utc": "2027-01-13T20:15:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-14T05:00:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-14T08:00:00Z",
+          "duration_minutes": 705,
+          "aircraft": "Boeing 777"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-13",
+      "ignav_id": "62e4df2590fb4d77a947b9d5729dc461",
+      "price": 1287.0,
+      "currency": "USD",
+      "carrier": "Lufthansa",
+      "stops": 1,
+      "duration_minutes": 850,
+      "departs_local": "2027-01-13T20:30:00",
+      "arrives_local": "2027-01-14T06:40:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "LH",
+          "flight_number": "2374",
+          "operating_carrier_name": "Lufthansa",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-13T20:30:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-13T19:30:00Z",
+          "arrival_airport": "ZRH",
+          "arrival_time_local": "2027-01-13T21:25:00",
+          "arrival_timezone": "Europe/Zurich",
+          "arrival_time_utc": "2027-01-13T20:25:00Z",
+          "duration_minutes": 55,
+          "aircraft": "Airbus A320"
+        },
+        {
+          "marketing_carrier_code": "LX",
+          "flight_number": "92",
+          "operating_carrier_name": "SWISS",
+          "departure_airport": "ZRH",
+          "departure_time_local": "2027-01-13T22:35:00",
+          "departure_timezone": "Europe/Zurich",
+          "departure_time_utc": "2027-01-13T21:35:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-14T06:40:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-14T09:40:00Z",
+          "duration_minutes": 725,
+          "aircraft": "Boeing 777"
+        }
+      ]
+    },
+    {
+      "departure_date": "2027-01-13",
+      "ignav_id": "3c6e68a12e0846f1a4a42023a7ce7d11",
+      "price": 1290.0,
+      "currency": "USD",
+      "carrier": "Lufthansa",
+      "stops": 0,
+      "duration_minutes": 750,
+      "departs_local": "2027-01-13T11:45:00",
+      "arrives_local": "2027-01-13T20:15:00",
+      "segments": [
+        {
+          "marketing_carrier_code": "LH",
+          "flight_number": "504",
+          "operating_carrier_name": "Lufthansa",
+          "departure_airport": "MUC",
+          "departure_time_local": "2027-01-13T11:45:00",
+          "departure_timezone": "Europe/Berlin",
+          "departure_time_utc": "2027-01-13T10:45:00Z",
+          "arrival_airport": "GRU",
+          "arrival_time_local": "2027-01-13T20:15:00",
+          "arrival_timezone": "America/Sao_Paulo",
+          "arrival_time_utc": "2027-01-13T23:15:00Z",
+          "duration_minutes": 750,
+          "aircraft": "Airbus A350"
+        }
+      ]
+    }
+  ]
+}

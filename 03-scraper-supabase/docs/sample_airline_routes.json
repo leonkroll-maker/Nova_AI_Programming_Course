@@ -1,0 +1,82 @@
+[
+  {
+    "airline": "Aerolíneas Argentinas",
+    "origin_city": "Buenos Aires–Aeroparque",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:27+00:00"
+  },
+  {
+    "airline": "Aerolíneas Argentinas",
+    "origin_city": "Mendoza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:27+00:00"
+  },
+  {
+    "airline": "Aerolíneas Argentinas",
+    "origin_city": "Salta",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:27+00:00"
+  },
+  {
+    "airline": "Aerolíneas Argentinas",
+    "origin_city": "Punta del Este",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:27+00:00"
+  },
+  {
+    "airline": "Aerolíneas Argentinas",
+    "origin_city": "San Carlos de Bariloche",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:27+00:00"
+  },
+  {
+    "airline": "Aeroméxico",
+    "origin_city": "Mexico City–Benito Juárez",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:27+00:00"
+  },
+  {
+    "airline": "Air Canada",
+    "origin_city": "Buenos Aires–Ezeiza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:27+00:00"
+  },
+  {
+    "airline": "Air Canada",
+    "origin_city": "Montréal–Trudeau",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:27+00:00"
+  },
+  {
+    "airline": "Air Canada",
+    "origin_city": "Toronto–Pearson",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:27+00:00"
+  },
+  {
+    "airline": "Air China",
+    "origin_city": "Beijing–Capital",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:27+00:00"
+  }
+]
