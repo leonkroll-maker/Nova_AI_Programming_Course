@@ -191,3 +191,8 @@ html, body {
 .options-hint a { color: #9db4ff; }
 .options-section .text-input { width: 100%; text-align: left; }
 .options-actions { display: flex; gap: .5rem; margin: .5rem 0; }
+
+.quote-author { margin: 0; font-size: .85rem; opacity: .7; text-shadow: 0 2px 12px rgba(0, 0, 0, .45); min-height: 1.2em; }
+.bg-preview { display: block; width: 100%; max-height: 10rem; object-fit: cover; border-radius: 8px; margin: .5rem 0; }
+.bg-preview[hidden] { display: none; }
+.options-section input[type="file"] { color: #fff; font-family: inherit; font-size: .85rem; }
