@@ -1,0 +1,145 @@
+# npm test  (v20.20.2, 2026-11-17T21:18Z)
+# Subtest: matches aliases without treating JavaScript as Java or salesforce as sales
+ok 1 - matches aliases without treating JavaScript as Java or salesforce as sales
+# Subtest: scores recognized job skills, deduplicating repeated aliases
+ok 2 - scores recognized job skills, deduplicating repeated aliases
+# Subtest: no recognized requirements means no score rather than perfect match
+ok 3 - no recognized requirements means no score rather than perfect match
+# Subtest: experience remains dated excerpts rather than invented years
+ok 4 - experience remains dated excerpts rather than invented years
+# Subtest: saved jobs rank by coverage with insufficient information last
+ok 5 - saved jobs rank by coverage with insufficient information last
+# Subtest: title filter keeps titles with a positive term, case-insensitively
+ok 6 - title filter keeps titles with a positive term, case-insensitively
+# Subtest: title filter drops titles without a positive term or with a negative term
+ok 7 - title filter drops titles without a positive term or with a negative term
+# Subtest: an empty filter accepts everything
+ok 8 - an empty filter accepts everything
+# Subtest: slug candidates strip legal suffixes and transliterate umlauts
+ok 9 - slug candidates strip legal suffixes and transliterate umlauts
+# Subtest: slug candidates are deduplicated and cover hyphenated / joined forms
+ok 10 - slug candidates are deduplicated and cover hyphenated / joined forms
+# Subtest: relevance: title beats company beats description
+ok 11 - relevance: title beats company beats description
+# Subtest: relevance: empty query scores zero and regex characters are treated literally
+ok 12 - relevance: empty query scores zero and regex characters are treated literally
+# Subtest: seniority is derived from English and German title wording
+ok 13 - seniority is derived from English and German title wording
+# Subtest: escapeHtml escapes markup characters
+ok 14 - escapeHtml escapes markup characters
+# Subtest: safeUrl only lets http(s) through
+ok 15 - safeUrl only lets http(s) through
+# Subtest: filterSavedJobs matches title or company
+ok 16 - filterSavedJobs matches title or company
+# Subtest: strips tags, keeps paragraph and list structure, decodes entities
+ok 17 - strips tags, keeps paragraph and list structure, decodes entities
+# Subtest: handles entity-escaped HTML (Greenhouse style)
+ok 18 - handles entity-escaped HTML (Greenhouse style)
+# Subtest: removes script and style blocks entirely
+ok 19 - removes script and style blocks entirely
+# Subtest: decodes numeric entities and ignores invalid ones
+ok 20 - decodes numeric entities and ignores invalid ones
+# Subtest: returns null for empty or non-string input
+ok 21 - returns null for empty or non-string input
+# Subtest: caps very long descriptions
+ok 22 - caps very long descriptions
+# Subtest: joinDescription merges parts and skips empty ones
+ok 23 - joinDescription merges parts and skips empty ones
+# Subtest: upgrades a v1 database to the current schema version
+ok 24 - upgrades a v1 database to the current schema version
+# Subtest: keeps existing jobs and adds the description column
+ok 25 - keeps existing jobs and adds the description column
+# Subtest: rebuilds bookmarks per user (old global bookmarks are dropped)
+ok 26 - rebuilds bookmarks per user (old global bookmarks are dropped)
+# Subtest: creates the per-user status and application tables with constraints
+ok 27 - creates the per-user status and application tables with constraints
+# Subtest: greenhouse maps fields and decodes the escaped HTML content
+ok 28 - greenhouse maps fields and decodes the escaped HTML content
+# Subtest: ashby maps plain-text descriptions
+ok 29 - ashby maps plain-text descriptions
+# Subtest: ashby falls back to descriptionHtml when no plain text is given
+ok 30 - ashby falls back to descriptionHtml when no plain text is given
+# Subtest: lever joins intro, lists and closing text
+ok 31 - lever joins intro, lists and closing text
+# Subtest: arbeitnow maps remote flag, unix timestamp and description
+ok 32 - arbeitnow maps remote flag, unix timestamp and description
+# Subtest: remotive maps fields and description
+ok 33 - remotive maps fields and description
+# Subtest: remoteok skips the legal-notice element and maps descriptions
+ok 34 - remoteok skips the legal-notice element and maps descriptions
+# Subtest: recruitee combines description and requirements
+ok 35 - recruitee combines description and requirements
+# Subtest: teamtailor reads the JSON Feed content_html
+ok 36 - teamtailor reads the JSON Feed content_html
+# Subtest: providers tolerate empty responses
+ok 37 - providers tolerate empty responses
+# Subtest: login attempts are rate limited per IP (brute-force protection)
+ok 38 - login attempts are rate limited per IP (brute-force protection)
+# Subtest: registration shares the same limiter and recovers after a reset
+ok 39 - registration shares the same limiter and recovers after a reset
+# Subtest: expensive search endpoints are limited per user
+ok 40 - expensive search endpoints are limited per user
+# Subtest: deep search (uses the Claude subscription) has a much stricter limit
+ok 41 - deep search (uses the Claude subscription) has a much stricter limit
+# Subtest: rate limiter allows `max` hits per window, then blocks with a retry hint
+ok 42 - rate limiter allows `max` hits per window, then blocks with a retry hint
+# Subtest: rate limiter tracks keys independently and resets after the window
+ok 43 - rate limiter tracks keys independently and resets after the window
+# Subtest: rate limiter reset() clears all counters
+ok 44 - rate limiter reset() clears all counters
+# Subtest: same-origin check: safe methods are always allowed
+ok 45 - same-origin check: safe methods are always allowed
+# Subtest: same-origin check: state-changing requests need a matching Origin
+ok 46 - same-origin check: state-changing requests need a matching Origin
+# Subtest: same-origin check: falls back to Sec-Fetch-Site, allows non-browser clients
+ok 47 - same-origin check: falls back to Sec-Fetch-Site, allows non-browser clients
+# Subtest: every protected API route answers 401 without a session
+ok 48 - every protected API route answers 401 without a session
+# Subtest: the static UI is public and carries security headers
+ok 49 - the static UI is public and carries security headers
+# Subtest: static file serving blocks path traversal
+ok 50 - static file serving blocks path traversal
+# Subtest: registration validates input and rejects duplicates
+ok 51 - registration validates input and rejects duplicates
+# Subtest: login, session lookup and logout
+ok 52 - login, session lookup and logout
+# Subtest: job list shows excerpts, detail shows the full description
+ok 53 - job list shows excerpts, detail shows the full description
+# Subtest: triage status is validated and private to each user
+ok 54 - triage status is validated and private to each user
+# Subtest: bookmarks are private and include the full description for CV matching
+ok 55 - bookmarks are private and include the full description for CV matching
+# Subtest: application tracker: create, update stage and notes, validate, delete, stay private
+ok 56 - application tracker: create, update stage and notes, validate, delete, stay private
+# Subtest: cross-origin state-changing requests are rejected even with a valid session
+ok 57 - cross-origin state-changing requests are rejected even with a valid session
+# Subtest: malformed or oversized request bodies produce 4xx, not 500
+ok 58 - malformed or oversized request bodies produce 4xx, not 500
+# Subtest: mergeJobs inserts new jobs and reports counts
+ok 59 - mergeJobs inserts new jobs and reports counts
+# Subtest: mergeJobs ignores known ids, duplicates inside one batch and malformed rows
+ok 60 - mergeJobs ignores known ids, duplicates inside one batch and malformed rows
+# Subtest: mergeJobs keeps first_seen_at but fills in descriptions of known jobs later
+ok 61 - mergeJobs keeps first_seen_at but fills in descriptions of known jobs later
+# Subtest: a later fetch without description does not erase a stored one
+ok 62 - a later fetch without description does not erase a stored one
+# Subtest: list view sends an excerpt, detail view the full description
+ok 63 - list view sends an excerpt, detail view the full description
+# Subtest: triage status is per user
+ok 64 - triage status is per user
+# Subtest: setUserJobStatus validates input and unknown jobs
+ok 65 - setUserJobStatus validates input and unknown jobs
+# Subtest: bookmarks are per user, need an existing job and carry the full description
+ok 66 - bookmarks are per user, need an existing job and carry the full description
+# Subtest: applications: created as planned, partial updates keep other fields
+ok 67 - applications: created as planned, partial updates keep other fields
+# Subtest: applications validate stage, notes and job
+ok 68 - applications validate stage, notes and job
+# Subtest: applications are per user and removable
+ok 69 - applications are per user and removable
+# Subtest: deleting a user removes their bookmarks, statuses and applications
+ok 70 - deleting a user removes their bookmarks, statuses and applications
+# tests 70
+# pass 70
+# fail 0
+# duration_ms 786.649333
