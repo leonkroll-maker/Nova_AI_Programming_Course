@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Tab",
+  "version": "0.1.0",
+  "description": "A calm, Momentum-style new tab: clock, daily goal, and optional GitHub/Calendar focus widgets.",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "options_page": "options.html",
+  "action": { "default_title": "Focus Tab" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "alarms", "identity"],
+  "host_permissions": ["https://api.github.com/*", "https://www.googleapis.com/*"],
+  "oauth2": {
+    "client_id": "YOUR_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/calendar.events"]
+  }
+}
