@@ -1,0 +1,1666 @@
+[
+  {
+    "airline": "Aerolíneas Argentinas",
+    "origin_city": "Buenos Aires–Aeroparque",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Aerolíneas Argentinas",
+    "origin_city": "Mendoza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Aerolíneas Argentinas",
+    "origin_city": "Salta",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Aerolíneas Argentinas",
+    "origin_city": "Punta del Este",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Aerolíneas Argentinas",
+    "origin_city": "San Carlos de Bariloche",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Aeroméxico",
+    "origin_city": "Mexico City–Benito Juárez",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Air Canada",
+    "origin_city": "Buenos Aires–Ezeiza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Air Canada",
+    "origin_city": "Montréal–Trudeau",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Air Canada",
+    "origin_city": "Toronto–Pearson",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Air China",
+    "origin_city": "Beijing–Capital",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Air China",
+    "origin_city": "Madrid",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Air Europa",
+    "origin_city": "Madrid",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Air France",
+    "origin_city": "Paris–Charles de Gaulle",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Air Peace",
+    "origin_city": "Lagos",
+    "note": "begins 16 December 2026",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "American Airlines",
+    "origin_city": "Dallas/Fort Worth",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "American Airlines",
+    "origin_city": "Miami",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "American Airlines",
+    "origin_city": "New York–JFK",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Avianca",
+    "origin_city": "Bogotá",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Arajet",
+    "origin_city": "Punta Cana",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Azul Brazilian Airlines",
+    "origin_city": "Belo Horizonte–Confins",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Azul Brazilian Airlines",
+    "origin_city": "Cuiabá",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Azul Brazilian Airlines",
+    "origin_city": "Curitiba",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Azul Brazilian Airlines",
+    "origin_city": "Porto Alegre",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Azul Brazilian Airlines",
+    "origin_city": "Punta del Este",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Azul Brazilian Airlines",
+    "origin_city": "Recife",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Azul Brazilian Airlines",
+    "origin_city": "Rio de Janeiro–Santos Dumont",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Azul Brazilian Airlines",
+    "origin_city": "Maceió",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Azul Brazilian Airlines",
+    "origin_city": "Porto Seguro",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Boliviana de Aviación",
+    "origin_city": "Santa Cruz de la Sierra–Viru Viru",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Boliviana de Aviación",
+    "origin_city": "Cochabamba",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "British Airways",
+    "origin_city": "London–Heathrow",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Copa Airlines",
+    "origin_city": "Panama City–Tocumen",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Delta Air Lines",
+    "origin_city": "Atlanta",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Delta Air Lines",
+    "origin_city": "New York–JFK",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Emirates",
+    "origin_city": "Dubai–International",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Ethiopian Airlines",
+    "origin_city": "Addis Ababa",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Ethiopian Airlines",
+    "origin_city": "Buenos Aires–Ezeiza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Aracaju",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Asunción",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Belém",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Belo Horizonte–Confins",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Brasília",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Buenos Aires–Aeroparque",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Campo Grande",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Caracas",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Cascavel",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Caxias do Sul",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Chapecó",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Cuiabá",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Curitiba",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Fernando de Noronha",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Florianópolis",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Fortaleza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Foz do Iguaçu",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Goiânia",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Jericoacoara",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "João Pessoa",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Juazeiro do Norte",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Maceió",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Manaus",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Maringá",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Mendoza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Montevideo",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Natal",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Navegantes",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Palmas",
+    "note": "ends 31 January 2027",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Passo Fundo",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Petrolina",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Porto Alegre",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Porto Seguro",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Punta Cana",
+    "note": "ends 31 January 2027",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Recife",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Ribeirão Preto",
+    "note": "ends 21 January 2027",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Rio de Janeiro–Galeão",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Salvador da Bahia",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Santa Cruz de la Sierra–Viru Viru",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "São Luís",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Sinop",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Teresina",
+    "note": "ends 30 January 2027",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Uberlândia",
+    "note": "ends 31 January 2027",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Vitória",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Vitória da Conquista",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Córdoba",
+    "note": "seasonal; AR",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "El Calafate",
+    "note": "seasonal; begins 26 November 2026",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Punta del Este",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Rosario",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "San Carlos de Bariloche",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Gol Linhas Aéreas",
+    "origin_city": "Ushuaia",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Iberia",
+    "origin_city": "Madrid",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "ITA Airways",
+    "origin_city": "Rome–Fiumicino",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "KLM",
+    "origin_city": "Amsterdam",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Amsterdam",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Aracaju",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Barcelona",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Belém",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Belo Horizonte–Confins",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Boa Vista",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Bogotá",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Bonito",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Boston",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Brasília",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Brussels",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Buenos Aires–Aeroparque",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Buenos Aires–Ezeiza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Cabo Frio",
+    "note": "begins 3 December 2026",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Caldas Novas",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Campo Grande",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Cape Town",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Cascavel",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Caxias do Sul",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Chapecó",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Córdoba",
+    "note": "AR",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Cuiabá",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Curitiba",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Dourados",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Fernando de Noronha",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Florianópolis",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Fortaleza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Foz do Iguaçu",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Frankfurt",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Geneva",
+    "note": "begins 1 April 2027",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Goiânia",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Ilhéus",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Imperatriz",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Jaguaruna Jericoacoara",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Ji-Paraná",
+    "note": "begins 7 December 2026",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "João Pessoa",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Johannesburg–O. R. Tambo",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Joinville",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Juazeiro do Norte",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Juiz de Fora",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Lima",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Lisbon",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "London–Heathrow",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Londrina",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Los Angeles",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Macaé",
+    "note": "begins 15 February 2027",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Macapá",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Maceió",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Madrid",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Manaus",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Maringá",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Mendoza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Mexico City–Benito Juárez",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Miami",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Milan–Malpensa",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Montes Claros",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Montevideo",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Natal",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Navegantes",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "New York–JFK",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Orlando",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Palmas",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Paris–Charles de Gaulle",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Passo Fundo",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Pelotas",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Petrolina",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Porto Alegre",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Porto Seguro",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Porto Velho",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Punta Cana",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Recife",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Ribeirão Preto",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Rio Branco",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Rio de Janeiro–Galeão",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Rio de Janeiro–Santos Dumont",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Rome–Fiumicino",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Rondonópolis",
+    "note": "begins 14 December 2026",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Rosario",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Salvador da Bahia",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Santiago de Chile",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "São José do Rio Preto",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "São Luís",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Sinop",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Teresina",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Uberaba",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Uberlândia",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Vitória",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Vitória da Conquista",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "San Carlos de Bariloche",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Brasil",
+    "origin_city": "Ushuaia",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Chile",
+    "origin_city": "Santiago de Chile",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Colombia",
+    "origin_city": "Bogotá",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Paraguay",
+    "origin_city": "Asunción",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Perú",
+    "origin_city": "Cusco",
+    "note": "begins 29 March 2027",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "LATAM Perú",
+    "origin_city": "Lima",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Lufthansa",
+    "origin_city": "Frankfurt",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Lufthansa",
+    "origin_city": "Munich",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Qatar Airways",
+    "origin_city": "Doha",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Royal Air Maroc",
+    "origin_city": "Casablanca",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Sky Airline",
+    "origin_city": "Santiago de Chile",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Sky Airline",
+    "origin_city": "San Carlos de Bariloche",
+    "note": "seasonal",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Sky Airline Peru",
+    "origin_city": "Lima",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "South African Airways",
+    "origin_city": "Cape Town",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "South African Airways",
+    "origin_city": "Johannesburg–O. R. Tambo",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Swiss International Air Lines",
+    "origin_city": "Buenos Aires–Ezeiza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Swiss International Air Lines",
+    "origin_city": "Zürich",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "TAAG Angola Airlines",
+    "origin_city": "Luanda–Agostinho Neto",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "TAP Air Portugal",
+    "origin_city": "Lisbon",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "TAP Air Portugal",
+    "origin_city": "Porto",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Turkish Airlines",
+    "origin_city": "Buenos Aires–Ezeiza",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Turkish Airlines",
+    "origin_city": "Istanbul",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "Turkish Airlines",
+    "origin_city": "Santiago de Chile",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "United Airlines",
+    "origin_city": "Chicago–O'Hare",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "United Airlines",
+    "origin_city": "Houston–Intercontinental",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "United Airlines",
+    "origin_city": "Newark",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "United Airlines",
+    "origin_city": "Washington–Dulles",
+    "note": null,
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  },
+  {
+    "airline": "WestJet",
+    "origin_city": "Calgary",
+    "note": "seasonal; begins 15 December 2026",
+    "destination": "GRU",
+    "source_url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport",
+    "scraped_at": "2026-11-17T19:44:38+00:00"
+  }
+]
