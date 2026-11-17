@@ -16,6 +16,20 @@
     <p class="quote">Focus Tab works fully without any login. Connectors below are optional.</p>
 
     <section class="options-section">
+      <h2>Background image</h2>
+      <p class="options-hint">
+        Use your own picture instead of the daily gradient. It is resized to at most 1920 px and stored only in this browser.
+      </p>
+      <img id="bg-preview" class="bg-preview" alt="Background preview" hidden>
+      <input id="bg-file" type="file" accept="image/*">
+      <div class="options-actions">
+        <button id="bg-save" type="button" disabled>Save</button>
+        <button id="bg-reset" type="button">Reset to gradient</button>
+      </div>
+      <p id="bg-status" class="options-hint"></p>
+    </section>
+
+    <section class="options-section">
       <h2>GitHub</h2>
       <p class="options-hint">
         Shows your top assigned issue and contribution streak. Create a token at

@@ -1,14 +1,202 @@
 [
-  "The secret of getting ahead is getting started.",
-  "Focus on being productive instead of busy.",
-  "Small daily improvements are the key to staggering long-term results.",
-  "Do the one thing that matters most today.",
-  "Discipline is choosing between what you want now and what you want most.",
-  "You don't have to be great to start, but you have to start to be great.",
-  "Progress, not perfection.",
-  "What gets measured gets managed.",
-  "A goal without a plan is just a wish.",
-  "The best time to start was yesterday. The next best time is now.",
-  "Clarity comes from action, not thought.",
-  "One task, fully done, beats ten tasks half-started."
+  {
+    "text": "The secret of getting ahead is getting started.",
+    "author": null
+  },
+  {
+    "text": "It is not that we have a short time to live, but that we waste a lot of it.",
+    "author": "Seneca"
+  },
+  {
+    "text": "Focus on being productive instead of busy.",
+    "author": null
+  },
+  {
+    "text": "Waste no more time arguing about what a good man should be. Be one.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "text": "Small daily improvements are the key to staggering long-term results.",
+    "author": null
+  },
+  {
+    "text": "Focusing is about saying no.",
+    "author": "Steve Jobs"
+  },
+  {
+    "text": "Do the one thing that matters most today.",
+    "author": null
+  },
+  {
+    "text": "We are what we repeatedly do. Excellence, then, is not an act but a habit.",
+    "author": "Will Durant"
+  },
+  {
+    "text": "Discipline is choosing between what you want now and what you want most.",
+    "author": null
+  },
+  {
+    "text": "A journey of a thousand miles begins with a single step.",
+    "author": "Lao Tzu"
+  },
+  {
+    "text": "You don't have to be great to start, but you have to start to be great.",
+    "author": null
+  },
+  {
+    "text": "Do what you can, with what you have, where you are.",
+    "author": "Theodore Roosevelt"
+  },
+  {
+    "text": "Progress, not perfection.",
+    "author": null
+  },
+  {
+    "text": "Genius is one percent inspiration and ninety-nine percent perspiration.",
+    "author": "Thomas Edison"
+  },
+  {
+    "text": "What gets measured gets managed.",
+    "author": null
+  },
+  {
+    "text": "Our life is frittered away by detail. Simplify, simplify.",
+    "author": "Henry David Thoreau"
+  },
+  {
+    "text": "A goal without a plan is just a wish.",
+    "author": null
+  },
+  {
+    "text": "Well begun is half done.",
+    "author": "Aristotle"
+  },
+  {
+    "text": "The best time to start was yesterday. The next best time is now.",
+    "author": null
+  },
+  {
+    "text": "While we are postponing, life speeds by.",
+    "author": "Seneca"
+  },
+  {
+    "text": "Clarity comes from action, not thought.",
+    "author": null
+  },
+  {
+    "text": "The impediment to action advances action. What stands in the way becomes the way.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "text": "One task, fully done, beats ten tasks half-started.",
+    "author": null
+  },
+  {
+    "text": "Lost time is never found again.",
+    "author": "Benjamin Franklin"
+  },
+  {
+    "text": "First say to yourself what you would be; and then do what you have to do.",
+    "author": "Epictetus"
+  },
+  {
+    "text": "Plans are worthless, but planning is everything.",
+    "author": "Dwight D. Eisenhower"
+  },
+  {
+    "text": "Efficiency is doing things right; effectiveness is doing the right things.",
+    "author": "Peter Drucker"
+  },
+  {
+    "text": "If a man knows not to which port he sails, no wind is favorable.",
+    "author": "Seneca"
+  },
+  {
+    "text": "Well done is better than well said.",
+    "author": "Benjamin Franklin"
+  },
+  {
+    "text": "The art of being wise is the art of knowing what to overlook.",
+    "author": "William James"
+  },
+  {
+    "text": "Nothing great was ever achieved without enthusiasm.",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "text": "Be quick, but don't hurry.",
+    "author": "John Wooden"
+  },
+  {
+    "text": "Don't let what you cannot do interfere with what you can do.",
+    "author": "John Wooden"
+  },
+  {
+    "text": "How vain it is to sit down to write when you have not stood up to live.",
+    "author": "Henry David Thoreau"
+  },
+  {
+    "text": "If there is no struggle, there is no progress.",
+    "author": "Frederick Douglass"
+  },
+  {
+    "text": "The perfect is the enemy of the good.",
+    "author": "Voltaire"
+  },
+  {
+    "text": "Fortune favors the bold.",
+    "author": "Virgil"
+  },
+  {
+    "text": "Knowing is not enough; we must apply. Willing is not enough; we must do.",
+    "author": "Johann Wolfgang von Goethe"
+  },
+  {
+    "text": "I've failed over and over and over again in my life. And that is why I succeed.",
+    "author": "Michael Jordan"
+  },
+  {
+    "text": "Nothing will ever be attempted, if all possible objections must be first overcome.",
+    "author": "Samuel Johnson"
+  },
+  {
+    "text": "The time is always right to do what is right.",
+    "author": "Martin Luther King Jr."
+  },
+  {
+    "text": "Difficulties strengthen the mind, as labor does the body.",
+    "author": "Seneca"
+  },
+  {
+    "text": "You could leave life right now. Let that determine what you do and say and think.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "text": "Go confidently in the direction of your dreams! Live the life you have imagined.",
+    "author": "Henry David Thoreau"
+  },
+  {
+    "text": "You may delay, but time will not.",
+    "author": "Benjamin Franklin"
+  },
+  {
+    "text": "If it is not right, do not do it; if it is not true, do not say it.",
+    "author": "Marcus Aurelius"
+  },
+  {
+    "text": "Never give in, never, never, never, in nothing, great or small, large or petty, except to convictions of honour and good sense.",
+    "author": "Winston Churchill"
+  },
+  {
+    "text": "If you can't fly, then run; if you can't run, then walk; if you can't walk, then crawl; but whatever you do, you have to keep moving forward.",
+    "author": "Martin Luther King Jr."
+  },
+  {
+    "text": "Stay hungry, stay foolish.",
+    "author": "Steve Jobs"
+  },
+  {
+    "text": "Begin at once to live, and count each separate day as a separate life.",
+    "author": "Seneca"
+  }
 ]

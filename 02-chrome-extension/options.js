@@ -1,4 +1,5 @@
-import { get, set } from "./js/storage.js";
+import { get, set, remove } from "./js/storage.js";
+import { fileToDataUrl, isSafeImageUrl } from "./js/background-image.js";
 import { validateToken, clearGithubData } from "./js/github.js";
 import { connect as connectGcal, disconnect as disconnectGcal } from "./js/gcal.js";
 
@@ -46,4 +47,57 @@ document.getElementById("gcal-disconnect").addEventListener("click", async () =>
   gcalStatus.textContent = "Not connected.";
 });
 
+// Background image
+const bgFile = document.getElementById("bg-file");
+const bgPreview = document.getElementById("bg-preview");
+const bgSave = document.getElementById("bg-save");
+const bgStatus = document.getElementById("bg-status");
+let pendingImage = null;
+
+function showPreview(url) {
+  bgPreview.hidden = !url;
+  if (url) bgPreview.src = url;
+}
+
+async function refreshBackground() {
+  const { customBackgroundImage } = await get("customBackgroundImage");
+  const has = isSafeImageUrl(customBackgroundImage);
+  showPreview(has ? customBackgroundImage : null);
+  bgStatus.textContent = has ? "Custom background active." : "Using the daily gradient.";
+}
+
+bgFile.addEventListener("change", async () => {
+  bgSave.disabled = true;
+  pendingImage = null;
+  const file = bgFile.files[0];
+  if (!file) return;
+  try {
+    pendingImage = await fileToDataUrl(file);
+    showPreview(pendingImage);
+    bgSave.disabled = false;
+    bgStatus.textContent = "Preview ready. Click Save to use it.";
+  } catch (err) {
+    bgStatus.textContent = err.message || "Couldn't read this image.";
+  }
+});
+
+bgSave.addEventListener("click", async () => {
+  if (!pendingImage) return;
+  await set({ customBackgroundImage: pendingImage });
+  pendingImage = null;
+  bgSave.disabled = true;
+  bgFile.value = "";
+  await refreshBackground();
+  bgStatus.textContent = "Saved. Open a new tab to see it.";
+});
+
+document.getElementById("bg-reset").addEventListener("click", async () => {
+  await remove("customBackgroundImage");
+  pendingImage = null;
+  bgSave.disabled = true;
+  bgFile.value = "";
+  await refreshBackground();
+});
+
+refreshBackground();
 refreshStatus();

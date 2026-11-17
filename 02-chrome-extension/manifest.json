@@ -5,7 +5,11 @@
   "description": "A calm, Momentum-style new tab: clock, daily goal, and optional GitHub/Calendar focus widgets.",
   "chrome_url_overrides": { "newtab": "newtab.html" },
   "options_page": "options.html",
-  "action": { "default_title": "Focus Tab" },
+  "icons": { "16": "img/icon-16.png", "48": "img/icon-48.png", "128": "img/icon-128.png" },
+  "action": {
+    "default_title": "Focus Tab",
+    "default_icon": { "16": "img/icon-16.png", "48": "img/icon-48.png", "128": "img/icon-128.png" }
+  },
   "background": { "service_worker": "background.js", "type": "module" },
   "permissions": ["storage", "alarms", "identity"],
   "host_permissions": ["https://api.github.com/*", "https://www.googleapis.com/*"],
