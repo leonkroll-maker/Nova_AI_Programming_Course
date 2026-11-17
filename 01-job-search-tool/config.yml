@@ -1,0 +1,109 @@
+# Each company is just a slug — the scanner probes Greenhouse, then Ashby,
+# then Lever (in that order) to find which ATS the company uses, and derives
+# the display name from the API response (or the slug itself).
+#
+# You can still pin an explicit provider/name if you want to skip auto-detection:
+#   - name: Anthropic
+#     provider: greenhouse
+#     slug: anthropic
+companies:
+  - anthropic
+  - stripe
+  - ramp
+  - palantir
+  - { slug: openai, name: OpenAI }  # auto-detects the provider, only the display name is overridden
+  - figma
+  - airbnb
+  - coinbase
+  - notion
+  - linear
+  - vercel
+  - databricks
+  - brex
+  - plaid
+  - discord
+  - robinhood
+  - asana
+  # --- newly proposed, best-effort slugs: not all may resolve on a given ATS,
+  # scan.mjs skips any that don't (logs an error), no harm in trying them ---
+  - doordash
+  - instacart
+  - pinterest
+  - reddit
+  - dropbox
+  - gitlab
+  - github
+  - datadog
+  - snowflake
+  - confluent
+  - hashicorp
+  - mongodb
+  - elastic
+  - twilio
+  - segment
+  - retool
+  - scale
+  - rippling
+  - deel
+  - mercury
+  - affirm
+  - chime
+  - flexport
+  - benchling
+  - samsara
+  - gusto
+  - webflow
+  - duolingo
+  - lyft
+  - squarespace
+
+# A job is kept if its title contains ANY positive term and NO negative term (case-insensitive).
+# Tuned for early-career roles: engineering titles plus junior / internship wording (EN + DE).
+title_filter:
+  positive:
+    - "Engineer"
+    - "Developer"
+    - "Junior"
+    - "Internship"
+    - "Praktikum"
+    - "Praktikant"
+    - "Werkstudent"
+    - "Working Student"
+    - "Trainee"
+    - "Graduate"
+    - "Entry"
+  negative:
+    - "Sales"
+
+# Broad, Europe-wide job board search (separate from the per-company `companies`
+# list above) — queries aggregator APIs directly instead of probing ATS slugs.
+# Run it with `npm run search` or the "Search job boards" button in the UI.
+# `title_filter` above is applied to these results too.
+search:
+  keywords:
+    - "Junior Software Engineer"
+    - "Software Engineering Internship"
+    - "Werkstudent Softwareentwicklung"
+  # ISO 3166-1 alpha-2 codes, used by Adzuna and EURES.
+  # Adzuna supports 16 countries: gb, us, de, fr, nl, ca, au, in, br, pl, za,
+  # ru, sg, mx, it, at — note "es" (Spain) is NOT supported by Adzuna.
+  countries:
+    - de
+    - fr
+    - it
+    - nl
+    - pl
+  location: ""  # optional free-text location, used by Jooble
+  # Comment out any you don't want to run. adzuna and jooble need API keys
+  # (see .env.example) — they're skipped automatically if the keys are missing.
+  providers:
+    - arbeitnow
+    - remotive
+    - remoteok
+    - adzuna
+    - jooble
+    - eures
+    # - arbeitsagentur  # German federal job agency API. DISABLED: on 2026-11-17 it answered HTTP 403
+    #                   # (blocked) for every request from the development machine, with and without
+    #                   # the documented public X-API-Key. Re-enable if it works from your network;
+    #                   # see providers/arbeitsagentur.mjs.
