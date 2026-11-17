@@ -1,0 +1,7 @@
+{
+  "name": "focus-tab",
+  "private": true,
+  "type": "module",
+  "description": "No dependencies. package.json only marks .js files as ES modules so node --test can import them.",
+  "scripts": { "test": "node --test test/" }
+}
