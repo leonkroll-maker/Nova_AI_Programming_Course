@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <div id="background"></div>
+  <div class="overlay"></div>
+
+  <main class="content">
+    <p id="greeting" class="greeting"></p>
+    <h1 id="clock" class="clock">00:00</h1>
+    <p id="quote" class="quote"></p>
+
+    <section id="intention-widget" class="intention-widget"></section>
+
+    <section id="pomodoro-widget" class="widget widget--bottom-left" hidden></section>
+    <section id="github-widget" class="widget widget--bottom-center" hidden></section>
+    <section id="calendar-widget" class="widget widget--bottom-right" hidden></section>
+  </main>
+
+  <div id="rating-modal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <p class="modal-title">How focused were you?</p>
+      <div id="rating-scale" class="rating-scale">
+        <button type="button" data-rating="1">1</button>
+        <button type="button" data-rating="2">2</button>
+        <button type="button" data-rating="3">3</button>
+        <button type="button" data-rating="4">4</button>
+        <button type="button" data-rating="5">5</button>
+      </div>
+      <input id="distraction-input" class="text-input" type="text" placeholder="What distracted you? (optional)">
+      <button id="rating-submit" class="modal-submit" type="button">Save</button>
+    </div>
+  </div>
+
+  <script type="module" src="newtab.js"></script>
+</body>
+</html>

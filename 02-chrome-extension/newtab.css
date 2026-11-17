@@ -1,0 +1,193 @@
+/* Enable once fonts/Inter-Variable.woff2 exists (see fonts/README.md):
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+*/
+
+:root {
+  --font-stack: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-stack);
+}
+
+#background, .overlay { position: fixed; inset: 0; }
+#background { z-index: 0; transition: background .6s; }
+.overlay { z-index: 1; background: rgba(0, 0, 0, .35); }
+
+.content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 1rem;
+  gap: .5rem;
+}
+
+.greeting, .clock, .quote { margin: 0; text-shadow: 0 2px 12px rgba(0, 0, 0, .45); }
+.greeting { font-size: clamp(1rem, 2.5vw, 1.5rem); font-weight: 400; opacity: .9; }
+.clock { font-size: clamp(3.5rem, 12vw, 8rem); font-weight: 600; letter-spacing: .02em; }
+.quote { font-size: clamp(.9rem, 1.8vw, 1.15rem); font-weight: 300; max-width: 40rem; opacity: .85; }
+
+/* Daily goal */
+.intention-widget {
+  margin-top: 2rem;
+  width: min(90vw, 30rem);
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.faded { margin: 0; opacity: .55; font-size: .85rem; }
+.text-input {
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 4px 4px 0 0;
+  outline: none;
+  text-align: center;
+  font-family: inherit;
+  padding: .4rem .6rem;
+}
+.text-input::placeholder { color: rgba(255, 255, 255, .6); }
+.goal-input { width: 100%; font-size: 1.1rem; }
+.if-then-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; }
+.if-then-input { flex: 1; min-width: 8rem; }
+.done-label { display: flex; align-items: center; justify-content: center; gap: .4rem; cursor: pointer; }
+.done-label input { display: none; }
+.checkmark { width: 20px; height: 20px; }
+.checkmark path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  transition: stroke-dashoffset .3s;
+}
+.done-label input:checked ~ .checkmark path { stroke-dashoffset: 0; }
+.goal-input.done { text-decoration: line-through; opacity: .7; }
+#goal-label.done { opacity: .7; }
+
+/* Shared widget chrome */
+.widget {
+  position: fixed;
+  z-index: 3;
+  max-width: 18rem;
+  background: rgba(255, 255, 255, .08);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  color: #fff;
+  text-align: center;
+}
+.widget[hidden] { display: none; }
+.widget--bottom-left { left: 1.5rem; bottom: 1.5rem; }
+.widget--bottom-center { left: 50%; bottom: 1.5rem; transform: translateX(-50%); }
+.widget--bottom-right { right: 1.5rem; bottom: 1.5rem; text-align: left; }
+
+@media (max-width: 640px) {
+  .widget {
+    position: static;
+    transform: none;
+    margin: .5rem auto;
+    width: min(90vw, 20rem);
+  }
+}
+
+/* Pomodoro */
+.widget-phase { margin: 0; text-transform: uppercase; font-size: .9rem; letter-spacing: .05em; opacity: .8; }
+.widget-countdown { margin: 0; font-size: 2rem; font-weight: 600; }
+.widget-controls { display: flex; justify-content: center; gap: .5rem; }
+.widget-controls button, #calendar-block, .options-actions button {
+  background: rgba(255, 255, 255, .15);
+  border: none;
+  color: #fff;
+  padding: .4rem .9rem;
+  border-radius: 6px;
+  font-size: .85rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.widget-controls button:hover, #calendar-block:hover, .options-actions button:hover { background: rgba(255, 255, 255, .25); }
+.widget-controls button[hidden] { display: none; }
+#pomodoro-weekly-toggle { margin-top: .75rem; font-size: .8rem; text-align: left; }
+#pomodoro-weekly-toggle summary { text-align: center; opacity: .8; cursor: pointer; }
+#pomodoro-weekly svg { width: 100%; height: auto; margin-top: .5rem; }
+
+/* GitHub */
+.github-task-link { color: #fff; font-weight: 500; text-decoration: none; }
+.github-task-link:hover { text-decoration: underline; }
+.github-streak { margin: .35rem 0 0; font-size: .8rem; opacity: .8; }
+
+/* Calendar */
+.calendar-status { margin: 0 0 .4rem; font-size: .8rem; opacity: .8; }
+.calendar-timeline {
+  position: relative;
+  width: 3rem;
+  height: 10rem;
+  margin: 0 auto .5rem;
+  background: rgba(255, 255, 255, .08);
+  border-radius: 4px;
+}
+.calendar-timeline:empty { display: none; }
+.timeline-event { position: absolute; left: .2rem; right: .2rem; background: #4f46e5; border-radius: 3px; min-height: 3px; }
+.timeline-now { position: absolute; left: -.3rem; right: -.3rem; height: 2px; background: #f87171; }
+.calendar-next { margin: 0 0 .5rem; font-size: .8rem; opacity: .85; }
+#calendar-block[hidden] { display: none; }
+
+/* Rating modal */
+.modal-overlay { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .55); }
+.modal-overlay[hidden] { display: none; }
+.modal-overlay:not([hidden]) { display: flex; align-items: center; justify-content: center; }
+.modal-card {
+  background: #23233a;
+  color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: min(90vw, 22rem);
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.modal-title { margin: 0; font-weight: 500; }
+.rating-scale { display: flex; justify-content: space-between; }
+.rating-scale button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .3);
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+}
+.rating-scale button.selected { background: rgba(255, 255, 255, .25); }
+.modal-submit {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: .5rem 1.5rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Options page */
+.options-section { width: min(90vw, 30rem); margin-top: 2rem; text-align: left; }
+.options-section h2 { font-size: 1.1rem; }
+.options-hint { font-size: .85rem; opacity: .8; line-height: 1.4; }
+.options-hint a { color: #9db4ff; }
+.options-section .text-input { width: 100%; text-align: left; }
+.options-actions { display: flex; gap: .5rem; margin: .5rem 0; }
