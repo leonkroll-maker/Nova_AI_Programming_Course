@@ -17,3 +17,13 @@ export function localDayNumber(date = new Date()) {
     (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())) / 86400000
   );
 }
+
+// Hours since the epoch in local time (changes at every full local hour).
+export function localHourNumber(date = new Date()) {
+  return localDayNumber(date) * 24 + date.getHours();
+}
+
+// Deterministic quote rotation: the same hour always yields the same quote.
+export function quoteIndex(date, length) {
+  return localHourNumber(date) % length;
+}
