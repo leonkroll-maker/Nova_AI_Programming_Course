@@ -48,4 +48,8 @@ Open <http://localhost:8000>.
 
 ## Proof
 
-Screenshot: see `docs/screenshot.png` (if present).
+Start page and lesson quiz (wrong answer highlighted, correct answer and explanation shown):
+
+![Start page](docs/screenshot-start.png)
+
+![Lesson quiz](docs/screenshot-quiz.png)
