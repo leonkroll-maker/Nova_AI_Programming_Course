@@ -9,8 +9,9 @@ Submission repository for the course. Each lesson/assignment has its own numbere
 | 1 | Job search tool (aggregator, CV matching, application tracker) | [01-job-search-tool](01-job-search-tool/) | Done |
 | 2 | Chrome extension (Focus Tab) | [02-chrome-extension](02-chrome-extension/) | Done |
 | 3 | Scraper + Supabase (flight price tracker) | [03-scraper-supabase](03-scraper-supabase/) | Done |
+| 4 | API learning course (interactive, ~30 min) | [04-api-learning](04-api-learning/) | Done |
 
-Further assignments follow the same pattern (`04-…`, `05-…`).
+Further assignments follow the same pattern (`05-…`, `06-…`).
 
 ## Notes for graders
 
