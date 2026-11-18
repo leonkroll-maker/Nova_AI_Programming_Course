@@ -1,0 +1,222 @@
+[
+ {
+  "id": 12192,
+  "name": "Pilot",
+  "season": 1,
+  "number": 1,
+  "airdate": "2008-01-20",
+  "runtime": 60,
+  "rating": {
+   "average": 8.3
+  }
+ },
+ {
+  "id": 12193,
+  "name": "Cat's in the Bag...",
+  "season": 1,
+  "number": 2,
+  "airdate": "2008-01-27",
+  "runtime": 60,
+  "rating": {
+   "average": 7.9
+  }
+ },
+ {
+  "id": 12194,
+  "name": "...and the Bag's in the River",
+  "season": 1,
+  "number": 3,
+  "airdate": "2008-02-10",
+  "runtime": 60,
+  "rating": {
+   "average": 8.1
+  }
+ },
+ {
+  "id": 12195,
+  "name": "Cancer Man",
+  "season": 1,
+  "number": 4,
+  "airdate": "2008-02-17",
+  "runtime": 60,
+  "rating": {
+   "average": 7.6
+  }
+ },
+ {
+  "id": 12196,
+  "name": "Gray Matter",
+  "season": 1,
+  "number": 5,
+  "airdate": "2008-02-24",
+  "runtime": 60,
+  "rating": {
+   "average": 7.8
+  }
+ },
+ {
+  "id": 12197,
+  "name": "Crazy Handful of Nothin'",
+  "season": 1,
+  "number": 6,
+  "airdate": "2008-03-02",
+  "runtime": 60,
+  "rating": {
+   "average": 8.8
+  }
+ },
+ {
+  "id": 12198,
+  "name": "A No-Rough-Stuff-Type Deal",
+  "season": 1,
+  "number": 7,
+  "airdate": "2008-03-09",
+  "runtime": 60,
+  "rating": {
+   "average": 8
+  }
+ },
+ {
+  "id": 12199,
+  "name": "Seven Thirty-Seven",
+  "season": 2,
+  "number": 1,
+  "airdate": "2009-03-08",
+  "runtime": 60,
+  "rating": {
+   "average": 7.9
+  }
+ },
+ {
+  "id": 12200,
+  "name": "Grilled",
+  "season": 2,
+  "number": 2,
+  "airdate": "2009-03-15",
+  "runtime": 60,
+  "rating": {
+   "average": 8.4
+  }
+ },
+ {
+  "id": 12201,
+  "name": "Bit by a Dead Bee",
+  "season": 2,
+  "number": 3,
+  "airdate": "2009-03-22",
+  "runtime": 60,
+  "rating": {
+   "average": 7.9
+  }
+ },
+ {
+  "id": 12202,
+  "name": "Down",
+  "season": 2,
+  "number": 4,
+  "airdate": "2009-03-29",
+  "runtime": 60,
+  "rating": {
+   "average": 7.5
+  }
+ },
+ {
+  "id": 12203,
+  "name": "Breakage",
+  "season": 2,
+  "number": 5,
+  "airdate": "2009-04-05",
+  "runtime": 60,
+  "rating": {
+   "average": 7.9
+  }
+ },
+ {
+  "id": 12204,
+  "name": "Peekaboo",
+  "season": 2,
+  "number": 6,
+  "airdate": "2009-04-12",
+  "runtime": 60,
+  "rating": {
+   "average": 8.3
+  }
+ },
+ {
+  "id": 12205,
+  "name": "Negro Y Azul",
+  "season": 2,
+  "number": 7,
+  "airdate": "2009-04-19",
+  "runtime": 60,
+  "rating": {
+   "average": 8.1
+  }
+ },
+ {
+  "id": 12206,
+  "name": "Better Call Saul",
+  "season": 2,
+  "number": 8,
+  "airdate": "2009-04-26",
+  "runtime": 60,
+  "rating": {
+   "average": 8.7
+  }
+ },
+ {
+  "id": 12207,
+  "name": "4 Days Out",
+  "season": 2,
+  "number": 9,
+  "airdate": "2009-05-03",
+  "runtime": 60,
+  "rating": {
+   "average": 8.4
+  }
+ },
+ {
+  "id": 12208,
+  "name": "Over",
+  "season": 2,
+  "number": 10,
+  "airdate": "2009-05-10",
+  "runtime": 60,
+  "rating": {
+   "average": 8
+  }
+ },
+ {
+  "id": 12209,
+  "name": "Mandala",
+  "season": 2,
+  "number": 11,
+  "airdate": "2009-05-17",
+  "runtime": 60,
+  "rating": {
+   "average": 8
+  }
+ },
+ {
+  "id": 12210,
+  "name": "Phoenix",
+  "season": 2,
+  "number": 12,
+  "airdate": "2009-05-24",
+  "runtime": 60,
+  "rating": {
+   "average": 8.8
+  }
+ },
+ {
+  "id": 12211,
+  "name": "ABQ",
+  "season": 2,
+  "number": 13,
+  "airdate": "2009-05-31",
+  "runtime": 60,
+  "rating": {
+   "average": 8.3
+  }
+ }
+]
