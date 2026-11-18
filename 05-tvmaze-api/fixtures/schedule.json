@@ -1,0 +1,122 @@
+[
+ {
+  "airtime": "00:00",
+  "name": "Episode 223",
+  "season": 2026,
+  "number": 223,
+  "show": {
+   "id": 87855,
+   "name": "The Story Is with Elex Michaelson"
+  }
+ },
+ {
+  "airtime": "00:35",
+  "name": "Ariana Grande, Blake Griffin, Patti Harrison",
+  "season": 2026,
+  "number": 109,
+  "show": {
+   "id": 363,
+   "name": "Late Night with Seth Meyers"
+  }
+ },
+ {
+  "airtime": "02:00",
+  "name": "Episode 227",
+  "season": 2026,
+  "number": 227,
+  "show": {
+   "id": 16699,
+   "name": "ABC World News Now"
+  }
+ },
+ {
+  "airtime": "05:00",
+  "name": "Episode 225",
+  "season": 2026,
+  "number": 225,
+  "show": {
+   "id": 15308,
+   "name": "Way Too Early"
+  }
+ },
+ {
+  "airtime": "06:00",
+  "name": "Episode 228",
+  "season": 2026,
+  "number": 228,
+  "show": {
+   "id": 15309,
+   "name": "Morning Joe"
+  }
+ },
+ {
+  "airtime": "07:00",
+  "name": "Cast of \"Hexed\", Darius Rucker, Lainey Wilson",
+  "season": 2026,
+  "number": 230,
+  "show": {
+   "id": 8566,
+   "name": "Good Morning America"
+  }
+ },
+ {
+  "airtime": "07:00",
+  "name": "Glenn Close, Melissa Clark",
+  "season": 2026,
+  "number": 230,
+  "show": {
+   "id": 9564,
+   "name": "Today"
+  }
+ },
+ {
+  "airtime": "07:00",
+  "name": "Emma Grede, Sammi Hanratty",
+  "season": 2026,
+  "number": 230,
+  "show": {
+   "id": 66084,
+   "name": "CBS Mornings"
+  }
+ },
+ {
+  "airtime": "08:00",
+  "name": "Episode 210",
+  "season": 11,
+  "number": 210,
+  "show": {
+   "id": 21738,
+   "name": "Good Morning Football"
+  }
+ },
+ {
+  "airtime": "08:30",
+  "name": "Episode 10",
+  "season": 2026,
+  "number": 10,
+  "show": {
+   "id": 6441,
+   "name": "NFL Films Presents"
+  }
+ },
+ {
+  "airtime": "23:00",
+  "name": "The Island Kingdom's Got Problems",
+  "season": 2,
+  "number": 8,
+  "show": {
+   "id": 63237,
+   "name": "Reincarnated as a Sword"
+  }
+ },
+ {
+  "airtime": "09:00",
+  "name": "Episode 110",
+  "season": 2026,
+  "number": 110,
+  "show": {
+   "id": 91903,
+   "name": "Money, Power, Politics with Stephanie Ruhle"
+  }
+ }
+]
