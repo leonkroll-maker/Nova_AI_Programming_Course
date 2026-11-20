@@ -108,7 +108,10 @@
       return { status: 201, data: Object.assign({}, parsed, { id: 101 }) };
     }
     if (method === "DELETE") return { status: 200, data: {} };
-    if (method === "PUT" || method === "PATCH") return { status: 200, data: JSON.parse(body || "{}") };
+    if (method === "PUT" || method === "PATCH") {
+      try { return { status: 200, data: JSON.parse(body || "{}") }; }
+      catch (e) { return { status: 400, data: { error: "Invalid JSON" } }; }
+    }
     return { status: 200, data: { note: "Simulated response (no network)." } };
   }
 

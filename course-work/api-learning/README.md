@@ -11,12 +11,12 @@ A small, local, interactive course (about 30 minutes) that teaches a beginner wh
 ## Data collection
 
 - **Course content** is written by hand as plain data in [`js/lessons.js`](js/lessons.js), based on the course notes in [`docs/knowledge_base.md`](docs/knowledge_base.md).
-- **Live widget:** sends real requests to the free practice API [JSONPlaceholder](https://jsonplaceholder.typicode.com). It needs no key, and write requests are faked by the service. When offline, the widget falls back to simulated responses and shows an "offline: simulated" badge.
+- **Live widget:** sends real requests to the free practice API [JSONPlaceholder](https://jsonplaceholder.typicode.com). It needs no key, and write requests are faked by the service. When the request fails (offline, blocked by an ad-blocker or firewall, or a 6 s timeout), the widget falls back to simulated responses and shows an "offline: simulated" badge. Live requests reveal the user's IP address and the request content to that third-party service.
 
 ## Data persistence
 
 - **Quiz progress** is stored in the browser's `localStorage` under the key `api-course-progress-v1`, on this device only.
-- No server and no database are used: the course is a single-user static page, so local storage is enough. Clearing the site data resets the progress.
+- No server and no database are used: the course is a single-user static page, so local storage is enough. The **Reset progress** button on the *Key takeaways* page, or clearing the site data, resets it.
 
 ## User interaction
 
@@ -45,7 +45,7 @@ python3 -m http.server 8000      # then open http://localhost:8000
   - Explaining a topic forces you to understand it: status codes, idempotency, pagination and why API keys never belong in frontend code.
   - Keeping content as data (`lessons.js`) separate from the rendering logic makes the course easy to edit.
 - **Challenge:** the live demo depends on an external service, which may be down or blocked.
-- **How I approached it:** the widget has an offline fallback with simulated responses and a visible badge, so the course always works.
+- **How I approached it:** the widget has a fallback with simulated responses and a visible badge, so the course still works without the live API.
 
 ## Limitations and assistance
 
@@ -54,6 +54,8 @@ python3 -m http.server 8000      # then open http://localhost:8000
 - There are no accounts and no tracking of results.
 - Content is in English only.
 - There are no automated tests; the course was checked by hand.
+- Simulated responses are simplified (e.g. unknown GET paths return 200 with a note instead of 404).
+- `docs/knowledge_base.md` contains the course notes the lesson was based on.
 
 **Assistance:**
 - **AI:** Built with **Claude Code** (Anthropic), which was used for content drafting, code and the publication audit ([`AUDIT.md`](AUDIT.md)).
