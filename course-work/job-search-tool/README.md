@@ -1,6 +1,6 @@
 # Course work – Job Search Tool
 
-**Status:** Done, working end to end · **Stack:** Node.js 20+ (ESM, no framework), SQLite (`better-sqlite3`), vanilla HTML/JS frontend, free public job APIs · *Additional course work, not one of the three graded projects.*
+**Status:** Done, working end to end · **Stack:** Node.js 20.12+ (ESM, no framework), SQLite (`better-sqlite3`), vanilla HTML/JS frontend, free public job APIs · *Additional course work, not one of the three graded projects.*
 
 ![Search results](docs/screenshot_search.png)
 
@@ -54,7 +54,7 @@ Data is stored in **SQLite** in `data/jobs.db` (git-ignored, created on first st
 
 ## Setup
 
-**Requirements:** Node.js 20.12 or newer (tested with 20.20). `better-sqlite3` is a native module: if npm finds no prebuilt binary for your platform it compiles one, which needs build tools (Xcode Command Line Tools on macOS, `build-essential` + Python on Linux). `npm install` runs a `postinstall` step that copies the PDF.js / Tesseract assets (tens of MB) into `public/vendor/` (git-ignored). The optional Deep search needs the `claude` CLI installed and logged in.
+**Requirements:** Node.js 20.12 or newer (tested with 20.20). `better-sqlite3` is a native module: if npm finds no prebuilt binary for your platform it compiles one, which needs build tools (Xcode Command Line Tools on macOS, `build-essential` + Python on Linux). `npm install` runs a `postinstall` step that copies the PDF.js / Tesseract assets (tens of MB) into `public/vendor/` (git-ignored). The optional Deep search needs the `claude` CLI installed and logged in. `scripts/setup-cv.mjs` copies files from `tesseract.js-core`, which npm installs as a dependency of `tesseract.js`.
 
 ```bash
 cd course-work/job-search-tool
@@ -88,7 +88,7 @@ npm run search           # one-off job-board search with the keywords in config.
 - CV matching is a transparent keyword baseline of about 40 skills. It is not a hiring recommendation.
 - There is no cross-source deduplication.
 - There is no password reset and no email verification. The tool is meant for personal, local use.
-- The optional "Deep search" uses the local `claude` CLI and its subscription limits. It runs with web search/fetch as the only allowed tools, without a permission bypass, and with `ANTHROPIC_API_KEY` removed from its environment so it can never be billed to an API key.
+- The optional "Deep search" uses the local `claude` CLI and its subscription limits. It allows only web search/fetch, explicitly denies file, shell and sub-agent tools, runs in an empty temporary folder, uses no permission bypass, and with `ANTHROPIC_API_KEY` removed from its environment so it can never be billed to an API key.
 - `config.yml` holds my personal list of target companies; some slugs are best-effort guesses that are skipped when they do not resolve.
 - `tests/fixtures/` and `docs/sample_jobs.json` contain trimmed real job postings returned by the public APIs (RemoteOK data: © remoteok.com, attribution requested by its terms). They are kept as test data only.
 - The disabled Bundesagentur provider contains the API key that the official portal publishes for public use; it is not a personal secret.
@@ -202,5 +202,5 @@ docs/                      Screenshots, test log, auth proof, sample data
 - CSRF: state-changing requests must come from the app's own origin (on top of `SameSite=Lax` cookies).
 - Job URLs come from third parties, so links only accept `http(s)`; all dynamic text is HTML-escaped or inserted with `textContent`.
 - The server binds to `127.0.0.1` by default; set `COOKIE_SECURE=1` behind HTTPS.
-- Deep search shells out to the `claude` CLI with `execFile` (no shell, so the company name cannot inject commands) and with web search/fetch as the only allowed tools.
+- Deep search shells out to the `claude` CLI with `execFile` (no shell, so the company name cannot inject commands) allows only web search/fetch, denies file/shell/sub-agent tools and runs in an empty temporary folder.
 

@@ -5,7 +5,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 ## How the audit was run
 
 - **Date:** 2026-11-20
-- **Tool:** Claude Code (Anthropic). Each round ran in a fresh, read-only agent scoped to this folder, using the course audit prompt unchanged ("Audit this project for publication in a public GitHub repository …").
+- **Tool:** Claude Code (Anthropic). Each round ran in a fresh, read-only agent scoped to this folder, using the course audit prompt ("Audit this project for publication in a public GitHub repository …"). Round 1 used the prompt unchanged. Round 2 used the same prompt plus one instruction: verify each fix listed in this file.
 - **Rules:** the agent was not allowed to modify files, execute project code, commit or push.
 - **Inputs:** project files, `git status --ignored`, `git ls-files`, and the history of this folder.
 - **Review:** I reviewed the findings and classified each one. Fixes were made in separate commits, then the same prompt was run again (round 2).
@@ -42,7 +42,23 @@ Sanitized record of the publication audit required by the submission guidelines.
 
 ## Round 2 – re-check after fixes
 
-*See below (added after the re-run).*
+All fixes marked as done were confirmed in place: J3, J4, J8, J9 and J11, plus the `.env` preload. `loadEnvFile` keeps real environment variables. The history contains no `.env`, database or vendor files.
+
+| ID | New finding | Decision | Fix |
+|---|---|---|---|
+| R2-3 | Deep search did not deny the read-only tools (`Read`, `Glob`, `Grep`, `Task`). Prompt-injected web content could in theory read local files. | **Action required** | These tools are now denied too. The CLI runs in an empty temporary folder that is deleted afterwards. Comment and README describe exactly what is enforced. |
+| R2-4 | The status line said "Node.js 20+". | Fix | Changed to 20.12+. |
+| R2-5 | `load-env.mjs` swallowed every error. | Fix | Only a missing `.env` is ignored; other errors print a warning. |
+| R2-6 | `tesseract.js-core` is used by the setup script but is only a transitive dependency. | Documented | Noted in the README Setup section. |
+
+Tests after all fixes: 70/70 passing.
+
+Not verified: the deep-search hardening was not run against the live CLI (it uses subscription quota). It was checked by reading the code and with an import check.
+
+**Still open after round 2 (my own decisions, outside the code):**
+- Rewrite the Learning section in my own words and remove the `TODO-REVIEW` marker.
+- Decide on a LICENSE for the repository.
+- Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
 ## Remaining limitations
 

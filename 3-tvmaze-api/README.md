@@ -84,7 +84,7 @@ Without keys everything works except the OMDb/TMDB panels, which show "Not confi
 **Limitations:**
 - The watchlist is per browser (`localStorage`). There is no sync and no account.
 - The schedule covers a fixed list of 12 countries.
-- Chart.js and the fonts load from a CDN, so charts need an internet connection.
+- Chart.js and the fonts load from a CDN, so charts need an internet connection. Loading Google Fonts sends the visitor's IP address to Google; self-hosting the fonts would avoid that.
 - OMDb/TMDB matching needs the IMDb id that TVmaze provides, and some shows have none.
 - The app is designed for local use only (the server binds to `127.0.0.1`).
 

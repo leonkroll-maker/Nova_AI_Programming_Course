@@ -5,7 +5,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 ## How the audit was run
 
 - **Date:** 2026-11-20
-- **Tool:** Claude Code (Anthropic). Each round ran in a fresh, read-only agent scoped to this folder, using the course audit prompt unchanged ("Audit this project for publication in a public GitHub repository …").
+- **Tool:** Claude Code (Anthropic). Each round ran in a fresh, read-only agent scoped to this folder, using the course audit prompt ("Audit this project for publication in a public GitHub repository …"). Round 1 used the prompt unchanged. Round 2 used the same prompt plus one instruction: verify each fix listed in this file.
 - **Rules:** the agent was not allowed to modify files, execute project code, commit or push.
 - **Inputs:** project files, `git status --ignored`, `git ls-files`, and the history of this folder.
 - **Review:** I reviewed the findings and classified each one. Fixes were made in separate commits, then the same prompt was run again (round 2).
@@ -36,10 +36,27 @@ Sanitized record of the publication audit required by the submission guidelines.
 
 ## Round 2 – re-check after fixes
 
-*See below (added after the re-run).*
+All fixes marked as done were confirmed in place:
+- **A1:** done.
+- **A3:** the cropped screenshot is in place.
+- **A4:** the try/catch returns 400.
+- **A8–A12:** README updates done.
+
+| ID | New finding | Decision | Fix |
+|---|---|---|---|
+| R2-1 | The uncropped start screenshot (browser profile name) is still in Git history and on the remote. A3 is only fixed in the current version. | Pending (author decision) | A history rewrite would remove it; see Remaining limitations. |
+| R2-3 | The tool description said "prompt unchanged", but round 2 added a re-check instruction. | Fix | Wording corrected above. |
+| R2-6 | `screenshot-quiz.png` had a small, harmless XMP block. | Fix | Re-encoded without metadata. |
+
+**Still open after round 2 (my own decisions, outside the code):**
+- Rewrite the Learning section in my own words and remove the `TODO-REVIEW` marker.
+- Decide on a LICENSE for the repository.
+- Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
+- Confirm that the course notes in `docs/knowledge_base.md` may be published (A7), or remove the file.
 
 ## Remaining limitations
 
+- **Old screenshot in history:** the uncropped start screenshot (browser profile name only) remains in the Git history until the history is rewritten.
 - **Not executed by the audit:** runtime behaviour was not run by the audit. The A4 fix was checked by reading the code and with a syntax check. There are no automated tests.
 - **Author email:** the commit author email (my personal address) is part of the Git metadata of the whole repository. Whether to rewrite it to a GitHub noreply address before publishing is a repo-wide decision I make before the repository goes public.
 - **Finding no issues does not prove the project is safe.**

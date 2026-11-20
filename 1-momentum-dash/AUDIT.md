@@ -5,7 +5,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 ## How the audit was run
 
 - **Date:** 2026-11-20
-- **Tool:** Claude Code (Anthropic). Each round ran in a fresh, read-only agent scoped to this folder, using the course audit prompt unchanged ("Audit this project for publication in a public GitHub repository …").
+- **Tool:** Claude Code (Anthropic). Each round ran in a fresh, read-only agent scoped to this folder, using the course audit prompt ("Audit this project for publication in a public GitHub repository …"). Round 1 used the prompt unchanged. Round 2 used the same prompt plus one instruction: verify each fix listed in this file.
 - **Rules:** the agent was not allowed to modify files, execute project code, commit or push.
 - **Inputs:** project files, `git status --ignored`, `git ls-files`, and the history of this folder.
 - **Review:** I reviewed the findings and classified each one. Fixes were made in separate commits, then the same prompt was run again (round 2).
@@ -37,7 +37,26 @@ Sanitized record of the publication audit required by the submission guidelines.
 
 ## Round 2 – re-check after fixes
 
-*See below (added after the re-run).*
+All fixes marked as done were confirmed in place:
+- The screenshot now shows only the page and has no metadata (M1).
+- `AUDIT.md` exists (M2).
+- The file list (M4), persistence notes (M5) and `.gitignore` (M8) are updated.
+- `.gitkeep` is removed (M11).
+
+No secrets or personal data were found in tracked files or in history.
+
+| ID | New finding | Decision | Fix |
+|---|---|---|---|
+| R2-2 | The uncropped screenshot is still in Git history. | Pending (author decision) | A history rewrite is needed if it must go; see Remaining limitations. |
+| R2-6 | The table skipped M10 (round-1 note: "README covers all topics", no action). | Fix | Noted here. |
+| R2-7 | The OAuth scope `calendar.events` includes write access. | Fix | Documented in the Data collection table. |
+
+Tests after all fixes: 23/23 passing.
+
+**Still open after round 2 (my own decisions, outside the code):**
+- Rewrite the Learning section in my own words and remove the `TODO-REVIEW` marker.
+- Decide on a LICENSE for the repository.
+- Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
 ## Remaining limitations
 

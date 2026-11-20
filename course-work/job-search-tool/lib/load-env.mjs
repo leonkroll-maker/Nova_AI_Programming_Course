@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 try {
   process.loadEnvFile(fileURLToPath(new URL("../.env", import.meta.url)));
-} catch {
-  /* no .env file: the app runs with the keyless sources only */
+} catch (err) {
+  // A missing .env is fine (keyless sources only); anything else is worth a warning.
+  if (err.code !== "ENOENT") console.warn(`Could not load .env: ${err.message}`);
 }

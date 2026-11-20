@@ -5,7 +5,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 ## How the audit was run
 
 - **Date:** 2026-11-20
-- **Tool:** Claude Code (Anthropic). Each round ran in a fresh, read-only agent scoped to this folder, using the course audit prompt unchanged ("Audit this project for publication in a public GitHub repository …").
+- **Tool:** Claude Code (Anthropic). Each round ran in a fresh, read-only agent scoped to this folder, using the course audit prompt ("Audit this project for publication in a public GitHub repository …"). Round 1 used the prompt unchanged. Round 2 used the same prompt plus one instruction: verify each fix listed in this file.
 - **Rules:** the agent was not allowed to modify files, execute project code, commit or push.
 - **Inputs:** project files, `git status --ignored`, `git ls-files`, and the history of this folder.
 - **Review:** I reviewed the findings and classified each one. Fixes were made in separate commits, then the same prompt was run again (round 2).
@@ -36,7 +36,23 @@ Sanitized record of the publication audit required by the submission guidelines.
 
 ## Round 2 – re-check after fixes
 
-*See below (added after the re-run).*
+All fixes marked as done were confirmed in place: T1, T3, T4, T7, T8 and T9. `process.loadEnvFile()` does not override variables that are already set. The `.env` is ignored and absent from all history.
+
+| ID | New finding | Decision | Fix |
+|---|---|---|---|
+| R2-5 | Google Fonts sends the visitor's IP address to Google. | Documented | Added to Limitations (local-only app). |
+| R2-6 | A code comment referred to a folder outside the project. | Fix | Comment reworded (`public/js/store.js`). |
+| R2-7 | `tvmaze_design_system.md` is referenced but not included. | Accepted | The README says so explicitly. |
+
+Checked separately (the auditor cannot run code):
+- The Stats view loads Chart.js with the SRI hash (headless Chrome).
+- The server reports keys from `.env` as set.
+- Tests: 8/8 passing.
+
+**Still open after round 2 (my own decisions, outside the code):**
+- Rewrite the Learning section in my own words and remove the `TODO-REVIEW` marker.
+- Decide on a LICENSE for the repository.
+- Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
 ## Remaining limitations
 

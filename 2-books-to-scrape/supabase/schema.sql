@@ -42,7 +42,7 @@ create index day_price_date_idx    on public.day_price (departure_date);
 create index flight_offer_run_idx  on public.flight_offer (run_id, price);
 
 -- Security: public read-only (prices are not sensitive); writes only via the
--- service-role key used locally by the collector (bypasses RLS, never in repo).
+-- secret key (formerly "service_role") used locally by the scripts (bypasses RLS, never in repo).
 alter table public.search_run   enable row level security;
 alter table public.day_price    enable row level security;
 alter table public.flight_offer enable row level security;

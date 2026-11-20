@@ -5,7 +5,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 ## How the audit was run
 
 - **Date:** 2026-11-20
-- **Tool:** Claude Code (Anthropic). Each round ran in a fresh, read-only agent scoped to this folder, using the course audit prompt unchanged ("Audit this project for publication in a public GitHub repository …").
+- **Tool:** Claude Code (Anthropic). Each round ran in a fresh, read-only agent scoped to this folder, using the course audit prompt ("Audit this project for publication in a public GitHub repository …"). Round 1 used the prompt unchanged. Round 2 used the same prompt plus one instruction: verify each fix listed in this file.
 - **Rules:** the agent was not allowed to modify files, execute project code, commit or push.
 - **Inputs:** project files, `git status --ignored`, `git ls-files`, and the history of this folder.
 - **Review:** I reviewed the findings and classified each one. Fixes were made in separate commits, then the same prompt was run again (round 2).
@@ -40,7 +40,20 @@ Sanitized record of the publication audit required by the submission guidelines.
 
 ## Round 2 – re-check after fixes
 
-*See below (added after the re-run).*
+All fixes marked as done were confirmed in place: B1, B3, R1–R6, R9 and R10. `AUDIT.md` itself contains no secrets, project reference or email. The ignore rules and the history are clean.
+
+| ID | New finding | Decision | Fix |
+|---|---|---|---|
+| R2-5 | The schema comment said "service-role key", while the README says "secret key". | Fix | Wording aligned in `supabase/schema.sql`. |
+| R2-6 | `innerHTML` is used for KPI cards and filter buttons. | Accepted | Only numbers and formatted dates are inserted there; not exploitable. |
+| R2-7 | The accidental live `--db` run is recorded. | Accepted | Transparent, harmless. |
+
+Not verifiable for the auditor (no network): the SRI hash. I checked it separately by computing it from the CDN file and rendering the dashboard in headless Chrome; the charts load.
+
+**Still open after round 2 (my own decisions, outside the code):**
+- Rewrite the Learning section in my own words and remove the `TODO-REVIEW` marker.
+- Decide on a LICENSE for the repository.
+- Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
 ## Remaining limitations
 

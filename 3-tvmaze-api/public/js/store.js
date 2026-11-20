@@ -1,4 +1,4 @@
-// Watchlist persistence in localStorage (same try/catch pattern as course-work/api-learning).
+// Watchlist persistence in localStorage; every access is wrapped in try/catch (storage may be full or blocked).
 import { parseWatchlist } from "./mappers.mjs";
 
 const STORE_KEY = "tvmaze.watchlist.v1";

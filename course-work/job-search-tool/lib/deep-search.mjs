@@ -1,6 +1,8 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { readFile } from "node:fs/promises";
+import { readFile, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import yaml from "js-yaml";
 import { matchesTitleFilter } from "./filter.mjs";
 import { mergeJobs } from "./store.mjs";
@@ -55,10 +57,12 @@ function titleCase(name) {
 // existing Claude Code login (no separate API key: it runs on the user's Claude
 // subscription and counts against its usage limits). Uses execFile (not a
 // shell) so the user-supplied company name can never be interpreted as shell
-// syntax. Only web search/fetch are allowed; everything that could touch the
-// local machine is explicitly denied. No permission bypass: in -p mode any tool
-// outside --allowedTools is refused, and ANTHROPIC_API_KEY is removed from the
-// child environment so the run can never be billed to an API key.
+// syntax. Only web search/fetch are allowed. File, shell and sub-agent tools
+// (Bash, Edit, Write, NotebookEdit, Read, Glob, Grep, Task) are explicitly
+// denied, and the CLI runs in an empty temporary directory, so prompt-injected
+// web content has no project files to work with. No permission bypass, and
+// ANTHROPIC_API_KEY is removed from the child environment so the run can never
+// be billed to an API key. User-level Claude settings still apply to the CLI.
 async function runDeepSearch(name) {
   const args = [
     "-p",
@@ -70,7 +74,7 @@ async function runDeepSearch(name) {
     "--allowedTools",
     "WebSearch,WebFetch",
     "--disallowedTools",
-    "Bash,Edit,Write,NotebookEdit",
+    "Bash,Edit,Write,NotebookEdit,Read,Glob,Grep,Task",
     "--max-budget-usd",
     String(MAX_BUDGET_USD),
   ];
@@ -79,13 +83,18 @@ async function runDeepSearch(name) {
   const env = { ...process.env };
   delete env.ANTHROPIC_API_KEY;
 
-  const { stdout } = await execFileAsync("claude", args, {
-    env,
-    timeout: TIMEOUT_MS,
-    maxBuffer: 10 * 1024 * 1024,
-  });
-
-  return JSON.parse(stdout);
+  const cwd = await mkdtemp(path.join(tmpdir(), "deep-search-"));
+  try {
+    const { stdout } = await execFileAsync("claude", args, {
+      cwd,
+      env,
+      timeout: TIMEOUT_MS,
+      maxBuffer: 10 * 1024 * 1024,
+    });
+    return JSON.parse(stdout);
+  } finally {
+    await rm(cwd, { recursive: true, force: true });
+  }
 }
 
 export async function deepSearchCompany(name) {

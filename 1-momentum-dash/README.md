@@ -23,7 +23,7 @@ My version of the [Momentum Dash](https://momentumdash.com) browser extension. F
 | Daily goal, Pomodoro sessions, ratings, optional "What distracted you?" note | The user | Typed or clicked on the New Tab page. |
 | Custom background | The user | Image upload on the Options page, resized to 1920 px in the browser. |
 | GitHub top task + streak (optional) | GitHub REST and GraphQL API | `fetch` with the user's own token, cached for 10 min. No token means no request. |
-| Calendar events (optional) | Google Calendar API | `chrome.identity` OAuth with the user's own Google account, cached for 5 min. |
+| Calendar events (optional) | Google Calendar API | `chrome.identity` OAuth with the user's own Google account, cached for 5 min. The scope `calendar.events` includes write access, which only **Block 90 min** uses to create an event. |
 
 ## Data persistence
 
