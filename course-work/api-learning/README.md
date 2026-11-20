@@ -39,13 +39,8 @@ python3 -m http.server 8000      # then open http://localhost:8000
 
 ## Learning
 
-<!-- TODO-REVIEW: rewrite this section in your own words before submitting -->
-
-- **What I learned:**
-  - Explaining a topic forces you to understand it: status codes, idempotency, pagination and why API keys never belong in frontend code.
-  - Keeping content as data (`lessons.js`) separate from the rendering logic makes the course easy to edit.
-- **Challenge:** the live demo depends on an external service, which may be down or blocked.
-- **How I approached it:** the widget has a fallback with simulated responses and a visible badge, so the course still works without the live API.
+- **What I learned:** I learned something about the content itself (what APIs are, how requests, status codes and authentication work) and about the technical nature of APIs. Understanding that helps me when I build things that use or provide an API.
+- **Design point:** the live demo depends on an external practice API, which can be down or blocked. That is why the widget falls back to simulated responses with a visible badge.
 
 ## Limitations and assistance
 

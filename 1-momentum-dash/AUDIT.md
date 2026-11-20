@@ -30,7 +30,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 | M6 | The GitHub token is stored unencrypted in `chrome.storage.local`. | Possible concern | Accepted, documented | This is the normal pattern for a local extension. The README now recommends a fine-grained, read-only token with an expiry date. |
 | M7 | The OAuth `client_id` in `manifest.json` is a placeholder. A real one could be committed by mistake later. | Possible concern | Documented | README note added. A client ID is not a secret. |
 | M8 | `.gitignore` is adequate. Packed-extension files could be added. | Recommendation | Fix | Added `*.crx`, `*.pem`, `*.zip` (`6e31e40`). |
-| M9 | There is no LICENSE file. | Recommendation | Pending (author decision) | Repo-wide decision, see root README. |
+| M9 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
 | M11 | `img/.gitkeep` is unnecessary; a large background image uses storage quota. | Recommendation | Fix / documented | `.gitkeep` removed; quota note in README (`6e31e40`). |
 
 **No secrets were found** in tracked files or in the folder's history. The OAuth client ID is a placeholder. The README claims (23 tests, 10 storage keys, cache durations, timer values) matched the code.
@@ -54,7 +54,6 @@ No secrets or personal data were found in tracked files or in history.
 Tests after all fixes: 23/23 passing.
 
 **Still open after round 2 (my own decisions, outside the code):**
-- Decide on a LICENSE for the repository.
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
 ## Remaining limitations

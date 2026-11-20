@@ -32,7 +32,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 | R5 | `--db` without Supabase settings failed with a raw `KeyError`. | Confirmed (usability) | Fix | Clear error message (`ba3f62a`). |
 | R6 | `open` works on macOS only; `.env.example` did not explain the variables. | Recommendation | Fix | README note; commented `.env.example` (secret vs publishable key) (`ba3f62a`). |
 | R7 | `requirements.txt` has no upper version bounds. | Recommendation | Accepted | Only two stable, widely used packages. Tested with requests 2.34 / beautifulsoup4 4.15. |
-| R8 | There is no LICENSE file. | Recommendation | Pending (author decision) | Repo-wide decision. |
+| R8 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
 | R9 | There were unused `.gitkeep` placeholders. | Recommendation | Fix | Removed (`ba3f62a`). |
 | R10 | The origin of the dashboard demo data was undocumented. | Recommendation | Fix | README states it is a copy of a real run (`ba3f62a`). |
 
@@ -51,7 +51,6 @@ All fixes marked as done were confirmed in place: B1, B3, R1–R6, R9 and R10. `
 Not verifiable for the auditor (no network): the SRI hash. I checked it separately by computing it from the CDN file and rendering the dashboard in headless Chrome; the charts load.
 
 **Still open after round 2 (my own decisions, outside the code):**
-- Decide on a LICENSE for the repository.
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
 ## Remaining limitations

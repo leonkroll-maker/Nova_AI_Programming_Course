@@ -23,12 +23,12 @@ Sanitized record of the publication audit required by the submission guidelines.
 | ID | Finding | Type | Decision | Fix |
 |---|---|---|---|---|
 | A1 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
-| A2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | I rewrite the section in my own words and remove the marker. |
+| A2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
 | A3 | The start screenshot showed the browser profile name and toolbar. | Confirmed (personal data, low) | Fix | Cropped to the page (`cbe2de9`). |
 | A4 | Offline PUT/PATCH with invalid JSON threw an uncaught error and froze the Send button. | Confirmed (bug) | Fix | try/catch, returns 400 like POST (`cbe2de9`). |
-| A5 | The commit author email becomes public. | Possible concern | Pending (author decision) | Repo-wide. |
-| A6 | There is no LICENSE file. | Recommendation | Pending (author decision) | Repo-wide. |
-| A7 | The rights to republish `docs/knowledge_base.md` (course notes) are unclear. | Possible concern | Pending (author check) | I confirm with the course that the notes may be published, or remove the file. |
+| A5 | The commit author email becomes public. | Possible concern | Fix | MIT `LICENSE` added at the repo root. |
+| A6 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
+| A7 | The rights to republish `docs/knowledge_base.md` (course notes) are unclear. | Possible concern | Accepted | The file only contains general API concepts, no secrets or personal data. It is kept. |
 | A8–A11 | README wording: "always works" was overstated; fallback triggers; reset button; privacy note on the third-party API. | Recommendation | Fix | README updated (`cbe2de9`). |
 | A12 | Simulated responses are simplified. | Limitation | Documented | README Limitations. |
 
@@ -50,9 +50,8 @@ All fixes marked as done were confirmed in place:
 
 **Still open after round 2 (my own decisions, outside the code):**
 - Rewrite the Learning section in my own words and remove the `TODO-REVIEW` marker.
-- Decide on a LICENSE for the repository.
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
-- Confirm that the course notes in `docs/knowledge_base.md` may be published (A7), or remove the file.
+
 
 ## Remaining limitations
 

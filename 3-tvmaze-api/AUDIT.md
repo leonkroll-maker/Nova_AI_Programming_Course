@@ -27,7 +27,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 | T3 | `npm start` used `--env-file-if-exists`, which early Node 20 releases do not support, while `engines` allowed any Node ≥ 20. | Possible concern | Fix | `server.mjs` loads `.env` with `process.loadEnvFile()`; `engines` is now `>=20.12` (`34b4f87`). |
 | T4 | The README said "5 min" cache for all browser calls; Wikipedia/OMDb/TMDB use 1 h. | Confirmed (docs) | Fix | README corrected (`34b4f87`). |
 | T5 | The screenshot shows a show poster served by TVmaze. | Possible concern | Accepted | Normal for a non-commercial demo; TVmaze is credited. |
-| T6 | There is no LICENSE file. | Recommendation | Pending (author decision) | Repo-wide decision. |
+| T6 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
 | T7 | Chart.js was injected from a CDN without Subresource Integrity. | Recommendation | Fix | `integrity` + `crossOrigin` set (`34b4f87`). |
 | T8 | The project `.gitignore` relied on the root one for `.env.*`/logs. | Recommendation | Fix | Rules added (`34b4f87`). |
 | T9 | A malformed URL hash (e.g. `#/search/%E0`) threw outside the `try` and left a blank view. | Confirmed (bug) | Fix | Safe decoding (`34b4f87`). |
@@ -50,7 +50,6 @@ Checked separately (the auditor cannot run code):
 - Tests: 8/8 passing.
 
 **Still open after round 2 (my own decisions, outside the code):**
-- Decide on a LICENSE for the repository.
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
 ## Remaining limitations

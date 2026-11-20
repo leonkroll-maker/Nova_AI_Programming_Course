@@ -27,6 +27,10 @@ These were built during the course but are not among the three graded projects. 
 - **Process:** each project was built on its own feature branch and merged via pull request (see the [closed PRs](../../pulls?q=is%3Apr+is%3Aclosed)).
 - Everything in this repository (code, comments, docs, UI text) is written in English.
 
+## License
+
+The code is released under the [MIT License](LICENSE). Third-party data keeps its own terms: TVmaze and Wikipedia content is CC BY-SA, OMDb/TMDB data and the Ignav fares belong to their providers (see the credits in each project README).
+
 ## Publication audit
 
 Before publishing, every project was audited with the course audit prompt:

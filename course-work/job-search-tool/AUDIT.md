@@ -30,7 +30,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 | J6 | Test fixtures and sample data contain trimmed real job postings. | Possible concern | Accepted, documented | Used as test data only; source attribution noted in README. |
 | J8 | The User-Agent contained a placeholder URL. | Recommendation | Fix | Repo URL (`3041898`). |
 | J9 | `.env.example` said Bundesagentur works without a key. | Confirmed (docs) | Fix | Corrected (`3041898`). |
-| J10 | There is no LICENSE file. | Recommendation | Pending (author decision) | Repo-wide decision. |
+| J10 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
 | J11 | Setup notes were missing: native build tools for `better-sqlite3`, postinstall asset size, OCR data dependency, `claude` CLI login. | Recommendation | Fix | README updated (`3041898`). |
 | J12 | `config.yml` is a personal company list. | Recommendation | Documented | No secrets in it; noted in README. |
 | – | (Found while fixing) `--env-file-if-exists` vs. `engines >=20.6`, same issue as in the TVmaze project. | Possible concern | Fix | `.env` is loaded by a preload module; `engines >=20.12` (`3041898`). |
@@ -56,7 +56,6 @@ Tests after all fixes: 70/70 passing.
 Not verified: the deep-search hardening was not run against the live CLI (it uses subscription quota). It was checked by reading the code and with an import check.
 
 **Still open after round 2 (my own decisions, outside the code):**
-- Decide on a LICENSE for the repository.
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
 ## Remaining limitations
