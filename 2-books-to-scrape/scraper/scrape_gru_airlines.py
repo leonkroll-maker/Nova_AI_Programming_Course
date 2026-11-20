@@ -24,7 +24,7 @@ from collect_flights import load_env
 
 URL = ("https://en.wikipedia.org/wiki/"
        "S%C3%A3o_Paulo/Guarulhos%E2%80%93Governador_Andr%C3%A9_Franco_Montoro_International_Airport")
-USER_AGENT = "nova-course-scraper/0.1 (educational)"
+USER_AGENT = "nova-course-scraper/0.1 (educational; +https://github.com/leonkroll-maker/Nova_AI_Programming_Course)"
 
 
 def parse_table(html: str) -> list[dict]:
@@ -61,6 +61,8 @@ def parse_table(html: str) -> list[dict]:
 
 
 def upsert_supabase(rows: list[dict]) -> None:
+    if not (os.environ.get("SUPABASE_URL") and os.environ.get("SUPABASE_KEY")):
+        sys.exit("SUPABASE_URL/SUPABASE_KEY missing in .env (see .env.example), or run without --db")
     key = os.environ["SUPABASE_KEY"]
     r = requests.post(
         os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/airline_route?on_conflict=airline,origin_city,destination",

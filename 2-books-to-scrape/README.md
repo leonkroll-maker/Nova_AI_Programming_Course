@@ -63,7 +63,7 @@ The data is stored in **Supabase (Postgres)**. A hosted database lets the script
    - the price history across runs
    - the cheapest concrete flights
    - a cross-check of which airlines serve the route
-3. Without `dashboard/config.js` the dashboard shows built-in demo data, so it can be tried without any account.
+3. Without `dashboard/config.js` the dashboard shows built-in demo data, so it can be tried without any account. The demo data in `dashboard/sample-data.js` is a copy of a real collector run (`docs/sample_flights.json`).
 
 ## Setup
 
@@ -79,7 +79,7 @@ pip install -r requirements.txt          # requests, beautifulsoup4
 ```bash
 python scraper/scrape_books.py --limit 5            # scrape 5 books, print JSON
 python scraper/scrape_gru_airlines.py --limit 10    # scrape 10 airline rows, print JSON
-open dashboard/index.html                           # demo data
+open dashboard/index.html                           # demo data (macOS; on Linux/Windows open the file in any browser)
 ```
 
 **Full pipeline with a database:**
@@ -96,6 +96,8 @@ open dashboard/index.html                           # demo data
    python scraper/scrape_gru_airlines.py --db                                # upsert airline routes
    ```
 4. Run `cp dashboard/config.example.js dashboard/config.js` and enter the project URL and the **publishable** key. Then open `dashboard/index.html`.
+
+Regenerate the full airline list used as proof: `python scraper/scrape_gru_airlines.py --out docs/airline_routes_full.json`.
 
 ## Learning
 
@@ -121,6 +123,8 @@ open dashboard/index.html                           # demo data
 - Prices are in USD.
 - The Wikipedia table is community-edited and shows which airlines serve a route, not fares.
 - Collection runs manually. There is no scheduler.
+- The dashboard is fixed to the route MUC → GRU. Other `--origin` / `--destination` values are stored but not shown.
+- Republishing sample fares from the Ignav API in `docs/` was not checked against Ignav's terms of use.
 - Live data needs your own Supabase project and Ignav key.
 
 **Assistance:**

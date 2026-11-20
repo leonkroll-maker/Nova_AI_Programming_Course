@@ -94,7 +94,7 @@
 </main>
 <footer>Data: Ignav API · Storage: Supabase · Prices in USD · Daily prices are estimates</footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="config.js" onerror="void 0"></script>
 <script src="sample-data.js"></script>
 <script>
@@ -175,10 +175,13 @@ function render({ run, history, routes, source }) {
     [...$("filters").children].forEach((x) => x.setAttribute("aria-pressed", x === b)); drawTable(run.offers, b.dataset.k); };
 }
 
+// Values from the API/DB are escaped before they go into innerHTML.
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
 function drawTable(offers, k) {
   const rows = offers.filter((o) => k === "all" || o.stops === +k).sort((a, b) => a.price - b.price).slice(0, 15);
   $("rows").innerHTML = rows.map((o) => `<tr>
-    <td>${day(o.departure_date)}</td><td>${o.carrier ?? "–"}</td>
+    <td>${day(o.departure_date)}</td><td>${o.carrier != null ? esc(o.carrier) : "–"}</td>
     <td><span class="badge ${o.stops === 0 ? "direct" : ""}">${o.stops === 0 ? "Direct" : o.stops + " stop"}</span></td>
     <td>${o.duration_minutes ? dur(o.duration_minutes) : "–"}</td>
     <td>${clock(o.departs_local)} → ${clock(o.arrives_local)}</td><td class="price">${usd(o.price)}</td></tr>`).join("");

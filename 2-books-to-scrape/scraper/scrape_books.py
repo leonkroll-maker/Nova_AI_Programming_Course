@@ -16,7 +16,7 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE = "https://books.toscrape.com/catalogue/"
-USER_AGENT = "nova-course-scraper/0.1 (educational)"
+USER_AGENT = "nova-course-scraper/0.1 (educational; +https://github.com/leonkroll-maker/Nova_AI_Programming_Course)"
 RATINGS = {"One": 1, "Two": 2, "Three": 3, "Four": 4, "Five": 5}
 
 
