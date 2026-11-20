@@ -4,6 +4,7 @@ import { seasonAverages, episodeRatings, distribution } from "../mappers.mjs";
 import { escapeHtml, message } from "../render.js";
 
 const CHART_JS = "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js";
+const CHART_JS_SRI = "sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw=="; // Subresource Integrity: the browser rejects a modified file
 const PALETTE = ["#3CE5B4", "#F5C518", "#FF4757", "#F5A623", "#6C8CFF", "#C77DFF", "#4CC9F0", "#9BA3B8"];
 let chartLib;
 let charts = [];
@@ -11,7 +12,7 @@ let charts = [];
 function loadChartJs() {
   chartLib ||= new Promise((resolve, reject) => {
     if (window.Chart) return resolve(window.Chart);
-    const s = Object.assign(document.createElement("script"), { src: CHART_JS });
+    const s = Object.assign(document.createElement("script"), { src: CHART_JS, integrity: CHART_JS_SRI, crossOrigin: "anonymous" });
     s.onload = () => resolve(window.Chart);
     s.onerror = () => { chartLib = null; reject(new Error("Could not load Chart.js (offline?)")); };
     document.head.appendChild(s);

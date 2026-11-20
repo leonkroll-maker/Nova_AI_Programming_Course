@@ -1,6 +1,6 @@
 # 3 – TVmaze API: TV dashboard
 
-**Status:** Working locally · **Stack:** vanilla JavaScript (ES modules) + a small dependency-free Node server (Node ≥ 20)
+**Status:** Working locally · **Stack:** vanilla JavaScript (ES modules) + a small dependency-free Node server (Node ≥ 20.12)
 
 ![Show details](docs/screenshot-show.png)
 
@@ -29,7 +29,7 @@ All data is fetched **live from public APIs at the moment you use the app**. Not
 | TMDB score, trailer, providers | TMDB (optional key) | Local server proxy `/api/tmdb`, key from `.env` |
 
 TVmaze allows about 20 calls per 10 s. The app stays well below that:
-- responses are cached in memory for 5 minutes
+- responses are cached in memory (TVmaze 5 min, Wikipedia/OMDb/TMDB 1 h)
 - typing in the search box is debounced (300 ms)
 - episodes and cast are embedded in one call
 - on HTTP 429 the app backs off and retries
@@ -37,7 +37,7 @@ TVmaze allows about 20 calls per 10 s. The app stays well below that:
 ## Data persistence
 
 - **Watchlist:** stored in the browser's **`localStorage`** under the key `tvmaze.watchlist.v1`. It holds show ids, basic show info and watched episodes. It is personal, small and needs no account, so a database would add setup without any benefit. **Export/Import** as JSON lets you move it to another browser.
-- **API responses:** cached only temporarily (5 min in the browser, 1 h in the server proxy, in memory). They are not stored on disk.
+- **API responses:** cached only temporarily in memory (browser: 5 min for TVmaze, 1 h for Wikipedia/OMDb/TMDB; server proxy: 1 h). They are not stored on disk.
 - **API keys:** only in `.env` on your machine (git-ignored). They are never sent to the browser.
 
 ## User interaction
@@ -53,7 +53,7 @@ TVmaze allows about 20 calls per 10 s. The app stays well below that:
 
 ## Setup
 
-**Requirements:** Node.js 20 or newer. There are no npm dependencies, so `npm install` is not needed.
+**Requirements:** Node.js 20.12 or newer (tested with 20.20). There are no npm dependencies, so `npm install` is not needed.
 
 ```bash
 cd 3-tvmaze-api

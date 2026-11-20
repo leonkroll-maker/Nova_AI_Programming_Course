@@ -5,6 +5,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+// Load .env if present (Node >= 20.12). Real environment variables take precedence.
+try { process.loadEnvFile(path.join(path.dirname(fileURLToPath(import.meta.url)), ".env")); } catch { /* no .env: keys stay optional */ }
+
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "public");
 const PORT = Number(process.env.PORT) || 8001;
 const HOST = "127.0.0.1";

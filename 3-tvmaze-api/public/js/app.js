@@ -19,7 +19,8 @@ let controller = null;
 async function route() {
   controller?.abort();
   controller = new AbortController();
-  const [name = "search", ...params] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+  const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+  const [name = "search", ...params] = location.hash.replace(/^#\/?/, "").split("/").map(safeDecode);
   const mod = routes[name] || search;
   const active = routes[name] ? name : "search";
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("active", a.dataset.route === active));
