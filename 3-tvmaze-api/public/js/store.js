@@ -1,4 +1,4 @@
-// Watchlist persistence in localStorage (same try/catch pattern as 04-api-learning).
+// Watchlist persistence in localStorage (same try/catch pattern as course-work/api-learning).
 import { parseWatchlist } from "./mappers.mjs";
 
 const STORE_KEY = "tvmaze.watchlist.v1";
