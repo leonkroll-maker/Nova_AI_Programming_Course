@@ -23,7 +23,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 | ID | Finding | Type | Decision | Fix |
 |---|---|---|---|---|
 | B1 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
-| B2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | I rewrite the section in my own words and remove the marker. |
+| B2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
 | B3 | `docs/airline_routes_full.json` was tracked but not documented. | Confirmed (docs) | Fix | README shows how it is generated; attribution (CC BY-SA) already present (`ba3f62a`). |
 | R1 | The scraper User-Agent had no contact URL (Wikimedia policy asks for one). | Recommendation | Fix | Repo URL added (`ba3f62a`). |
 | R2 | Chart.js was loaded from a CDN without Subresource Integrity. | Recommendation | Fix | `integrity` + `crossorigin` added (`ba3f62a`). |
@@ -51,7 +51,6 @@ All fixes marked as done were confirmed in place: B1, B3, R1–R6, R9 and R10. `
 Not verifiable for the auditor (no network): the SRI hash. I checked it separately by computing it from the CDN file and rendering the dashboard in headless Chrome; the charts load.
 
 **Still open after round 2 (my own decisions, outside the code):**
-- Rewrite the Learning section in my own words and remove the `TODO-REVIEW` marker.
 - Decide on a LICENSE for the repository.
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 

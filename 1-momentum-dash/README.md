@@ -69,18 +69,9 @@ node --test test/        # 23 tests
 
 ## Learning
 
-<!-- TODO-REVIEW: rewrite this section in your own words before submitting -->
-
-- **What I learned:**
-  - How a Manifest V3 extension is split into a New Tab page, an Options page and a background service worker.
-  - Why `chrome.storage` is used instead of `localStorage`.
-  - How to keep pure logic (Pomodoro state transitions, date keys, calendar gap search) in separate modules so it can be unit-tested with `node --test` without a browser.
-- **Challenge:** the Pomodoro timer has to keep running when the New Tab page is closed. A simple `setInterval` countdown in the page would stop with the tab, and Chrome also stops idle MV3 service workers after a short time, so the background script cannot just keep counting either.
-- **How I approached it:**
-  - The timer now stores absolute timestamps (`phaseStartedAt`, duration) and computes the remaining time from the clock instead of counting.
-  - The phase end is scheduled with `chrome.alarms` in the service worker, which wakes up even if no tab is open.
-  - A finished session that happened while no tab was open shows its rating modal on the next new tab.
-  - The state transitions live in `js/pomodoro-engine.js` and are covered by tests.
+- **What I learned:** I knew Chrome extensions as a user, but not that I could build my own. I learned how a Manifest V3 extension is put together: a New Tab page, an Options page and a background service worker, with `chrome.storage` for the data.
+- **Challenge:** the connections to external services, Google Calendar for example. They need credentials of my own (an OAuth client ID for Calendar, a token for GitHub), which is why both widgets are optional and stay hidden until they are set up.
+- **How I worked:** Claude Code gave me the framework to work in. I chose the features and decided the scope myself.
 
 ## Limitations and assistance
 

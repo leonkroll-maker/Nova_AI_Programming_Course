@@ -7,7 +7,7 @@ Submission repository for the course. Each project lives in its own folder with 
 | # | Project | Folder | What it is | Stack |
 |---|---|---|---|---|
 | 1 | **Momentum Dash replica** | [`1-momentum-dash/`](1-momentum-dash/) | *Focus Tab*: a Chrome New Tab extension with greeting, clock, hourly quote, daily goal, Pomodoro and optional GitHub/Calendar widgets | Manifest V3, vanilla JS, `chrome.storage` |
-| 2 | **Books to Scrape** | [`2-books-to-scrape/`](2-books-to-scrape/) | Scrape/collect data → store it in a database → dashboard. Applied to flight prices Munich → São Paulo; includes the books.toscrape.com scraper as the first pipeline proof | Python, BeautifulSoup, Supabase (Postgres), HTML + Chart.js |
+| 2 | **Books to Scrape** | [`2-books-to-scrape/`](2-books-to-scrape/) | Scrape/collect data → store it in a database → dashboard. I missed that lesson (agreed with the professor) and applied the same requirements to my own use case: flight prices Munich → São Paulo for my exchange semester. Includes the books.toscrape.com scraper as the first pipeline proof | Python, BeautifulSoup, Supabase (Postgres), HTML + Chart.js |
 | 3 | **TVmaze API** | [`3-tvmaze-api/`](3-tvmaze-api/) | Local TV dashboard on the TVmaze API: search, show details, schedule, watchlist, stats | Vanilla JS, small Node server |
 
 ## Additional course work

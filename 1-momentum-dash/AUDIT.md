@@ -24,7 +24,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 |---|---|---|---|---|
 | M1 | The screenshot was a full-desktop capture. It showed open browser tabs, the browser profile name, an unread-mail badge, the Dock and image metadata. | Confirmed (personal data) | **Action required** | Cropped to the page and re-encoded without metadata (`6e31e40`). |
 | M2 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
-| M3 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | I rewrite the Learning section in my own words before submitting and remove the marker. |
+| M3 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
 | M4 | The file-structure list was missing `js/background-image.js`. | Confirmed (docs) | Fix | Added (`6e31e40`). |
 | M5 | The persistence section did not mention the distraction notes or the cached calendar titles, and did not say there is no export. | Confirmed (docs) | Fix | README updated (`6e31e40`). |
 | M6 | The GitHub token is stored unencrypted in `chrome.storage.local`. | Possible concern | Accepted, documented | This is the normal pattern for a local extension. The README now recommends a fine-grained, read-only token with an expiry date. |
@@ -54,7 +54,6 @@ No secrets or personal data were found in tracked files or in history.
 Tests after all fixes: 23/23 passing.
 
 **Still open after round 2 (my own decisions, outside the code):**
-- Rewrite the Learning section in my own words and remove the `TODO-REVIEW` marker.
 - Decide on a LICENSE for the repository.
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 

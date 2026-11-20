@@ -6,7 +6,7 @@
 
 ## Purpose
 
-This is my solution for the **"Books to Scrape"** assignment: collect data, store it in a database, and present it through an interface. I kept the technical pipeline of the assignment but applied it to a topic I actually need.
+This is my solution for the **"Books to Scrape"** assignment: collect data, store it in a database, and present it through an interface. I kept the technical pipeline of the assignment but applied it to a topic I actually need. I did not attend the lesson for this assignment (agreed with the professor) and use a use case of my own: I start an exchange semester in São Paulo in January.
 
 The project is a small pipeline that:
 - tracks cheap **one-way flights Munich (MUC) → São Paulo (GRU)** for departures **10–20 January 2027**,
@@ -101,24 +101,16 @@ Regenerate the full airline list used as proof: `python scraper/scrape_gru_airli
 
 ## Learning
 
-<!-- TODO-REVIEW: rewrite this section in your own words before submitting -->
-
-- **What I learned:**
-  - How to design a schema around "one run → many observations", so that history comes for free.
-  - How Row Level Security separates a public read-only key from a secret write key.
-  - How to test a pipeline with 5–10 rows before a real run.
-  - How to check `robots.txt` and terms of use before scraping.
-- **Challenge:** the obvious fare sources (Google Flights, Skyscanner) cannot be scraped legally or reliably, and the free Amadeus API had just been shut down.
-- **How I approached it:**
-  - I compared the alternatives and chose the Ignav API's free tier, which has a one-time quota of 1,000 requests.
-  - I designed each run to use only 3 requests.
-  - I added a local lifetime cap (`MAX_REQUESTS`) and abort the run on HTTP 402/429, so the quota cannot be burned by mistake.
-  - The scraping part of the assignment moved to sources that allow it (Wikipedia, books.toscrape.com).
+- **Why this topic:** I did not attend the lesson for this assignment (agreed with the professor), so I applied the same technical requirements to a use case of my own: I start an exchange semester in São Paulo in January, and I want to know when flights there are cheap.
+- **What I already knew:** I use scraping regularly in small scripts for my own tasks (my side hustle and my role in the Nova Startup Club), and I have worked with Supabase a lot before.
+- **Challenge:** the connection to Supabase. I also have an important Supabase project for my startup, so I had to keep this project strictly separate (own project, own keys) and make sure nothing important could be overwritten.
+- **API quota:** the free Ignav quota is limited. That is easy to live with: a few requests per run keep the results current without using up my budget (`MAX_REQUESTS` is the safety net).
+- **Next time:** for a simple tracker like this, I would build my own SQL database as the backend instead of using a hosted one. I want to learn that.
 
 ## Limitations and assistance
 
 **Limitations:**
-- The topic is flights instead of books. The books scraper is included but writes to JSON, not to the database.
+- The topic is flights instead of books (I was absent from the lesson, agreed with the professor). The books scraper is included but writes to JSON, not to the database.
 - Day prices from Ignav are estimates (`price_status = unverified`); only the concrete flights are verified.
 - Prices are in USD.
 - The Wikipedia table is community-edited and shows which airlines serve a route, not fares.

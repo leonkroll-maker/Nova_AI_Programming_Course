@@ -23,7 +23,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 | ID | Finding | Type | Decision | Fix |
 |---|---|---|---|---|
 | J1 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
-| J2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | I rewrite the section in my own words and remove the marker. |
+| J2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
 | J3 | The project `.gitignore` relied on the root one for `.env.*`, SQLite files and logs. | Confirmed | Fix | Rules added (`3041898`). |
 | J4 | Deep search ran the `claude` CLI with `bypassPermissions`, and a set `ANTHROPIC_API_KEY` could switch it to paid API billing. | Possible concern | Fix | Bypass removed (only WebSearch/WebFetch allowed); `ANTHROPIC_API_KEY` stripped from the child environment (`3041898`). |
 | J5 | The disabled Bundesagentur provider contains an API key. | Possible concern | Accepted, documented | It is the key the official portal publishes for public use, not a personal secret. |
@@ -56,7 +56,6 @@ Tests after all fixes: 70/70 passing.
 Not verified: the deep-search hardening was not run against the live CLI (it uses subscription quota). It was checked by reading the code and with an import check.
 
 **Still open after round 2 (my own decisions, outside the code):**
-- Rewrite the Learning section in my own words and remove the `TODO-REVIEW` marker.
 - Decide on a LICENSE for the repository.
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 

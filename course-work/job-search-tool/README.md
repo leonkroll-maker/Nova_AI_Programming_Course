@@ -68,18 +68,9 @@ npm run search           # one-off job-board search with the keywords in config.
 
 ## Learning
 
-<!-- TODO-REVIEW: rewrite this section in your own words before submitting -->
-
-- **What I learned:**
-  - Every job API returns a different shape, so a thin "provider" layer that maps each one to a common format keeps the rest of the app simple.
-  - Real API responses saved as test fixtures catch mapping bugs without network access.
-  - Basic web security: password hashing, sessions, rate limits, same-origin checks and escaping third-party text.
-- **Challenge:** the tool started as a personal script with open API routes. Anyone on the network could trigger scans or change data.
-- **How I approached it:**
-  - Every data route now requires a session.
-  - Login and search routes are rate-limited.
-  - The server checks the request origin and binds to `127.0.0.1` by default.
-  - The result is documented with real requests in [`docs/auth_proof.md`](docs/auth_proof.md).
+- **What I learned:** more about how different APIs work and how to combine them. Each job API returns data in its own shape, so a provider layer maps them all to one format.
+- **Challenge:** what if the jobs I want do not exist? I want to join an early-stage startup, and those usually have no job postings yet, so a job search tool cannot find them.
+- **What I would build instead:** an approach closer to a data-driven VC. Scrape promising new startups in my area, prepare with due diligence and a background check on each one, and then reach out directly.
 
 ## Limitations and assistance
 
@@ -87,6 +78,7 @@ npm run search           # one-off job-board search with the keywords in config.
 - Descriptions are missing for EURES and SmartRecruiters and only short for Adzuna/Jooble.
 - CV matching is a transparent keyword baseline of about 40 skills. It is not a hiring recommendation.
 - There is no cross-source deduplication.
+- It only finds jobs that are actually posted. Early-stage startups often have no postings, so this tool does not cover that case.
 - There is no password reset and no email verification. The tool is meant for personal, local use.
 - The optional "Deep search" uses the local `claude` CLI and its subscription limits. It allows only web search/fetch, explicitly denies file, shell and sub-agent tools, runs in an empty temporary folder, uses no permission bypass, and with `ANTHROPIC_API_KEY` removed from its environment so it can never be billed to an API key.
 - `config.yml` holds my personal list of target companies; some slugs are best-effort guesses that are skipped when they do not resolve.

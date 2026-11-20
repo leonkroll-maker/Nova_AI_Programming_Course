@@ -23,7 +23,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 | ID | Finding | Type | Decision | Fix |
 |---|---|---|---|---|
 | T1 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
-| T2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | I rewrite the section in my own words and remove the marker. |
+| T2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
 | T3 | `npm start` used `--env-file-if-exists`, which early Node 20 releases do not support, while `engines` allowed any Node ≥ 20. | Possible concern | Fix | `server.mjs` loads `.env` with `process.loadEnvFile()`; `engines` is now `>=20.12` (`34b4f87`). |
 | T4 | The README said "5 min" cache for all browser calls; Wikipedia/OMDb/TMDB use 1 h. | Confirmed (docs) | Fix | README corrected (`34b4f87`). |
 | T5 | The screenshot shows a show poster served by TVmaze. | Possible concern | Accepted | Normal for a non-commercial demo; TVmaze is credited. |
@@ -50,7 +50,6 @@ Checked separately (the auditor cannot run code):
 - Tests: 8/8 passing.
 
 **Still open after round 2 (my own decisions, outside the code):**
-- Rewrite the Learning section in my own words and remove the `TODO-REVIEW` marker.
 - Decide on a LICENSE for the repository.
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
