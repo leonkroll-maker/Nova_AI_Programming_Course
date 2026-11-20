@@ -1,0 +1,12 @@
+{
+  "name": "tvmaze-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local TV show dashboard built on the TVmaze API (plus Wikipedia, OMDb, TMDB)",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=20.12" }
+}
