@@ -1,6 +1,32 @@
+# Secrets and local configuration (only *.example files are committed)
 .env
+.env.*
+!.env.example
+config.local.*
+
+# Dependencies and virtual environments
+node_modules/
 .venv/
+venv/
+
+# Caches, build output, logs
 __pycache__/
 *.pyc
-node_modules/
+.pytest_cache/
+coverage/
+dist/
+*.log
+
+# Local databases and runtime state
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# OS / editor files
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
