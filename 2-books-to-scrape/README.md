@@ -174,3 +174,15 @@ dashboard/index.html             Dashboard (demo data without config.js, live da
 docs/                            Proof: sample data, connection proof, screenshots
 ```
 
+### Security & cost
+- **No secrets in this repository.** `.env` and `dashboard/config.js` are git-ignored; `.env.example` and `dashboard/config.example.js` hold placeholders. The dashboard only ever uses the publishable key.
+- **No spending.** Free tier only, a local lifetime cap (`MAX_REQUESTS`, default 300) stops the collector, and an HTTP 402/429 from the API aborts the run.
+
+### Requirements checklist
+- [x] Scraper built with AI (isolated scripts)
+- [x] Data flow verified with 5–10 observations first
+- [x] Supabase project created
+- [x] Connection tested (write + read back)
+- [x] Schema designed and applied in Supabase
+- [x] Scrapers connected to Supabase
+- [x] Dashboard screenshot: [`docs/dashboard.png`](docs/dashboard.png)

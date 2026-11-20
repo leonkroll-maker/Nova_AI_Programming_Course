@@ -145,3 +145,15 @@ flowchart LR
 - All API strings are HTML-escaped before rendering; only `http(s)` URLs are used in links and images.
 - TVmaze limit is about 20 calls per 10 s: the browser caches responses for 5 min, debounces typing, loads episodes and cast in one call and backs off on HTTP 429.
 
+### Requirements checklist
+
+- [x] Search for a series by name
+- [x] Results displayed from the TVmaze API
+- [x] Runs locally on localhost
+- [x] Detail page with episodes and cast
+- [x] Schedule, watchlist and rating statistics
+- [x] Additional free APIs (Wikipedia, OMDb, TMDB)
+- [x] No secrets in the repo (`.env` ignored, `.env.example` provided)
+- [x] Unit tests (`npm test`)
+- [x] 100% English (code, UI, docs)
+- [x] Screenshots in `docs/`

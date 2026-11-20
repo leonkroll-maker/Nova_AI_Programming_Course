@@ -20,7 +20,7 @@ My version of the [Momentum Dash](https://momentumdash.com) browser extension. F
 | Data | Source | How it is obtained |
 |---|---|---|
 | Quotes (50, with authors) | [`data/quotes.json`](data/quotes.json), bundled with the extension | Read locally with `fetch(chrome.runtime.getURL(...))`. No network request is made. |
-| Daily goal, Pomodoro sessions, ratings | The user | Typed or clicked on the New Tab page. |
+| Daily goal, Pomodoro sessions, ratings, optional "What distracted you?" note | The user | Typed or clicked on the New Tab page. |
 | Custom background | The user | Image upload on the Options page, resized to 1920 px in the browser. |
 | GitHub top task + streak (optional) | GitHub REST and GraphQL API | `fetch` with the user's own token, cached for 10 min. No token means no request. |
 | Calendar events (optional) | Google Calendar API | `chrome.identity` OAuth with the user's own Google account, cached for 5 min. |
@@ -31,7 +31,10 @@ Everything is stored in **`chrome.storage.local`** in the user's own browser pro
 
 - **Goals** are stored per local day (`intentions.YYYY-MM-DD`), so yesterday's goal can be shown.
 - **Pomodoro sessions** keep the last 500 sessions. The timer state uses absolute timestamps, so a closed tab does not lose time.
-- **The GitHub token** is stored in the same browser profile and never leaves it except in requests to `api.github.com`.
+- **Calendar events** (titles and times) are cached for 5 minutes in `gcal.cache.events`.
+- **The GitHub token** is stored unencrypted in the same browser profile and never leaves it except in requests to `api.github.com`. Use a fine-grained, read-only token with an expiry date.
+- There is no export and no "delete all" button: the Options page can reset the background and clear the token, and uninstalling the extension deletes all of its stored data.
+- A custom background is stored as a JPEG data URL (up to a few MB) inside the default `chrome.storage.local` quota.
 
 ## User interaction
 
@@ -53,7 +56,7 @@ Everything is stored in **`chrome.storage.local`** in the user's own browser pro
 
 **Configuration (optional):**
 - GitHub: paste a token on the Options page ([details](#github-setup-optional)).
-- Google Calendar: replace the placeholder `YOUR_CLIENT_ID` in `manifest.json` with your own OAuth client ID ([steps](#gcal-setup)).
+- Google Calendar: replace the placeholder `YOUR_CLIENT_ID` in `manifest.json` with your own OAuth client ID ([steps](#gcal-setup)). A client ID is not a secret, but do not commit your own one back to a public repo.
 
 Without either, those widgets stay hidden or show "Not connected".
 
@@ -82,7 +85,7 @@ node --test test/        # 23 tests
 ## Limitations and assistance
 
 **Incomplete or limited:**
-- Only one screenshot is included. Further screenshots (rating modal, options page, widgets) were not captured.
+- Only one screenshot is included (cropped to the page). Further screenshots (rating modal, options page, widgets) were not captured.
 - The rating modal cannot be dismissed without saving.
 - Only the primary Google calendar is read.
 - The GitHub streak may need a classic token with `read:user`.
@@ -98,6 +101,20 @@ node --test test/        # 23 tests
 ---
 
 ## Additional details
+
+### Requirements checklist
+
+- [x] New tab override with gradient background, greeting, 24h clock (`newtab.js`)
+- [x] 50 motivational quotes with authors, changing every full hour, also in an open tab (`data/quotes.json`, `quoteIndex` in `js/dates.js`, `test/dates-quotes.test.js`)
+- [x] If-Then daily goal saved per local day, Done checkbox, yesterday's goal, multi-tab sync (`js/intentions.js`)
+- [x] Pomodoro 25/5 that survives tab close, service-worker alarms and badge (`js/pomodoro-engine.js`, `background.js`, `test/pomodoro-engine.test.js`)
+- [x] Session rating modal and weekly SVG charts (`js/pomodoro.js`, `js/pomodoro-chart.js`)
+- [x] Optional GitHub top task and streak, 10 min cache, widget absent without token (`js/github.js`, `js/github-widget.js`)
+- [x] Optional Google Calendar timeline and "Block 90 min" (`js/gcal.js`, `js/gcal-widget.js`, `test/gcal-slots.test.js`)
+- [x] Options page for token and OAuth connect (`options.html`, `options.js`)
+- [x] Custom background image upload on the Options page, resized to 1920 px, stored locally (`js/background-image.js`, `test/background-image.test.js`)
+- [x] Extension icons (`img/icon-*.png`)
+- [x] Unit tests: 23 passing (`node --test test/`)
 
 ### Features
 
@@ -117,6 +134,7 @@ newtab.html/.css/.js
 options.html/.js
 data/quotes.json        50 quotes: [{ text, author|null }]
 js/storage.js          promise wrapper for chrome.storage.local
+js/background-image.js custom background: resize + store (Options page)
 js/dates.js            local-date helpers
 js/badge.js
 js/pomodoro-engine.js  pure state transitions (shared by SW + UI + tests)
