@@ -1,12 +1,105 @@
-# 01 – Job Search Tool (Nova · Job Search)
+# Course work – Job Search Tool
 
-**Status:** Done – working end to end · **Stack:** Node.js 20+ (ESM, no framework), SQLite (`better-sqlite3`), vanilla HTML/JS frontend, free public job APIs
-
-A small, self-hosted web app that supports the whole job search for an early-career profile (**junior roles and internships**): it **finds** jobs across many free sources, **ranks and filters** them, **matches a CV** against saved jobs with an explainable skill score, and **tracks applications** from "planned" to "offer". Everything runs locally, costs nothing and needs no API key to get started.
+**Status:** Done, working end to end · **Stack:** Node.js 20+ (ESM, no framework), SQLite (`better-sqlite3`), vanilla HTML/JS frontend, free public job APIs · *Additional course work, not one of the three graded projects.*
 
 ![Search results](docs/screenshot_search.png)
 
-## Assignment requirements → how they are met
+## Purpose
+
+A small, self-hosted web app for an early-career job search (**junior roles and internships**). It covers four steps:
+- **Find:** search jobs across many free sources.
+- **Decide:** rank and filter them.
+- **Match:** compare a CV against saved jobs with an explainable skill score.
+- **Track:** follow applications from "planned" to "offer".
+
+Everything runs locally, costs nothing and needs no API key to get started.
+
+## Data collection
+
+Jobs come from **free public JSON APIs** that are queried in parallel and mapped to one common job shape by small provider modules in [`providers/`](providers/):
+
+| Source type | Sources |
+|---|---|
+| Company career pages (no key) | Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, Teamtailor |
+| Job boards (no key) | Arbeitnow, Remotive, RemoteOK, EURES |
+| Job boards (optional free key) | Adzuna, Jooble |
+
+There are three ways to collect jobs:
+- the unified search bar
+- **Scan now**, which scans the companies in [`config.yml`](config.yml)
+- **Search job boards**, which uses the keywords in `config.yml`
+
+HTML descriptions are converted to plain text. LinkedIn and Indeed are not used because their terms forbid automated access. The Bundesagentur für Arbeit API is disabled: it answered HTTP 403 in testing, and no workaround was attempted.
+
+## Data persistence
+
+Data is stored in **SQLite** in `data/jobs.db` (git-ignored, created on first start). A single file database needs no server and fits a local single-machine tool. It still supports users, constraints and migrations.
+
+| Table | Content |
+|---|---|
+| `jobs` | Shared pool of postings, deduplicated by URL. |
+| `users`, `sessions` | scrypt-hashed passwords and random session tokens. |
+| `bookmarks`, `user_job_status`, `applications` | Per-user saved jobs, triage and tracker stages/notes. |
+
+- Schema upgrades run as versioned migrations, which are tested.
+- **The CV is never stored or uploaded.** It is read in the browser (PDF.js / Tesseract OCR) and only kept in memory.
+
+## User interaction
+
+1. Run `npm start`, open http://localhost:3000 and register a local account.
+2. Search for `junior`, `python` or a company name. Filter by level, date or location, sort by relevance, and open **Details**.
+3. Mark jobs as *interesting* or *discarded*. Use **Save** and **Track**.
+4. In **CV Matching**, paste your CV text or load a PDF, then press *Match saved jobs*.
+5. In **Tracker**, move applications through *planned → applied → interview → offer / rejected* and add notes.
+
+## Setup
+
+**Requirements:** Node.js 20.6 or newer.
+
+```bash
+cd course-work/job-search-tool
+npm install              # better-sqlite3, js-yaml, pdfjs-dist, tesseract.js (assets copied to public/vendor)
+cp .env.example .env     # optional: only for Adzuna / Jooble (free keys)
+npm start                # http://localhost:3000
+npm test                 # 70 automated tests, no network needed
+npm run scan             # one-off scan of the companies in config.yml
+npm run search           # one-off job-board search with the keywords in config.yml
+```
+
+## Learning
+
+<!-- TODO-REVIEW: rewrite this section in your own words before submitting -->
+
+- **What I learned:**
+  - Every job API returns a different shape, so a thin "provider" layer that maps each one to a common format keeps the rest of the app simple.
+  - Real API responses saved as test fixtures catch mapping bugs without network access.
+  - Basic web security: password hashing, sessions, rate limits, same-origin checks and escaping third-party text.
+- **Challenge:** the tool started as a personal script with open API routes. Anyone on the network could trigger scans or change data.
+- **How I approached it:**
+  - Every data route now requires a session.
+  - Login and search routes are rate-limited.
+  - The server checks the request origin and binds to `127.0.0.1` by default.
+  - The result is documented with real requests in [`docs/auth_proof.md`](docs/auth_proof.md).
+
+## Limitations and assistance
+
+**Limitations:**
+- Descriptions are missing for EURES and SmartRecruiters and only short for Adzuna/Jooble.
+- CV matching is a transparent keyword baseline of about 40 skills. It is not a hiring recommendation.
+- There is no cross-source deduplication.
+- There is no password reset and no email verification. The tool is meant for personal, local use.
+- The optional "Deep search" uses the local `claude` CLI and its subscription limits.
+
+**Assistance:**
+- **AI:** Started as a personal project and hardened for this course with **Claude Code** (Anthropic), which was used for code, tests, docs and the publication audit ([`AUDIT.md`](AUDIT.md)).
+- **Libraries:** `better-sqlite3`, `js-yaml`, `pdfjs-dist`, `tesseract.js`.
+- **Data:** public job APIs of the listed providers.
+
+---
+
+## Additional details
+
+### Assignment requirements → how they are met
 
 The assignment brief as given in the lesson: *build a job search tool with an interface (plain HTML is enough) that supports the job search overall.* The official wording may differ slightly; the table maps the brief and the course-wide rules to the implementation.
 
@@ -22,7 +115,7 @@ The assignment brief as given in the lesson: *build a job search tool with an in
 | Verified, not just claimed | 70 automated tests (pure logic, provider mappers on real API fixtures, DB migration, HTTP integration) plus a browser-driven end-to-end run against the live APIs | [`docs/test_run.txt`](docs/test_run.txt) |
 | Everything in English | Code, comments, UI text and docs | – |
 
-## What it does
+### What it does
 
 1. **Find** – the unified search bar looks up the typed name as a company on Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee and Teamtailor, *and* searches the job-board APIs for it as a keyword. "Scan now" scans the companies in `config.yml`; "Search job boards" runs the configured keywords. Every provider's job description is converted to plain text and stored.
 2. **Decide** – filter by level (internship / entry / senior / lead), posting date and location; sort by relevance (title ×3, company ×2, description ×1) or date; mark jobs *interesting* or *discarded* (private to each user); expand **Details** to read the full description inside the app.
@@ -31,7 +124,7 @@ The assignment brief as given in the lesson: *build a job search tool with an in
 
 The CV never leaves the browser: it is only held in memory and is never uploaded or stored.
 
-## Architecture
+### Architecture
 
 ```mermaid
 flowchart LR
@@ -49,7 +142,7 @@ flowchart LR
   UI -. optional .-> DS[Deep search: claude CLI<br/>Claude subscription login]
 ```
 
-### Data model (`lib/db.mjs`, versioned migrations)
+#### Data model (`lib/db.mjs`, versioned migrations)
 - `jobs` – shared pool of postings (title, company, location, url, posted date, source, `description`, …)
 - `users`, `sessions` – scrypt-hashed passwords, random 32-byte session tokens (30 days, HttpOnly cookie)
 - `bookmarks` – per-user saved jobs
@@ -58,7 +151,7 @@ flowchart LR
 
 The job pool is shared, everything a user decides about a job is private to that user. Schema upgrades run automatically (v1 → v2 → v3) and are covered by a migration test.
 
-### Sources
+#### Sources
 | Source | Key needed | Description text | Notes |
 |---|---|---|---|
 | Greenhouse, Ashby, Lever, Recruitee, Teamtailor, Workable | no | yes | Company career pages; the company is auto-detected from its name |
@@ -70,7 +163,7 @@ The job pool is shared, everything a user decides about a job is private to that
 
 LinkedIn and Indeed are intentionally not used (their terms forbid automated access).
 
-## Repository layout
+### Repository layout
 ```
 server.mjs                 HTTP server: static files + JSON API, auth, rate limits, CSRF check
 config.yml                 Company list, junior/internship title filter, search keywords/countries/providers
@@ -88,27 +181,7 @@ tests/                     70 tests + fixtures (trimmed real API responses)
 docs/                      Screenshots, test log, auth proof, sample data
 ```
 
-## Setup & run
-Requires Node.js 20.6 or newer.
-
-```bash
-cd 01-job-search-tool
-npm install              # also copies the PDF.js / Tesseract assets into public/vendor
-cp .env.example .env     # optional: only needed for Adzuna / Jooble (both free)
-npm start                # http://localhost:3000  (register an account on first visit)
-```
-
-Other commands:
-```bash
-npm test                 # 70 automated tests, no network needed
-npm run scan             # one-off scan of the companies in config.yml
-npm run search           # one-off job-board search with the keywords in config.yml
-npm run setup:cv         # re-copy the CV reader assets
-```
-
-Typical first session: register → type `junior`, `python` or a company name into the search bar → set the level filter to *Internship* or *Entry-level* → **Details** → **Save** + **Track** a few jobs → open **CV Matching**, paste your CV text and press *Match saved jobs*.
-
-## API (all `/api` routes except `auth/*` require a session)
+### API (all `/api` routes except `auth/*` require a session)
 | Route | Purpose |
 |---|---|
 | `POST /api/auth/register`, `login`, `logout`; `GET /api/auth/me` | Accounts (10 attempts per minute per IP) |
@@ -119,7 +192,7 @@ Typical first session: register → type `junior`, `python` or a company name in
 | `POST /api/search`, `/api/lookup`, `/api/search-jobs`, `/api/scan` | Collect jobs (20 requests per minute per user) |
 | `POST /api/deep-search` | Optional Claude web search (3 per hour per user) |
 
-## Security notes
+### Security notes
 - Every data route requires a session (before: scan, search and status routes were open). See [`docs/auth_proof.md`](docs/auth_proof.md).
 - Passwords: scrypt with per-user salt, constant-time comparison, same error for unknown email and wrong password, length limits.
 - Rate limits for login/registration, searches and deep search; request bodies are capped at 1 MB; malformed input returns 4xx, never a stack trace.
@@ -128,12 +201,3 @@ Typical first session: register → type `junior`, `python` or a company name in
 - The server binds to `127.0.0.1` by default; set `COOKIE_SECURE=1` behind HTTPS.
 - Deep search shells out to the `claude` CLI with `execFile` (no shell, so the company name cannot inject commands) and with web search/fetch as the only allowed tools.
 
-## Known limitations
-- Descriptions are missing for EURES and SmartRecruiters and only short for Adzuna/Jooble; those jobs fall back to pasting the description for CV matching.
-- CV matching is a transparent keyword baseline (about 40 skills with aliases): no required/optional distinction, no proficiency, no negation handling. It is not a hiring recommendation.
-- The same role listed on a company page and on a job board appears twice (no cross-source deduplication).
-- The job pool is shared between accounts on one server; there is no password reset or e-mail verification. The tool is meant for personal, local use.
-- "Deep search" counts against the Claude subscription's usage limits and takes 1–3 minutes; it is optional and rate limited.
-
-## How it was built
-The project started as a personal tool and was then hardened for this submission with Claude Code: API protection, job descriptions from all providers that offer them, the per-user tracker, tests with real API fixtures and these docs. Every claim above was checked by running the code (tests, a live search against the real APIs, and a browser run that produced the screenshots).

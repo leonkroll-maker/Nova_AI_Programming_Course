@@ -1,20 +1,141 @@
-# 03 – Scraper + Supabase: Flight price tracker (Munich → São Paulo)
+# 2 – Books to Scrape: Flight price tracker (Munich → São Paulo)
 
-**Status:** Done – working end to end · **Stack:** Python 3, Supabase (Postgres + REST), static HTML dashboard (Chart.js)
+**Status:** Done, working end to end · **Stack:** Python 3, `requests` + BeautifulSoup, Supabase (Postgres + REST), static HTML dashboard (Chart.js)
 
-A small pipeline that tracks cheap **one-way flights Munich (MUC) → São Paulo (GRU)** for departures **10–20 January 2027**, stores every observation in Supabase and shows the current state in a Brazil-themed dashboard. A second, HTML-scraped source (Wikipedia) cross-checks which airlines serve the route.
+![Dashboard](docs/dashboard.png)
 
-## Assignment requirements → how they are met
+## Purpose
 
-| Requirement (from the lesson notes) | How it is met | Proof |
-|---|---|---|
-| Build the scraper with AI, as an isolated script Claude can run | Three standalone scripts, each runnable with one command, no shared state except `.env` | [`scraper/`](scraper/) |
-| Make sure data flows with only 5–10 observations first (a wrong run is expensive) | Every script has `--limit` / small-run modes; first runs used 5–10 items and were checked by hand against the source | [`docs/sample_observations.json`](docs/sample_observations.json), [`docs/sample_airline_routes.json`](docs/sample_airline_routes.json), [`docs/sample_flights.json`](docs/sample_flights.json) |
-| Create an account in Supabase | Project `Flight_Scanner_SaoPaulo` (eu-west-1) | – |
-| Test the connection: write to the database and read it back | Collector wrote `search_run` + 11 `day_price` + 23 `flight_offer` rows; read back via REST with the public key; a write with the public key is rejected (HTTP 401) | [`docs/connection_proof.md`](docs/connection_proof.md) |
-| Merge Supabase with the scraper; design a schema; put the schema into Supabase | Schema designed around "one collector run → many observations"; applied as migrations; the same SQL is kept in the repo | [`supabase/schema.sql`](supabase/schema.sql) |
+This is my solution for the **"Books to Scrape"** assignment: collect data, store it in a database, and present it through an interface. I kept the technical pipeline of the assignment but applied it to a topic I actually need.
 
-## Architecture
+The project is a small pipeline that:
+- tracks cheap **one-way flights Munich (MUC) → São Paulo (GRU)** for departures **10–20 January 2027**,
+- stores every observation in a **Supabase** database,
+- shows price calendar, price history and the cheapest itineraries in a Brazil-themed **dashboard**.
+
+The practice-shop scraper for **books.toscrape.com** is included as the first pipeline proof ([`scraper/scrape_books.py`](scraper/scrape_books.py)).
+
+| Assignment requirement | How this project meets it |
+|---|---|
+| Collect data (scraping) | [`scrape_gru_airlines.py`](scraper/scrape_gru_airlines.py) scrapes an HTML table from Wikipedia. [`scrape_books.py`](scraper/scrape_books.py) scrapes books.toscrape.com (title, category, price, stock, rating). Fares come from the Ignav API (see why below). |
+| Store it in a database | Supabase Postgres with 4 tables and Row Level Security: [`supabase/schema.sql`](supabase/schema.sql). |
+| Present it through an interface | [`dashboard/index.html`](dashboard/index.html) reads the database with the read-only publishable key. Without a key it shows demo data. |
+
+## Data collection
+
+| Script | Source | Method | Size of one run |
+|---|---|---|---|
+| `collect_flights.py` | [Ignav](https://ignav.com) flight API (free tier) | JSON API, key in `.env` | 3 requests: 1 cheapest-dates call + 2 exact one-way searches |
+| `scrape_gru_airlines.py` | Wikipedia article on São Paulo–Guarulhos Airport | HTML scrape with BeautifulSoup | 1 page request |
+| `scrape_books.py` | books.toscrape.com (a practice shop made for scraping) | HTML scrape, listing → product pages | `--limit N` products, with a delay between requests |
+
+Why an API for fares instead of scraping?
+- Google Flights and Skyscanner are JavaScript-heavy and bot-protected, and their terms forbid automated access.
+- Amadeus Self-Service, the usual free fare API, was shut down in July 2026.
+
+Scraping is therefore done only on sources that allow it. All scrapers send an identifying User-Agent and support small test runs (`--limit`).
+
+## Data persistence
+
+The data is stored in **Supabase (Postgres)**. A hosted database lets the scripts write from my laptop and the dashboard read from anywhere, without running my own server.
+
+| Table | Content |
+|---|---|
+| `search_run` | One row per collector run: route, date window, requests used. |
+| `day_price` | Cheapest estimated fare per departure day and run, which gives the price calendar and history. |
+| `flight_offer` | Concrete itineraries: airline, stops, duration, local times, segments as JSONB. |
+| `airline_route` | Airlines serving GRU from each origin city (scraped). |
+
+- Observations are **append-only per run**, so the price history grows over time. Airline routes are upserted.
+- **Row Level Security:** anyone may read, and only the secret key may write. The secret key is used locally by the scripts and is never committed.
+- The books scraper writes **JSON only** (`docs/sample_observations.json`). It was the first proof that the scrape → structured data step works.
+- Local files that are not committed:
+  - `.state/requests_used.json`: the lifetime API request counter
+  - `.env`: the keys
+  - `dashboard/config.js`: the publishable key
+
+## User interaction
+
+1. **Collect:** run the scripts from the terminal (commands below). Every script has a small test mode.
+2. **View:** open `dashboard/index.html` in a browser. It shows:
+   - the cheapest day
+   - a price calendar for 10–20 Jan
+   - the price history across runs
+   - the cheapest concrete flights
+   - a cross-check of which airlines serve the route
+3. Without `dashboard/config.js` the dashboard shows built-in demo data, so it can be tried without any account.
+
+## Setup
+
+**Requirements:** Python 3.10+. A free Supabase project and a free Ignav key are only needed for live data.
+
+```bash
+cd 2-books-to-scrape
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt          # requests, beautifulsoup4
+```
+
+**Try it without any account:**
+```bash
+python scraper/scrape_books.py --limit 5            # scrape 5 books, print JSON
+python scraper/scrape_gru_airlines.py --limit 10    # scrape 10 airline rows, print JSON
+open dashboard/index.html                           # demo data
+```
+
+**Full pipeline with a database:**
+1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor.
+2. Run `cp .env.example .env`, then fill in:
+   - `IGNAV_API_KEY`
+   - `SUPABASE_URL`
+   - `SUPABASE_KEY` (the **secret** key, only used locally)
+   - `MAX_REQUESTS` (default 300)
+3. Run the scripts:
+   ```bash
+   python scraper/collect_flights.py --no-db --out docs/sample_flights.json   # 3 API requests, no DB
+   python scraper/collect_flights.py                                         # 3 API requests + write to Supabase
+   python scraper/scrape_gru_airlines.py --db                                # upsert airline routes
+   ```
+4. Run `cp dashboard/config.example.js dashboard/config.js` and enter the project URL and the **publishable** key. Then open `dashboard/index.html`.
+
+## Learning
+
+<!-- TODO-REVIEW: rewrite this section in your own words before submitting -->
+
+- **What I learned:**
+  - How to design a schema around "one run → many observations", so that history comes for free.
+  - How Row Level Security separates a public read-only key from a secret write key.
+  - How to test a pipeline with 5–10 rows before a real run.
+  - How to check `robots.txt` and terms of use before scraping.
+- **Challenge:** the obvious fare sources (Google Flights, Skyscanner) cannot be scraped legally or reliably, and the free Amadeus API had just been shut down.
+- **How I approached it:**
+  - I compared the alternatives and chose the Ignav API's free tier, which has a one-time quota of 1,000 requests.
+  - I designed each run to use only 3 requests.
+  - I added a local lifetime cap (`MAX_REQUESTS`) and abort the run on HTTP 402/429, so the quota cannot be burned by mistake.
+  - The scraping part of the assignment moved to sources that allow it (Wikipedia, books.toscrape.com).
+
+## Limitations and assistance
+
+**Limitations:**
+- The topic is flights instead of books. The books scraper is included but writes to JSON, not to the database.
+- Day prices from Ignav are estimates (`price_status = unverified`); only the concrete flights are verified.
+- Prices are in USD.
+- The Wikipedia table is community-edited and shows which airlines serve a route, not fares.
+- Collection runs manually. There is no scheduler.
+- Live data needs your own Supabase project and Ignav key.
+
+**Assistance:**
+- **AI:** Built with **Claude Code** (Anthropic), which was used for scripts, schema, dashboard, docs and the publication audit ([`AUDIT.md`](AUDIT.md)). The first runs were checked by hand against the sources ([`docs/connection_proof.md`](docs/connection_proof.md)).
+- **Libraries:** `requests`, `beautifulsoup4`, [Chart.js](https://www.chartjs.org) (CDN, dashboard).
+- **Data:**
+  - Fares: Ignav API.
+  - Airline and route data © Wikipedia contributors, CC BY-SA 4.0.
+  - books.toscrape.com is a public practice site.
+
+---
+
+## Additional details
+
+### Architecture
 
 ```mermaid
 flowchart LR
@@ -25,7 +146,7 @@ flowchart LR
   DB -->|publishable key, read-only| D[Dashboard<br/>dashboard/index.html]
 ```
 
-### Data model (`supabase/schema.sql`)
+#### Data model (`supabase/schema.sql`)
 - `search_run` – one row per collector run (route, date window, requests used)
 - `day_price` – cheapest estimated fare for each departure day (1 row per day per run) → price calendar and history
 - `flight_offer` – concrete itineraries (airline, stops, duration, local times, segments as JSONB) for the cheapest days
@@ -33,13 +154,13 @@ flowchart LR
 
 Observations are **append-only per run**, so the price history builds up over time. Row Level Security is on for every table: anyone may read, only the secret key (used locally by the scripts) may write.
 
-### Why an API for fares and scraping for reference data?
+#### Why an API for fares and scraping for reference data?
 - Google Flights/Skyscanner are JavaScript-heavy, bot-protected and their terms forbid automated access (Google's `robots.txt` also disallows `/travel/flights/search`). Scraping them would be fragile and not permitted.
 - Amadeus Self-Service, the usual free fare API, was shut down in July 2026.
 - [Ignav](https://ignav.com) offers a free tier (1,000 requests, one-time). One run costs **3 requests** (1 `cheapest-dates` call for the whole window + 2 exact `one-way` searches for the cheapest days). No payment method is attached, so the API cannot bill (it answers HTTP 402 instead).
 - HTML scraping is demonstrated on sources that explicitly allow it: `books.toscrape.com` (practice shop, first pipeline proof) and Wikipedia (public pages, CC BY-SA 4.0).
 
-## Repository layout
+### Repository layout
 ```
 scraper/collect_flights.py       Ignav API -> JSON and/or Supabase (request cap built in)
 scraper/scrape_gru_airlines.py   Wikipedia HTML table -> JSON and/or Supabase (upsert)
@@ -49,40 +170,3 @@ dashboard/index.html             Dashboard (demo data without config.js, live da
 docs/                            Proof: sample data, connection proof, screenshots
 ```
 
-## Setup & run
-```bash
-cd 03-scraper-supabase
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env     # fill in IGNAV_API_KEY, SUPABASE_URL, SUPABASE_KEY (secret key)
-
-python scraper/scrape_books.py --limit 5                       # smallest possible test
-python scraper/scrape_gru_airlines.py --limit 10               # 10 scraped rows, prints JSON
-python scraper/collect_flights.py --no-db --out docs/sample_flights.json   # 3 API requests, no DB
-python scraper/collect_flights.py                              # 3 API requests + write to Supabase
-python scraper/scrape_gru_airlines.py --db                     # upsert all airline routes
-
-cp dashboard/config.example.js dashboard/config.js   # publishable key only
-open dashboard/index.html                            # without config.js it shows demo data
-```
-
-## Security & cost
-- **No secrets in this repository.** `.env` and `dashboard/config.js` are git-ignored; `.env.example` and `dashboard/config.example.js` hold placeholders. The dashboard only ever uses the publishable key.
-- **No spending.** Free tier only, a local lifetime cap (`MAX_REQUESTS`, default 300) stops the collector, and an HTTP 402/429 from the API aborts the run.
-
-## Limitations
-- Day prices from Ignav are estimates (`price_status = unverified`); the concrete flights come from the exact search and are verified.
-- Prices are in USD as returned by the API.
-- The Wikipedia table is community-edited; it shows which airlines serve a route, not fares.
-
-## Requirements checklist
-- [x] Scraper built with AI (isolated scripts)
-- [x] Data flow verified with 5–10 observations first
-- [x] Supabase project created
-- [x] Connection tested (write + read back)
-- [x] Schema designed and applied in Supabase
-- [x] Scrapers connected to Supabase
-- [x] Dashboard screenshot: [`docs/dashboard.png`](docs/dashboard.png)
-
-## Attribution
-Airline/route data © Wikipedia contributors, CC BY-SA 4.0. Fare data: Ignav API.
