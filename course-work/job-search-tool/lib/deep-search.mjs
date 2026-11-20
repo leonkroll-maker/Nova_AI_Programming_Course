@@ -56,7 +56,9 @@ function titleCase(name) {
 // subscription and counts against its usage limits). Uses execFile (not a
 // shell) so the user-supplied company name can never be interpreted as shell
 // syntax. Only web search/fetch are allowed; everything that could touch the
-// local machine is explicitly denied.
+// local machine is explicitly denied. No permission bypass: in -p mode any tool
+// outside --allowedTools is refused, and ANTHROPIC_API_KEY is removed from the
+// child environment so the run can never be billed to an API key.
 async function runDeepSearch(name) {
   const args = [
     "-p",
@@ -69,13 +71,16 @@ async function runDeepSearch(name) {
     "WebSearch,WebFetch",
     "--disallowedTools",
     "Bash,Edit,Write,NotebookEdit",
-    "--permission-mode",
-    "bypassPermissions",
     "--max-budget-usd",
     String(MAX_BUDGET_USD),
   ];
 
+  // Never fall back to (billed) API-key auth: the CLI must use the subscription login.
+  const env = { ...process.env };
+  delete env.ANTHROPIC_API_KEY;
+
   const { stdout } = await execFileAsync("claude", args, {
+    env,
     timeout: TIMEOUT_MS,
     maxBuffer: 10 * 1024 * 1024,
   });
