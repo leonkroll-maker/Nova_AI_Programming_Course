@@ -16,7 +16,7 @@ Everything runs locally, costs nothing and needs no API key to get started.
 
 ## Data collection
 
-Jobs come from **free public JSON APIs** that are queried in parallel and mapped to one common job shape by small provider modules in [`providers/`](providers/):
+Jobs come from **free public JSON APIs** and are mapped to one common job shape by small provider modules in [`providers/`](providers/). In the unified search, the company lookup (all career-page providers at once) and the job-board search run in parallel; the job boards themselves are queried one after another to stay within their rate limits. Every provider request goes through [`lib/http.mjs`](lib/http.mjs), which sends an identifying User-Agent and aborts after 15 seconds, so one slow API cannot stall a search.
 
 | Source type | Sources |
 |---|---|
@@ -61,7 +61,7 @@ cd course-work/job-search-tool
 npm install              # better-sqlite3, js-yaml, pdfjs-dist, tesseract.js (+ English OCR data)
 cp .env.example .env     # optional: only for Adzuna / Jooble (free keys)
 npm start                # http://localhost:3000
-npm test                 # 70 automated tests, no network needed
+npm test                 # 75 automated tests, no network needed
 npm run scan             # one-off scan of the companies in config.yml
 npm run search           # one-off job-board search with the keywords in config.yml
 ```
@@ -100,14 +100,14 @@ The assignment brief as given in the lesson: *build a job search tool with an in
 
 | Requirement | How it is met | Proof |
 |---|---|---|
-| A job search tool that finds jobs | One search bar queries company career pages (7 ATS APIs) and job-board aggregators (Arbeitnow, Remotive, RemoteOK, EURES; Adzuna/Jooble with optional free keys) in parallel; results are deduplicated by URL and stored in SQLite | [`docs/screenshot_search.png`](docs/screenshot_search.png), [`docs/sample_jobs.json`](docs/sample_jobs.json) |
+| A job search tool that finds jobs | One search bar queries company career pages (7 ATS APIs) and job-board aggregators (Arbeitnow, Remotive, RemoteOK, EURES; Adzuna/Jooble with optional free keys) at the same time; results are deduplicated by URL and stored in SQLite | [`docs/screenshot_search.png`](docs/screenshot_search.png), [`docs/sample_jobs.json`](docs/sample_jobs.json) |
 | A simple interface (plain HTML) | Static HTML + vanilla JS ES modules in [`public/`](public/), no framework, no build step, served by a ~340 line `node:http` server | [`public/index.html`](public/index.html) |
 | Supports the job search overall, not just listing | Filters (level, date, location, text), relevance sort, job details with full description, triage (interesting / discarded), saving, **CV matching**, **application tracker** | [`docs/screenshot_details.png`](docs/screenshot_details.png), [`docs/screenshot_tracker.png`](docs/screenshot_tracker.png), [`docs/screenshot_cv_matching.png`](docs/screenshot_cv_matching.png) |
 | Tuned for the user's goal (junior / internship) | `config.yml` title filter and keywords use junior, internship, Praktikum, Werkstudent, trainee, graduate; UI derives a seniority level from every title (EN + DE) | [`config.yml`](config.yml), [`public/seniority.mjs`](public/seniority.mjs) |
 | Free only, no spend | Only free public APIs; keys optional and free; scoring is rule-based (no paid model calls); the optional "Deep search" runs through the user's Claude subscription login, never an API key | [`.env.example`](.env.example) |
 | No secrets in the repo | `.env` and `data/` are git-ignored; `.env.example` lists variables only; docs contain no tokens | [`.gitignore`](.gitignore) |
 | Secure by default | Login required for every API route, scrypt password hashing, rate limiting, same-origin (CSRF) check, localhost-only binding, safe link handling | [`docs/auth_proof.md`](docs/auth_proof.md) |
-| Verified, not just claimed | 70 automated tests (pure logic, provider mappers on real API fixtures, DB migration, HTTP integration) plus a browser-driven end-to-end run against the live APIs | [`docs/test_run.txt`](docs/test_run.txt) |
+| Verified, not just claimed | 75 automated tests (pure logic, provider mappers on real API fixtures, DB migration, HTTP integration) plus a browser-driven end-to-end run against the live APIs | [`docs/test_run.txt`](docs/test_run.txt) |
 | Everything in English | Code, comments, UI text and docs | – |
 
 ### What it does
@@ -172,7 +172,7 @@ lib/html-text.mjs          HTML -> plain text for descriptions
 lib/scan.mjs, lookup.mjs, aggregate-search.mjs, deep-search.mjs   Job collection paths
 providers/                 One small mapper per API (pure `mapJobs` functions are unit-tested)
 public/                    index.html, app.js, tracker.js, workspace.js, CV matching (cv.js, cv-match.mjs)
-tests/                     70 tests + fixtures (trimmed real API responses)
+tests/                     75 tests + fixtures (trimmed real API responses)
 docs/                      Screenshots, test log, auth proof, sample data
 ```
 

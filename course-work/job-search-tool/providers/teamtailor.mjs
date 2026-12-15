@@ -1,4 +1,4 @@
-import { DEFAULT_HEADERS } from "../lib/http.mjs";
+import { fetchBoard } from "../lib/http.mjs";
 import { htmlToText } from "../lib/html-text.mjs";
 
 export function mapJobs(data, slug) {
@@ -22,19 +22,7 @@ export function mapJobs(data, slug) {
 }
 
 // Confirmed live against storytel.teamtailor.com/jobs.json (JSON Feed format).
-export async function fetchJobs(slug) {
+export function fetchJobs(slug) {
   const url = `https://${slug}.teamtailor.com/jobs.json`;
-  try {
-    const res = await fetch(url, { headers: DEFAULT_HEADERS });
-    if (res.status === 404) return null;
-    if (!res.ok) {
-      console.error(`[teamtailor:${slug}] HTTP ${res.status}`);
-      return [];
-    }
-    const data = await res.json();
-    return mapJobs(data, slug);
-  } catch (err) {
-    console.error(`[teamtailor:${slug}] fetch failed: ${err.message}`);
-    return [];
-  }
+  return fetchBoard({ source: "teamtailor", slug, url, map: mapJobs });
 }

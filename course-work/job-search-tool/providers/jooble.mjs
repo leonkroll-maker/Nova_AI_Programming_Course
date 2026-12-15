@@ -1,4 +1,4 @@
-import { DEFAULT_HEADERS } from "../lib/http.mjs";
+import { providerFetch } from "../lib/http.mjs";
 import { htmlToText } from "../lib/html-text.mjs";
 
 // Jooble requires a free API key (jooble.org/api/about) tied to a specific
@@ -12,9 +12,9 @@ export async function searchJobs({ keywords, location } = {}) {
   }
 
   try {
-    const res = await fetch(`https://jooble.org/api/${key}`, {
+    const res = await providerFetch(`https://jooble.org/api/${key}`, {
       method: "POST",
-      headers: { ...DEFAULT_HEADERS, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ keywords: keywords || "", location: location || "" }),
     });
     if (!res.ok) {

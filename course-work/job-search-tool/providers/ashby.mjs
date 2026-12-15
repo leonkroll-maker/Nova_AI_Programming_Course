@@ -1,4 +1,4 @@
-import { DEFAULT_HEADERS } from "../lib/http.mjs";
+import { fetchBoard } from "../lib/http.mjs";
 import { htmlToText } from "../lib/html-text.mjs";
 
 export function mapJobs(data, slug) {
@@ -14,21 +14,8 @@ export function mapJobs(data, slug) {
   }));
 }
 
-// Returns null when the slug doesn't exist on this provider (used for auto-detection),
-// [] on other failures or a valid-but-empty board, and Job[] on success.
-export async function fetchJobs(slug) {
+// Contract (null / [] / Job[]): see fetchBoard in lib/http.mjs.
+export function fetchJobs(slug) {
   const url = `https://api.ashbyhq.com/posting-api/job-board/${slug}`;
-  try {
-    const res = await fetch(url, { headers: DEFAULT_HEADERS });
-    if (res.status === 404) return null;
-    if (!res.ok) {
-      console.error(`[ashby:${slug}] HTTP ${res.status}`);
-      return [];
-    }
-    const data = await res.json();
-    return mapJobs(data, slug);
-  } catch (err) {
-    console.error(`[ashby:${slug}] fetch failed: ${err.message}`);
-    return [];
-  }
+  return fetchBoard({ source: "ashby", slug, url, map: mapJobs });
 }

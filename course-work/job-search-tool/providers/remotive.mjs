@@ -1,4 +1,4 @@
-import { DEFAULT_HEADERS } from "../lib/http.mjs";
+import { providerFetch } from "../lib/http.mjs";
 import { htmlToText } from "../lib/html-text.mjs";
 
 export function mapJobs(data) {
@@ -20,7 +20,7 @@ export async function searchJobs({ keywords } = {}) {
   if (keywords) url.searchParams.set("search", keywords);
 
   try {
-    const res = await fetch(url, { headers: DEFAULT_HEADERS });
+    const res = await providerFetch(url);
     if (!res.ok) {
       console.error(`[remotive] HTTP ${res.status}`);
       return [];
