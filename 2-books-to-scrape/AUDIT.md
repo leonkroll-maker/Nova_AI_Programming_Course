@@ -62,7 +62,7 @@ Not verifiable for the auditor (no network): the SRI hash. I checked it separate
   - the README setup was followed literally on a fresh clone
   - the full Git history of all branches was scanned again for secrets and personal data
   - every screenshot was opened and checked for personal data
-- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (demo accounts only, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
+- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (no personal data, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
 
 **What is good / clean**
 - The API budget is protected twice: a persistent lifetime cap counts each request *before* it is sent, and HTTP 402/429 aborts the run ([`scraper/collect_flights.py`](scraper/collect_flights.py)).
@@ -86,11 +86,29 @@ Tests after round 3: 10/10 passing. Fresh-clone check: venv install, both scrape
 - While checking the refactored collector, one run with `--no-db` was made by mistake with the local `.env`. It used 3 of the free Ignav requests (local counter now 11 of 300; free quota 1,000). Nothing was written to the database and nothing was charged.
 - On 2026-12-15 the Supabase project was paused by Supabase (free tier inactivity). With a local `dashboard/config.js`, the live dashboard shows "Failed to load" until the project is restored. Without `config.js`, which is the case for everyone who clones the repository, it shows the demo data as documented.
 
+## Round 4 – final re-check with the unchanged course prompt
+
+- **Date:** 2026-12-15
+- **Why:** round 3 changed code, tests and READMEs, so the audit was repeated once more before publication, as the guidelines require.
+- **Before this round:** commit hashes cited in this file that only existed before the history rewrite were replaced by the current commits with the same changes, and one GitHub web merge commit that still had the private email was rewritten to the noreply address.
+- **Tool:** Claude Code (Anthropic). A fresh agent, scoped to this folder, received the course audit prompt **word for word, with no additions** (only the folder path was named). It was read-only: no file changes, no project code run, no commit or push.
+- **Result:** no confirmed issues that block publication. I reviewed every finding:
+
+| ID | Finding | Type | Decision | Fix |
+|---|---|---|---|---|
+| B4-1 | The Wikipedia data files are CC BY-SA 4.0, but the README did not say they are excluded from the repository's MIT License. | Possible concern (licensing) | Fix | README names the three files and their licence (`dedaee0`). |
+| B4-2 | The default date window (10–20 Jan 2027) will be in the past after January 2027. | Recommendation | Fix | Added to Limitations with the `--start`/`--end` options (`dedaee0`). |
+| B4-3 | `supabase/schema.sql` cannot be run twice. | Recommendation | Fix | Setup now says to run it once on an empty project (`dedaee0`). |
+| B4-4 | The project `.gitignore` lacked `*.pyc` and `.pytest_cache/` (the root `.gitignore` covered them). | Recommendation | Fix | Added (`dedaee0`). |
+| B4-5 | Ignav sample fares are republished in `docs/` without a check of Ignav's terms. | Possible concern | Accepted | Already disclosed in the README Limitations. |
+| B4-6 | The README mentions my exchange semester, side hustle and student club. | Possible concern (personal details) | Accepted | Written on purpose as context for the Learning section; no contact data. |
+| B4-7 | The round-3 privacy note said "demo accounts only", but this project has no accounts. | Confirmed (docs) | Fix | Wording corrected in this file. |
+| B4-8 | The key type in the local, git-ignored `dashboard/config.js` was checked without printing it. | Verification | – | It is a publishable-format key, so the "not verified" item below is resolved. |
+
 ## Remaining limitations
 
 - **Not verified by the audit** (read-only, as instructed):
   - the live Supabase RLS configuration (the proof doc records a rejected write with the public key)
-  - the content of the local `dashboard/config.js`
   - Ignav's terms for republishing sample fares
 - **Live database write during fix verification:** while verifying the R5 fix, `scrape_gru_airlines.py --db` was run once by mistake with the local credentials. It refreshed the `airline_route` rows with current Wikipedia data, which is the documented, idempotent upsert. No API quota was used and nothing was deleted.
 - **Author email:** every commit on every branch uses the GitHub noreply address (re-checked with `git log --all`). One merge commit made in the GitHub web interface after round 3 still used the private address; it was corrected on 2026-12-15 and the web interface now uses the noreply address. **Not fixable by me:** GitHub keeps read-only pull request refs for PRs #1–#7 that still point to the commits from before the history rewrite, which carry the old address. Repository owners cannot delete these refs (only GitHub Support can). **Accepted:** they expose only my email address, no secrets or credentials.

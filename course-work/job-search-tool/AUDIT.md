@@ -85,6 +85,24 @@ Not verified: the deep-search hardening was not run against the live CLI (it use
 
 Tests after round 3: 75/75 passing. Live re-check after the refactor: Greenhouse (existing board → jobs, unknown slug → null), Lever (unknown slug → null), RemoteOK (100 jobs).
 
+## Round 4 – final re-check with the unchanged course prompt
+
+- **Date:** 2026-12-15
+- **Why:** round 3 changed code, tests and READMEs, so the audit was repeated once more before publication, as the guidelines require.
+- **Before this round:** commit hashes cited in this file that only existed before the history rewrite were replaced by the current commits with the same changes, and one GitHub web merge commit that still had the private email was rewritten to the noreply address.
+- **Tool:** Claude Code (Anthropic). A fresh agent, scoped to this folder, received the course audit prompt **word for word, with no additions** (only the folder path was named). It was read-only: no file changes, no project code run, no commit or push.
+- **Result:** no confirmed issues that block publication. I reviewed every finding:
+
+| ID | Finding | Type | Decision | Fix |
+|---|---|---|---|---|
+| J4-1 | `pdfjs-dist` 6.x declares Node 22.13+, while the README and `engines` say Node 20.12+, so `npm install` on Node 20 prints an `EBADENGINE` warning. | Confirmed (inconsistency) | Fix (documented) | PDF.js only runs in the browser, so Node 20 works; the README now explains the warning (`dedaee0`). |
+| J4-2 | "Remaining limitations" said 70/70 tests, elsewhere 75/75. | Confirmed (docs) | Fix | Corrected to 75/75 (`dedaee0`). The 70/70 in round 2 is the count at that time. |
+| J4-3 | `--max-budget-usd` in `lib/deep-search.mjs` could be read as spending. | Possible concern | Accepted | The code removes `ANTHROPIC_API_KEY`, so runs use the subscription and nothing is billed; the flag is an extra cap. |
+| J4-4 | Test fixtures and `docs/sample_jobs.json` contain trimmed real job postings. | Possible concern | Accepted | Already disclosed; public job ads, no applicant data. |
+| J4-5 | `config.yml` is a personal list of target companies. | Possible concern | Accepted | Documented in the README; contains no personal data. |
+| J4-6 | `npm test` uses a glob, which may fail in Windows cmd with Node 20. | Recommendation | Accepted | Tested on macOS; Windows is not a target. |
+| J4-7 | The project `.gitignore` lacks `*.sqlite*` and editor folders (the root `.gitignore` covers them). | Recommendation | Accepted | The folder is only published inside this repository. |
+
 ## Remaining limitations
 
 - **Not verified:** a clean-machine `npm install` was not verified by the audit. Tests (75/75) were run separately.

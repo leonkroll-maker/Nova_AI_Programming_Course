@@ -62,7 +62,7 @@ All fixes marked as done were confirmed in place:
   - the README setup was followed literally on a fresh clone
   - the full Git history of all branches was scanned again for secrets and personal data
   - every screenshot was opened and checked for personal data
-- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (demo accounts only, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
+- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (no personal data, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
 
 **What is good / clean**
 - Course content is plain data ([`js/lessons.js`](js/lessons.js)), separate from the app logic ([`js/app.js`](js/app.js)).
@@ -75,6 +75,23 @@ All fixes marked as done were confirmed in place:
 |---|---|---|---|---|
 | A3-1 | The README checklist did not link its proof (lesson ids, minutes, files). | Docs | Fix | Every item links its file; the 27 + 3 minutes come from the lesson data (`f2e0015`). |
 | A3-2 | There are no automated tests, and the code is an IIFE script rather than ES modules like the other projects. | Test coverage / consistency | Accepted | A static course page that is opened directly or served by `python3 -m http.server`; its logic is mostly rendering. Manually checked in the browser (screenshots in `docs/`). |
+
+## Round 4 – final re-check with the unchanged course prompt
+
+- **Date:** 2026-12-15
+- **Why:** round 3 changed code, tests and READMEs, so the audit was repeated once more before publication, as the guidelines require.
+- **Before this round:** commit hashes cited in this file that only existed before the history rewrite were replaced by the current commits with the same changes, and one GitHub web merge commit that still had the private email was rewritten to the noreply address.
+- **Tool:** Claude Code (Anthropic). A fresh agent, scoped to this folder, received the course audit prompt **word for word, with no additions** (only the folder path was named). It was read-only: no file changes, no project code run, no commit or push.
+- **Result:** no confirmed issues that block publication. I reviewed every finding:
+
+| ID | Finding | Type | Decision | Fix |
+|---|---|---|---|---|
+| A4-1 | Round-1 row A5 (author email) had the fix text of row A6 (LICENSE). | Confirmed (docs) | Fix | A5 now describes the real fix (`dedaee0`). |
+| A4-2 | The final quiz says "You can retake the quiz any time", but clicking "Final quiz" again did not reset it. | Confirmed (bug) | Fix | "Retake quiz" button added (`ddaf68d`). |
+| A4-3 | The fetch timeout in the live demo was only cleared on success. | Recommendation | Fix | Cleared in `finally` (`ddaf68d`). |
+| A4-4 | The round-3 privacy note said "demo accounts only", but this project has no accounts. | Confirmed (docs) | Fix | Wording corrected in this file. |
+| A4-5 | `docs/knowledge_base.md` is course material; its source should be stated. | Possible concern | Accepted | Short notes (47 lines) that the lessons are based on; the README already labels them as course notes. |
+| A4-6 | The README could mention opening `index.html` directly (`file://`). | Recommendation | Declined | Not tested; the documented `http.server` way works. |
 
 ## Remaining limitations
 

@@ -61,7 +61,7 @@ Checked separately (the auditor cannot run code):
   - the README setup was followed literally on a fresh clone
   - the full Git history of all branches was scanned again for secrets and personal data
   - every screenshot was opened and checked for personal data
-- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (demo accounts only, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
+- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (no personal data, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
 
 **What is good / clean**
 - No framework and no npm dependencies; the code is small, focused ES modules (`api`, `store`, `mappers`, one file per view).
@@ -79,6 +79,21 @@ Checked separately (the auditor cannot run code):
 | T3-5 | Screenshots show a TV poster and a Wikipedia summary. | Third-party content | Accepted | Shown as API output for documentation, with credits to TVmaze and Wikipedia (CC BY-SA) in the README. |
 
 Tests after round 3: 8/8 passing (fresh clone).
+
+## Round 4 – final re-check with the unchanged course prompt
+
+- **Date:** 2026-12-15
+- **Why:** round 3 changed code, tests and READMEs, so the audit was repeated once more before publication, as the guidelines require.
+- **Before this round:** commit hashes cited in this file that only existed before the history rewrite were replaced by the current commits with the same changes, and one GitHub web merge commit that still had the private email was rewritten to the noreply address.
+- **Tool:** Claude Code (Anthropic). A fresh agent, scoped to this folder, received the course audit prompt **word for word, with no additions** (only the folder path was named). It was read-only: no file changes, no project code run, no commit or push.
+- **Result:** no confirmed issues that block publication. I reviewed every finding:
+
+| ID | Finding | Type | Decision | Fix |
+|---|---|---|---|---|
+| T4-1 | The round-3 privacy note said "demo accounts only", but this app has no accounts. | Confirmed (docs) | Fix | Wording corrected in this file. |
+| T4-2 | Screenshots show a TVmaze poster and Wikipedia text. | Possible concern | Accepted | Same as T5/T3-5, credited in the README. |
+| T4-3 | Google Fonts and the Chart.js CDN make external requests. | Possible concern | Accepted | Documented in Limitations; Chart.js uses SRI. |
+| T4-4 | The project `.gitignore` has no editor folders (the root `.gitignore` covers them). | Recommendation | Accepted | The folder is only published inside this repository. |
 
 ## Remaining limitations
 

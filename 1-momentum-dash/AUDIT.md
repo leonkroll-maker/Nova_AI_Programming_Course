@@ -65,7 +65,7 @@ Tests after all fixes: 23/23 passing.
   - the README setup was followed literally on a fresh clone
   - the full Git history of all branches was scanned again for secrets and personal data
   - every screenshot was opened and checked for personal data
-- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (demo accounts only, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
+- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (no personal data, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
 
 **What is good / clean**
 - Clear ownership: the service worker is the only place that creates alarms and sets the badge, and the UI only writes state ([`background.js`](background.js)).
@@ -80,6 +80,23 @@ Tests after all fixes: 23/23 passing.
 | M3-1 | `.gitignore` lacked the `.env.*` / `!.env.example` rules that the other projects use (the root `.gitignore` already covered them). | Consistency | Fix | Same rules added (`f2e0015`). |
 | M3-2 | The GitHub token is stored unencrypted in `chrome.storage.local`. | Security note | Accepted | Usual for extensions: the data stays in the local browser profile. The README tells the user to use a fine-grained, read-only token with an expiry date. |
 | M3-3 | Setup and tests were re-run on a fresh clone. | Verification | – | Worked as documented: 23/23 tests passing. |
+
+## Round 4 – final re-check with the unchanged course prompt
+
+- **Date:** 2026-12-15
+- **Why:** round 3 changed code, tests and READMEs, so the audit was repeated once more before publication, as the guidelines require.
+- **Before this round:** commit hashes cited in this file that only existed before the history rewrite were replaced by the current commits with the same changes, and one GitHub web merge commit that still had the private email was rewritten to the noreply address.
+- **Tool:** Claude Code (Anthropic). A fresh agent, scoped to this folder, received the course audit prompt **word for word, with no additions** (only the folder path was named). It was read-only: no file changes, no project code run, no commit or push.
+- **Result:** no confirmed issues that block publication. I reviewed every finding:
+
+| ID | Finding | Type | Decision | Fix |
+|---|---|---|---|---|
+| M4-1 | The README says "50 quotes with authors", but 12 of the 50 have no author. | Confirmed (docs) | Fix | README now says "38 of them with an author" in all three places (`dedaee0`). |
+| M4-2 | `package.json` does not state the Node 18+ requirement for the tests. | Recommendation | Fix | `engines.node >=18` added (`dedaee0`). |
+| M4-3 | The round-3 privacy note said "demo accounts only", but this project has no accounts. | Confirmed (docs) | Fix | Wording corrected in this file. |
+| M4-4 | The OAuth `client_id` placeholder is in a tracked file, so a real ID could be committed by mistake. | Possible concern | Accepted | A client ID is not a secret, and the README already warns about committing it. |
+| M4-5 | The GitHub token is stored unencrypted in `chrome.storage.local`. | Possible concern | Accepted | Same as M6/M3-2. |
+| M4-6 | Old GitHub PR refs (#1–#7) still hold the pre-rewrite commits. | Possible concern | Accepted | See Remaining limitations. |
 
 ## Remaining limitations
 
