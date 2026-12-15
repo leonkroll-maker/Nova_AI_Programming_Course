@@ -77,11 +77,10 @@ Each lesson has a short quiz, followed by a 10-question final quiz and a key-tak
 
 ### Requirements checklist
 
-- [x] Interactive course, local, HTML/CSS/JS only
-- [x] About 20–30 minutes of content
-- [x] Covers what APIs are, how they work, what they are for
+- [x] Interactive course, local, HTML/CSS/JS only: [`index.html`](index.html), [`js/app.js`](js/app.js), [`css/style.css`](css/style.css) (no dependencies, no build step)
+- [x] About 20–30 minutes of content: 8 lessons of 3–4 minutes (27 min, see the `minutes` fields in [`js/lessons.js`](js/lessons.js)) plus a 3-minute final quiz
+- [x] Covers what APIs are, how they work, what they are for: lessons `what-is-an-api`, `speaking-http`, `status-codes`, `json`, `rest-design`, `in-practice` in [`js/lessons.js`](js/lessons.js)
+- [x] Based on the provided knowledge base ([`docs/knowledge_base.md`](docs/knowledge_base.md)), extended with API keys/secrets (`auth-and-keys`), practical tooling and APIs for AI, tool use and MCP (`beyond-rest-and-ai`)
+- [x] Quizzes and progress tracking: per-lesson quizzes and `finalQuiz` in [`js/lessons.js`](js/lessons.js); progress saved in `localStorage` by [`js/app.js`](js/app.js); screenshot [`docs/screenshot-quiz.png`](docs/screenshot-quiz.png)
+- [x] Live API calls with offline fallback: "Try it live" widget in [`js/app.js`](js/app.js) calls JSONPlaceholder and falls back to the simulated responses in `SIM` when the request fails
 - [x] 100% English
-- [x] Based on the provided knowledge base, extended with API keys/secrets, practical tooling and APIs for AI (tool use, MCP)
-- [x] Quizzes and progress tracking
-- [x] Live API calls with offline fallback
-

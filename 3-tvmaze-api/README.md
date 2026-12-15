@@ -58,8 +58,12 @@ TVmaze allows about 20 calls per 10 s. The app stays well below that:
 ```bash
 cd 3-tvmaze-api
 cp .env.example .env     # optional: OMDB_API_KEY, TMDB_API_KEY (both free)
-npm start                # http://localhost:8001
 npm test                 # 8 unit tests for the data mappers (offline fixtures)
+```
+
+Start the dashboard (keeps running until Ctrl+C), then open http://localhost:8001:
+```bash
+npm start
 ```
 
 Without keys everything works except the OMDb/TMDB panels, which show "Not configured". The port can be changed with `PORT=` in `.env`.
@@ -138,13 +142,12 @@ flowchart LR
 
 ### Requirements checklist
 
-- [x] Search for a series by name
-- [x] Results displayed from the TVmaze API
-- [x] Runs locally on localhost
-- [x] Detail page with episodes and cast
-- [x] Schedule, watchlist and rating statistics
-- [x] Additional free APIs (Wikipedia, OMDb, TMDB)
-- [x] No secrets in the repo (`.env` ignored, `.env.example` provided)
-- [x] Unit tests (`npm test`)
+- [x] Search for a series by name: [`public/js/views/search.js`](public/js/views/search.js), `searchShows` in [`public/js/api.js`](public/js/api.js)
+- [x] Results displayed from the TVmaze API: [`public/js/api.js`](public/js/api.js) (cache, timeout, 429 back-off)
+- [x] Runs locally on localhost: [`server.mjs`](server.mjs) (binds to 127.0.0.1, default port 8001)
+- [x] Detail page with episodes and cast: [`public/js/views/show.js`](public/js/views/show.js), screenshot [`docs/screenshot-show.png`](docs/screenshot-show.png)
+- [x] Schedule, watchlist and rating statistics: [`views/schedule.js`](public/js/views/schedule.js), [`views/watchlist.js`](public/js/views/watchlist.js) + [`store.js`](public/js/store.js), [`views/stats.js`](public/js/views/stats.js); screenshot [`docs/screenshot-schedule.png`](docs/screenshot-schedule.png)
+- [x] Additional free APIs (Wikipedia, OMDb, TMDB): `getWikipedia` in [`public/js/api.js`](public/js/api.js); OMDb/TMDB proxied by [`server.mjs`](server.mjs) so the keys never reach the browser
+- [x] No secrets in the repo: [`.gitignore`](.gitignore) ignores `.env`; [`.env.example`](.env.example) has empty placeholders
+- [x] Unit tests: [`tests/mappers.test.mjs`](tests/mappers.test.mjs) (8 tests, offline fixtures in [`fixtures/`](fixtures/)), run with `npm test`
 - [x] 100% English (code, UI, docs)
-- [x] Screenshots in `docs/`

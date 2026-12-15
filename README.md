@@ -19,6 +19,20 @@ These were built during the course but are not among the three graded projects. 
 | Job search tool (multi-source search, CV matching, application tracker) | [`course-work/job-search-tool/`](course-work/job-search-tool/) |
 | API learning course (interactive, ~30 min) | [`course-work/api-learning/`](course-work/api-learning/) |
 
+## Quick start for reviewers
+
+Every project runs offline in demo mode and needs **no account and no API key** to be tried or tested. Keys only unlock optional live data (see each project's `.env.example`).
+
+| Project | Requirements | Run the tests (from the repository root) | Try it |
+|---|---|---|---|
+| 1 Focus Tab | Chrome; Node.js 18+ for tests | `cd 1-momentum-dash && node --test test/` (23 tests) | Load the folder as an unpacked extension |
+| 2 Flight tracker | Python 3.10+ | `cd 2-books-to-scrape && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python -m unittest discover -s tests` (10 tests) | Open `dashboard/index.html` (demo data) |
+| 3 TVmaze dashboard | Node.js 20.12+ | `cd 3-tvmaze-api && npm test` (8 tests) | `npm start`, then http://localhost:8001 |
+| Job search tool | Node.js 20.12+ | `cd course-work/job-search-tool && npm ci && npm test` (75 tests) | `npm start`, then http://localhost:3000 |
+| API learning course | Any browser, Python 3 | No automated tests (static course content) | `python3 -m http.server 8000`, then http://localhost:8000 |
+
+`npm start` and `http.server` keep running until stopped with Ctrl+C. Run them last or in a separate terminal. All commands above were verified on a fresh clone (macOS, Node.js 20.20, Python 3.14).
+
 ## Repository conventions
 
 - **One folder per project.** Each folder is self-contained: it has its own dependencies, README, `.gitignore` and tests where they apply.
@@ -39,6 +53,7 @@ Before publishing, every project was audited with the course audit prompt:
 2. **Review:** each finding was classified as *action required*, *accepted* (with a reason) or *false positive*.
 3. **Fixes:** relevant issues were fixed in separate commits.
 4. **Round 2:** the audit was repeated to confirm the fixes.
+5. **Round 3 (code quality and README review):** the code of every project was reviewed for structure, duplication, error handling and test coverage; every README was followed literally on a fresh clone; the full Git history of all branches was scanned again for secrets and personal data. Findings and fixes are recorded per project.
 
 Results (sanitized, no secret values):
 

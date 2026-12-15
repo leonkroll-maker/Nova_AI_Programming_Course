@@ -60,10 +60,18 @@ Data is stored in **SQLite** in `data/jobs.db` (git-ignored, created on first st
 cd course-work/job-search-tool
 npm install              # better-sqlite3, js-yaml, pdfjs-dist, tesseract.js (+ English OCR data)
 cp .env.example .env     # optional: only for Adzuna / Jooble (free keys)
-npm start                # http://localhost:3000
 npm test                 # 75 automated tests, no network needed
-npm run scan             # one-off scan of the companies in config.yml
-npm run search           # one-off job-board search with the keywords in config.yml
+```
+
+Start the web app (keeps running until Ctrl+C), then open http://localhost:3000 and register a local account:
+```bash
+npm start
+```
+
+Optional one-off runs from the terminal (they call the live job APIs):
+```bash
+npm run scan             # scan the companies in config.yml
+npm run search           # job-board search with the keywords in config.yml
 ```
 
 ## Learning
