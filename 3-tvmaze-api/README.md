@@ -71,7 +71,8 @@ Without keys everything works except the OMDb/TMDB panels, which show "Not confi
 ## Learning
 
 - **What I learned:** APIs are very helpful and easy to get started with. API keys do not belong in the frontend for security reasons, which is why OMDb and TMDB go through a small local server that keeps the keys in `.env`.
-- **Challenge:** deciding which features to build. The API offers much more than I could use, so the hard part was choosing what is worth building (search, details, schedule, watchlist, stats).
+- **Challenge:** deciding which features to build. The API offers much more than I could use, so the hard part was choosing what is worth building.
+- **How I approached it:** I went through the options together with Claude Code and decided what makes the most sense for a personal TV dashboard: first the core of the API (search, show details, schedule), then a watchlist and statistics that build on it.
 - **Next:** find more inputs and APIs that I can link together.
 
 ## Limitations and assistance

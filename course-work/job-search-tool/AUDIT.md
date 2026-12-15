@@ -24,16 +24,16 @@ Sanitized record of the publication audit required by the submission guidelines.
 |---|---|---|---|---|
 | J1 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
 | J2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
-| J3 | The project `.gitignore` relied on the root one for `.env.*`, SQLite files and logs. | Confirmed | Fix | Rules added (`3041898`). |
-| J4 | Deep search ran the `claude` CLI with `bypassPermissions`, and a set `ANTHROPIC_API_KEY` could switch it to paid API billing. | Possible concern | Fix | Bypass removed (only WebSearch/WebFetch allowed); `ANTHROPIC_API_KEY` stripped from the child environment (`3041898`). |
+| J3 | The project `.gitignore` relied on the root one for `.env.*`, SQLite files and logs. | Confirmed | Fix | Rules added (`1431e20`). |
+| J4 | Deep search ran the `claude` CLI with `bypassPermissions`, and a set `ANTHROPIC_API_KEY` could switch it to paid API billing. | Possible concern | Fix | Bypass removed (only WebSearch/WebFetch allowed); `ANTHROPIC_API_KEY` stripped from the child environment (`1431e20`). |
 | J5 | The disabled Bundesagentur provider contains an API key. | Possible concern | Accepted, documented | It is the key the official portal publishes for public use, not a personal secret. |
 | J6 | Test fixtures and sample data contain trimmed real job postings. | Possible concern | Accepted, documented | Used as test data only; source attribution noted in README. |
-| J8 | The User-Agent contained a placeholder URL. | Recommendation | Fix | Repo URL (`3041898`). |
-| J9 | `.env.example` said Bundesagentur works without a key. | Confirmed (docs) | Fix | Corrected (`3041898`). |
+| J8 | The User-Agent contained a placeholder URL. | Recommendation | Fix | Repo URL (`1431e20`). |
+| J9 | `.env.example` said Bundesagentur works without a key. | Confirmed (docs) | Fix | Corrected (`1431e20`). |
 | J10 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
-| J11 | Setup notes were missing: native build tools for `better-sqlite3`, postinstall asset size, OCR data dependency, `claude` CLI login. | Recommendation | Fix | README updated (`3041898`). |
+| J11 | Setup notes were missing: native build tools for `better-sqlite3`, postinstall asset size, OCR data dependency, `claude` CLI login. | Recommendation | Fix | README updated (`1431e20`). |
 | J12 | `config.yml` is a personal company list. | Recommendation | Documented | No secrets in it; noted in README. |
-| – | (Found while fixing) `--env-file-if-exists` vs. `engines >=20.6`, same issue as in the TVmaze project. | Possible concern | Fix | `.env` is loaded by a preload module; `engines >=20.12` (`3041898`). |
+| – | (Found while fixing) `--env-file-if-exists` vs. `engines >=20.6`, same issue as in the TVmaze project. | Possible concern | Fix | `.env` is loaded by a preload module; `engines >=20.12` (`1431e20`). |
 
 **No secrets or personal data were found:**
 - No `.env`, `data/` or database file was ever committed.
@@ -85,9 +85,27 @@ Not verified: the deep-search hardening was not run against the live CLI (it use
 
 Tests after round 3: 75/75 passing. Live re-check after the refactor: Greenhouse (existing board → jobs, unknown slug → null), Lever (unknown slug → null), RemoteOK (100 jobs).
 
+## Round 4 – final re-check with the unchanged course prompt
+
+- **Date:** 2026-12-15
+- **Why:** round 3 changed code, tests and READMEs, so the audit was repeated once more before publication, as the guidelines require.
+- **Before this round:** commit hashes cited in this file that only existed before the history rewrite were replaced by the current commits with the same changes, and one GitHub web merge commit that still had the private email was rewritten to the noreply address.
+- **Tool:** Claude Code (Anthropic). A fresh agent, scoped to this folder, received the course audit prompt **word for word, with no additions** (only the folder path was named). It was read-only: no file changes, no project code run, no commit or push.
+- **Result:** no confirmed issues that block publication. I reviewed every finding:
+
+| ID | Finding | Type | Decision | Fix |
+|---|---|---|---|---|
+| J4-1 | `pdfjs-dist` 6.x declares Node 22.13+, while the README and `engines` say Node 20.12+, so `npm install` on Node 20 prints an `EBADENGINE` warning. | Confirmed (inconsistency) | Fix (documented) | PDF.js only runs in the browser, so Node 20 works; the README now explains the warning (`dedaee0`). |
+| J4-2 | "Remaining limitations" said 70/70 tests, elsewhere 75/75. | Confirmed (docs) | Fix | Corrected to 75/75 (`dedaee0`). The 70/70 in round 2 is the count at that time. |
+| J4-3 | `--max-budget-usd` in `lib/deep-search.mjs` could be read as spending. | Possible concern | Accepted | The code removes `ANTHROPIC_API_KEY`, so runs use the subscription and nothing is billed; the flag is an extra cap. |
+| J4-4 | Test fixtures and `docs/sample_jobs.json` contain trimmed real job postings. | Possible concern | Accepted | Already disclosed; public job ads, no applicant data. |
+| J4-5 | `config.yml` is a personal list of target companies. | Possible concern | Accepted | Documented in the README; contains no personal data. |
+| J4-6 | `npm test` uses a glob, which may fail in Windows cmd with Node 20. | Recommendation | Accepted | Tested on macOS; Windows is not a target. |
+| J4-7 | The project `.gitignore` lacks `*.sqlite*` and editor folders (the root `.gitignore` covers them). | Recommendation | Accepted | The folder is only published inside this repository. |
+
 ## Remaining limitations
 
-- **Not verified:** a clean-machine `npm install` was not verified by the audit. Tests (70/70) were run separately.
+- **Not verified:** a clean-machine `npm install` was not verified by the audit. Tests (75/75) were run separately.
 - **Fixture licensing:** the terms of the job APIs for republishing fixture text were not checked.
-- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
+- **Author email:** every commit on every branch uses the GitHub noreply address (re-checked with `git log --all`). One merge commit made in the GitHub web interface after round 3 still used the private address; it was corrected on 2026-12-15 and the web interface now uses the noreply address. **Not fixable by me:** GitHub keeps read-only pull request refs for PRs #1–#7 that still point to the commits from before the history rewrite, which carry the old address. Repository owners cannot delete these refs (only GitHub Support can). **Accepted:** they expose only my email address, no secrets or credentials.
 - **Finding no issues does not prove the project is safe.**

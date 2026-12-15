@@ -24,13 +24,13 @@ Sanitized record of the publication audit required by the submission guidelines.
 |---|---|---|---|---|
 | T1 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
 | T2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
-| T3 | `npm start` used `--env-file-if-exists`, which early Node 20 releases do not support, while `engines` allowed any Node ≥ 20. | Possible concern | Fix | `server.mjs` loads `.env` with `process.loadEnvFile()`; `engines` is now `>=20.12` (`34b4f87`). |
-| T4 | The README said "5 min" cache for all browser calls; Wikipedia/OMDb/TMDB use 1 h. | Confirmed (docs) | Fix | README corrected (`34b4f87`). |
+| T3 | `npm start` used `--env-file-if-exists`, which early Node 20 releases do not support, while `engines` allowed any Node ≥ 20. | Possible concern | Fix | `server.mjs` loads `.env` with `process.loadEnvFile()`; `engines` is now `>=20.12` (`bea04f4`). |
+| T4 | The README said "5 min" cache for all browser calls; Wikipedia/OMDb/TMDB use 1 h. | Confirmed (docs) | Fix | README corrected (`bea04f4`). |
 | T5 | The screenshot shows a show poster served by TVmaze. | Possible concern | Accepted | Normal for a non-commercial demo; TVmaze is credited. |
 | T6 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
-| T7 | Chart.js was injected from a CDN without Subresource Integrity. | Recommendation | Fix | `integrity` + `crossOrigin` set (`34b4f87`). |
-| T8 | The project `.gitignore` relied on the root one for `.env.*`/logs. | Recommendation | Fix | Rules added (`34b4f87`). |
-| T9 | A malformed URL hash (e.g. `#/search/%E0`) threw outside the `try` and left a blank view. | Confirmed (bug) | Fix | Safe decoding (`34b4f87`). |
+| T7 | Chart.js was injected from a CDN without Subresource Integrity. | Recommendation | Fix | `integrity` + `crossOrigin` set (`bea04f4`). |
+| T8 | The project `.gitignore` relied on the root one for `.env.*`/logs. | Recommendation | Fix | Rules added (`bea04f4`). |
+| T9 | A malformed URL hash (e.g. `#/search/%E0`) threw outside the `try` and left a blank view. | Confirmed (bug) | Fix | Safe decoding (`bea04f4`). |
 
 **No secrets were found.** The local `.env` is git-ignored and was never committed. `.env.example` contains empty placeholders. Keys stay on the local server, which only logs whether a key is set.
 
@@ -61,7 +61,7 @@ Checked separately (the auditor cannot run code):
   - the README setup was followed literally on a fresh clone
   - the full Git history of all branches was scanned again for secrets and personal data
   - every screenshot was opened and checked for personal data
-- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (demo accounts only, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
+- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (no personal data, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
 
 **What is good / clean**
 - No framework and no npm dependencies; the code is small, focused ES modules (`api`, `store`, `mappers`, one file per view).
@@ -80,9 +80,24 @@ Checked separately (the auditor cannot run code):
 
 Tests after round 3: 8/8 passing (fresh clone).
 
+## Round 4 – final re-check with the unchanged course prompt
+
+- **Date:** 2026-12-15
+- **Why:** round 3 changed code, tests and READMEs, so the audit was repeated once more before publication, as the guidelines require.
+- **Before this round:** commit hashes cited in this file that only existed before the history rewrite were replaced by the current commits with the same changes, and one GitHub web merge commit that still had the private email was rewritten to the noreply address.
+- **Tool:** Claude Code (Anthropic). A fresh agent, scoped to this folder, received the course audit prompt **word for word, with no additions** (only the folder path was named). It was read-only: no file changes, no project code run, no commit or push.
+- **Result:** no confirmed issues that block publication. I reviewed every finding:
+
+| ID | Finding | Type | Decision | Fix |
+|---|---|---|---|---|
+| T4-1 | The round-3 privacy note said "demo accounts only", but this app has no accounts. | Confirmed (docs) | Fix | Wording corrected in this file. |
+| T4-2 | Screenshots show a TVmaze poster and Wikipedia text. | Possible concern | Accepted | Same as T5/T3-5, credited in the README. |
+| T4-3 | Google Fonts and the Chart.js CDN make external requests. | Possible concern | Accepted | Documented in Limitations; Chart.js uses SRI. |
+| T4-4 | The project `.gitignore` has no editor folders (the root `.gitignore` covers them). | Recommendation | Accepted | The folder is only published inside this repository. |
+
 ## Remaining limitations
 
 - **Not executed by the audit:** the app was not run by the audit, as the prompt forbids it. Tests (8/8) and a local smoke test were run separately.
 - **Third-party rights:** licence terms of third-party images in screenshots were not verified.
-- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
+- **Author email:** every commit on every branch uses the GitHub noreply address (re-checked with `git log --all`). One merge commit made in the GitHub web interface after round 3 still used the private address; it was corrected on 2026-12-15 and the web interface now uses the noreply address. **Not fixable by me:** GitHub keeps read-only pull request refs for PRs #1–#7 that still point to the commits from before the history rewrite, which carry the old address. Repository owners cannot delete these refs (only GitHub Support can). **Accepted:** they expose only my email address, no secrets or credentials.
 - **Finding no issues does not prove the project is safe.**

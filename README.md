@@ -54,6 +54,7 @@ Before publishing, every project was audited with the course audit prompt:
 3. **Fixes:** relevant issues were fixed in separate commits.
 4. **Round 2:** the audit was repeated to confirm the fixes.
 5. **Round 3 (code quality and README review):** the code of every project was reviewed for structure, duplication, error handling and test coverage; every README was followed literally on a fresh clone; the full Git history of all branches was scanned again for secrets and personal data. Findings and fixes are recorded per project.
+6. **Round 4 (final re-check):** because round 3 changed code and READMEs, the unchanged course prompt was run once more in a fresh, read-only agent per project folder. No finding blocked publication; the relevant ones were fixed and every decision is recorded per project.
 
 Results (sanitized, no secret values):
 

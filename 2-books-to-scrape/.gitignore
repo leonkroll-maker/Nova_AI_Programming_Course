@@ -4,6 +4,8 @@
 .venv/
 .state/
 __pycache__/
+*.pyc
+.pytest_cache/
 dashboard/config.js
 .DS_Store
 *.log

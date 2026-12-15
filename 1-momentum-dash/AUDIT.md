@@ -22,16 +22,16 @@ Sanitized record of the publication audit required by the submission guidelines.
 
 | ID | Finding | Type | Decision | Fix |
 |---|---|---|---|---|
-| M1 | The screenshot was a full-desktop capture. It showed open browser tabs, the browser profile name, an unread-mail badge, the Dock and image metadata. | Confirmed (personal data) | **Action required** | Cropped to the page and re-encoded without metadata (`6e31e40`). |
+| M1 | The screenshot was a full-desktop capture. It showed open browser tabs, the browser profile name, an unread-mail badge, the Dock and image metadata. | Confirmed (personal data) | **Action required** | Cropped to the page and re-encoded without metadata (`3f43265`). |
 | M2 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
 | M3 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
-| M4 | The file-structure list was missing `js/background-image.js`. | Confirmed (docs) | Fix | Added (`6e31e40`). |
-| M5 | The persistence section did not mention the distraction notes or the cached calendar titles, and did not say there is no export. | Confirmed (docs) | Fix | README updated (`6e31e40`). |
+| M4 | The file-structure list was missing `js/background-image.js`. | Confirmed (docs) | Fix | Added (`3f43265`). |
+| M5 | The persistence section did not mention the distraction notes or the cached calendar titles, and did not say there is no export. | Confirmed (docs) | Fix | README updated (`3f43265`). |
 | M6 | The GitHub token is stored unencrypted in `chrome.storage.local`. | Possible concern | Accepted, documented | This is the normal pattern for a local extension. The README now recommends a fine-grained, read-only token with an expiry date. |
 | M7 | The OAuth `client_id` in `manifest.json` is a placeholder. A real one could be committed by mistake later. | Possible concern | Documented | README note added. A client ID is not a secret. |
-| M8 | `.gitignore` is adequate. Packed-extension files could be added. | Recommendation | Fix | Added `*.crx`, `*.pem`, `*.zip` (`6e31e40`). |
+| M8 | `.gitignore` is adequate. Packed-extension files could be added. | Recommendation | Fix | Added `*.crx`, `*.pem`, `*.zip` (`3f43265`). |
 | M9 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
-| M11 | `img/.gitkeep` is unnecessary; a large background image uses storage quota. | Recommendation | Fix / documented | `.gitkeep` removed; quota note in README (`6e31e40`). |
+| M11 | `img/.gitkeep` is unnecessary; a large background image uses storage quota. | Recommendation | Fix / documented | `.gitkeep` removed; quota note in README (`3f43265`). |
 
 **No secrets were found** in tracked files or in the folder's history. The OAuth client ID is a placeholder. The README claims (23 tests, 10 storage keys, cache durations, timer values) matched the code.
 
@@ -47,7 +47,7 @@ No secrets or personal data were found in tracked files or in history.
 
 | ID | New finding | Decision | Fix |
 |---|---|---|---|
-| R2-2 | The uncropped screenshot is still in Git history. | Pending (author decision) | A history rewrite is needed if it must go; see Remaining limitations. |
+| R2-2 | The uncropped screenshot is still in Git history. | Fixed (history rewrite) | The history was rewritten before publication: every branch now contains only the cropped screenshot. See Remaining limitations for the PR refs GitHub keeps. |
 | R2-6 | The table skipped M10 (round-1 note: "README covers all topics", no action). | Fix | Noted here. |
 | R2-7 | The OAuth scope `calendar.events` includes write access. | Fix | Documented in the Data collection table. |
 
@@ -65,7 +65,7 @@ Tests after all fixes: 23/23 passing.
   - the README setup was followed literally on a fresh clone
   - the full Git history of all branches was scanned again for secrets and personal data
   - every screenshot was opened and checked for personal data
-- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (demo accounts only, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
+- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (no personal data, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
 
 **What is good / clean**
 - Clear ownership: the service worker is the only place that creates alarms and sets the badge, and the UI only writes state ([`background.js`](background.js)).
@@ -81,10 +81,27 @@ Tests after all fixes: 23/23 passing.
 | M3-2 | The GitHub token is stored unencrypted in `chrome.storage.local`. | Security note | Accepted | Usual for extensions: the data stays in the local browser profile. The README tells the user to use a fine-grained, read-only token with an expiry date. |
 | M3-3 | Setup and tests were re-run on a fresh clone. | Verification | – | Worked as documented: 23/23 tests passing. |
 
+## Round 4 – final re-check with the unchanged course prompt
+
+- **Date:** 2026-12-15
+- **Why:** round 3 changed code, tests and READMEs, so the audit was repeated once more before publication, as the guidelines require.
+- **Before this round:** commit hashes cited in this file that only existed before the history rewrite were replaced by the current commits with the same changes, and one GitHub web merge commit that still had the private email was rewritten to the noreply address.
+- **Tool:** Claude Code (Anthropic). A fresh agent, scoped to this folder, received the course audit prompt **word for word, with no additions** (only the folder path was named). It was read-only: no file changes, no project code run, no commit or push.
+- **Result:** no confirmed issues that block publication. I reviewed every finding:
+
+| ID | Finding | Type | Decision | Fix |
+|---|---|---|---|---|
+| M4-1 | The README says "50 quotes with authors", but 12 of the 50 have no author. | Confirmed (docs) | Fix | README now says "38 of them with an author" in all three places (`dedaee0`). |
+| M4-2 | `package.json` does not state the Node 18+ requirement for the tests. | Recommendation | Fix | `engines.node >=18` added (`dedaee0`). |
+| M4-3 | The round-3 privacy note said "demo accounts only", but this project has no accounts. | Confirmed (docs) | Fix | Wording corrected in this file. |
+| M4-4 | The OAuth `client_id` placeholder is in a tracked file, so a real ID could be committed by mistake. | Possible concern | Accepted | A client ID is not a secret, and the README already warns about committing it. |
+| M4-5 | The GitHub token is stored unencrypted in `chrome.storage.local`. | Possible concern | Accepted | Same as M6/M3-2. |
+| M4-6 | Old GitHub PR refs (#1–#7) still hold the pre-rewrite commits. | Possible concern | Accepted | See Remaining limitations. |
+
 ## Remaining limitations
 
-- **Old screenshot in history:** the old, uncropped screenshot is still in the Git history (commits before `6e31e40`), because the repository had already been pushed (privately). Removing it would require rewriting the published history. I am deciding on this before the repository goes public.
+- **Old screenshot:** the Git history was rewritten, so no branch contains the uncropped screenshot any more (checked on 2026-12-15: a single version of `docs/screenshots/new-tab.png` exists in all branches). **Not fixable by me:** the read-only pull request ref GitHub keeps for PR #3 still points to the commit from before the rewrite, which contains the old screenshot. **Accepted:** the screenshot shows browser tabs, the browser profile name and an unread-mail badge, but no secrets or credentials; only GitHub Support could remove the ref.
 - **Not run by the audit:** the extension behaviour was not executed by the audit, as the prompt forbids it. The unit tests (23/23) were run separately, and the UI is covered by the manual test plan in the README.
 - **Rights not verified:** the quote texts and the icons were not checked for rights.
-- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
+- **Author email:** every commit on every branch uses the GitHub noreply address (re-checked with `git log --all`). One merge commit made in the GitHub web interface after round 3 still used the private address; it was corrected on 2026-12-15 and the web interface now uses the noreply address. **Not fixable by me:** GitHub keeps read-only pull request refs for PRs #1–#7 that still point to the commits from before the history rewrite, which carry the old address. Repository owners cannot delete these refs (only GitHub Support can). **Accepted:** they expose only my email address, no secrets or credentials.
 - **Finding no issues does not prove the project is safe.**

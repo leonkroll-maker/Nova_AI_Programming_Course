@@ -54,7 +54,7 @@ Data is stored in **SQLite** in `data/jobs.db` (git-ignored, created on first st
 
 ## Setup
 
-**Requirements:** Node.js 20.12 or newer (tested with 20.20). `better-sqlite3` is a native module: if npm finds no prebuilt binary for your platform it compiles one, which needs build tools (Xcode Command Line Tools on macOS, `build-essential` + Python on Linux). `npm install` runs a `postinstall` step that copies the PDF.js / Tesseract assets (tens of MB) into `public/vendor/` (git-ignored). The optional Deep search needs the `claude` CLI installed and logged in. `scripts/setup-cv.mjs` copies files from `tesseract.js-core`, which npm installs as a dependency of `tesseract.js`.
+**Requirements:** Node.js 20.12 or newer (tested with 20.20). On Node 20, `npm install` prints an `EBADENGINE` warning because `pdfjs-dist` declares Node 22.13+. The warning is harmless here: PDF.js is only copied into `public/vendor/` and runs in the browser, never in Node. `better-sqlite3` is a native module: if npm finds no prebuilt binary for your platform it compiles one, which needs build tools (Xcode Command Line Tools on macOS, `build-essential` + Python on Linux). `npm install` runs a `postinstall` step that copies the PDF.js / Tesseract assets (tens of MB) into `public/vendor/` (git-ignored). The optional Deep search needs the `claude` CLI installed and logged in. `scripts/setup-cv.mjs` copies files from `tesseract.js-core`, which npm installs as a dependency of `tesseract.js`.
 
 ```bash
 cd course-work/job-search-tool

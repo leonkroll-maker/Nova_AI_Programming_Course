@@ -88,7 +88,7 @@ python -m unittest discover -s tests -v              # 10 tests for the HTML/JSO
 ```
 
 **Full pipeline with a database:**
-1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor.
+1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) once in its SQL editor (on an empty project: it creates the tables and policies and fails if they already exist).
 2. Run `cp .env.example .env`, then fill in:
    - `IGNAV_API_KEY`
    - `SUPABASE_URL`
@@ -108,6 +108,10 @@ Regenerate the full airline list used as proof: `python scraper/scrape_gru_airli
 
 - **Why this topic:** I did not attend the lesson for this assignment (agreed with the professor), so I applied the same technical requirements to a use case of my own: I start an exchange semester in São Paulo in January, and I want to know when flights there are cheap.
 - **What I already knew:** I use scraping regularly in small scripts for my own tasks (my side hustle and my role in the Nova Startup Club), and I have worked with Supabase a lot before.
+- **What I learned:** how to find and connect a suitable API when the obvious source is not available. Google Flights and Skyscanner may not be scraped, and Amadeus, the usual free fare API, had been shut down, so I compared alternatives and chose Ignav for its free tier. Along the way I learned:
+  - to check an API's limits and pricing before the first call, and to build a request cap into the script so a free tier cannot turn into costs
+  - to separate keys by role: the secret key only writes, and only on my machine; the publishable key only reads, in the dashboard; Row Level Security enforces this in the database
+  - to test the pipeline with a few observations first (5 books, 10 airline rows) before connecting the database
 - **Challenge:** the connection to Supabase. I also have an important Supabase project for my startup, so I had to keep this project strictly separate (own project, own keys) and make sure nothing important could be overwritten.
 - **API quota:** the free Ignav quota is limited. That is easy to live with: a few requests per run keep the results current without using up my budget (`MAX_REQUESTS` is the safety net).
 - **Next time:** for a simple tracker like this, I would build my own SQL database as the backend instead of using a hosted one. I want to learn that.
@@ -120,6 +124,7 @@ Regenerate the full airline list used as proof: `python scraper/scrape_gru_airli
 - Prices are in USD.
 - The Wikipedia table is community-edited and shows which airlines serve a route, not fares.
 - Collection runs manually. There is no scheduler.
+- The default date window (`--start 2027-01-10 --end 2027-01-20`) is in the past after January 2027; pass `--start` and `--end` to track another window.
 - The dashboard is fixed to the route MUC → GRU. Other `--origin` / `--destination` values are stored but not shown.
 - Republishing sample fares from the Ignav API in `docs/` was not checked against Ignav's terms of use.
 - Live data needs your own Supabase project and Ignav key.
@@ -129,7 +134,7 @@ Regenerate the full airline list used as proof: `python scraper/scrape_gru_airli
 - **Libraries:** `requests`, `beautifulsoup4`, [Chart.js](https://www.chartjs.org) (CDN, dashboard).
 - **Data:**
   - Fares: Ignav API.
-  - Airline and route data © Wikipedia contributors, CC BY-SA 4.0.
+  - Airline and route data © Wikipedia contributors, CC BY-SA 4.0. The files with this data (`docs/airline_routes_full.json`, `docs/sample_airline_routes.json`, `tests/fixtures/gru_airlines.html`) stay under CC BY-SA 4.0 and are not covered by the repository's MIT License.
   - books.toscrape.com is a public practice site.
 
 ---
