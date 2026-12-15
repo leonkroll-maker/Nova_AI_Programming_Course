@@ -108,6 +108,10 @@ Regenerate the full airline list used as proof: `python scraper/scrape_gru_airli
 
 - **Why this topic:** I did not attend the lesson for this assignment (agreed with the professor), so I applied the same technical requirements to a use case of my own: I start an exchange semester in São Paulo in January, and I want to know when flights there are cheap.
 - **What I already knew:** I use scraping regularly in small scripts for my own tasks (my side hustle and my role in the Nova Startup Club), and I have worked with Supabase a lot before.
+- **What I learned:** how to find and connect a suitable API when the obvious source is not available. Google Flights and Skyscanner may not be scraped, and Amadeus, the usual free fare API, had been shut down, so I compared alternatives and chose Ignav for its free tier. Along the way I learned:
+  - to check an API's limits and pricing before the first call, and to build a request cap into the script so a free tier cannot turn into costs
+  - to separate keys by role: the secret key only writes, and only on my machine; the publishable key only reads, in the dashboard; Row Level Security enforces this in the database
+  - to test the pipeline with a few observations first (5 books, 10 airline rows) before connecting the database
 - **Challenge:** the connection to Supabase. I also have an important Supabase project for my startup, so I had to keep this project strictly separate (own project, own keys) and make sure nothing important could be overwritten.
 - **API quota:** the free Ignav quota is limited. That is easy to live with: a few requests per run keep the results current without using up my budget (`MAX_REQUESTS` is the safety net).
 - **Next time:** for a simple tracker like this, I would build my own SQL database as the backend instead of using a hosted one. I want to learn that.
