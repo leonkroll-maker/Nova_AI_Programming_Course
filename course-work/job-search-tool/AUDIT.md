@@ -24,16 +24,16 @@ Sanitized record of the publication audit required by the submission guidelines.
 |---|---|---|---|---|
 | J1 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
 | J2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
-| J3 | The project `.gitignore` relied on the root one for `.env.*`, SQLite files and logs. | Confirmed | Fix | Rules added (`3041898`). |
-| J4 | Deep search ran the `claude` CLI with `bypassPermissions`, and a set `ANTHROPIC_API_KEY` could switch it to paid API billing. | Possible concern | Fix | Bypass removed (only WebSearch/WebFetch allowed); `ANTHROPIC_API_KEY` stripped from the child environment (`3041898`). |
+| J3 | The project `.gitignore` relied on the root one for `.env.*`, SQLite files and logs. | Confirmed | Fix | Rules added (`1431e20`). |
+| J4 | Deep search ran the `claude` CLI with `bypassPermissions`, and a set `ANTHROPIC_API_KEY` could switch it to paid API billing. | Possible concern | Fix | Bypass removed (only WebSearch/WebFetch allowed); `ANTHROPIC_API_KEY` stripped from the child environment (`1431e20`). |
 | J5 | The disabled Bundesagentur provider contains an API key. | Possible concern | Accepted, documented | It is the key the official portal publishes for public use, not a personal secret. |
 | J6 | Test fixtures and sample data contain trimmed real job postings. | Possible concern | Accepted, documented | Used as test data only; source attribution noted in README. |
-| J8 | The User-Agent contained a placeholder URL. | Recommendation | Fix | Repo URL (`3041898`). |
-| J9 | `.env.example` said Bundesagentur works without a key. | Confirmed (docs) | Fix | Corrected (`3041898`). |
+| J8 | The User-Agent contained a placeholder URL. | Recommendation | Fix | Repo URL (`1431e20`). |
+| J9 | `.env.example` said Bundesagentur works without a key. | Confirmed (docs) | Fix | Corrected (`1431e20`). |
 | J10 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
-| J11 | Setup notes were missing: native build tools for `better-sqlite3`, postinstall asset size, OCR data dependency, `claude` CLI login. | Recommendation | Fix | README updated (`3041898`). |
+| J11 | Setup notes were missing: native build tools for `better-sqlite3`, postinstall asset size, OCR data dependency, `claude` CLI login. | Recommendation | Fix | README updated (`1431e20`). |
 | J12 | `config.yml` is a personal company list. | Recommendation | Documented | No secrets in it; noted in README. |
-| – | (Found while fixing) `--env-file-if-exists` vs. `engines >=20.6`, same issue as in the TVmaze project. | Possible concern | Fix | `.env` is loaded by a preload module; `engines >=20.12` (`3041898`). |
+| – | (Found while fixing) `--env-file-if-exists` vs. `engines >=20.6`, same issue as in the TVmaze project. | Possible concern | Fix | `.env` is loaded by a preload module; `engines >=20.12` (`1431e20`). |
 
 **No secrets or personal data were found:**
 - No `.env`, `data/` or database file was ever committed.
@@ -89,5 +89,5 @@ Tests after round 3: 75/75 passing. Live re-check after the refactor: Greenhouse
 
 - **Not verified:** a clean-machine `npm install` was not verified by the audit. Tests (70/70) were run separately.
 - **Fixture licensing:** the terms of the job APIs for republishing fixture text were not checked.
-- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
+- **Author email:** every commit on every branch uses the GitHub noreply address (re-checked with `git log --all`). One merge commit made in the GitHub web interface after round 3 still used the private address; it was corrected on 2026-12-15 and the web interface now uses the noreply address. **Not fixable by me:** GitHub keeps read-only pull request refs for PRs #1–#7 that still point to the commits from before the history rewrite, which carry the old address. Repository owners cannot delete these refs, so their removal was requested from GitHub Support.
 - **Finding no issues does not prove the project is safe.**

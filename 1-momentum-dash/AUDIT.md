@@ -22,16 +22,16 @@ Sanitized record of the publication audit required by the submission guidelines.
 
 | ID | Finding | Type | Decision | Fix |
 |---|---|---|---|---|
-| M1 | The screenshot was a full-desktop capture. It showed open browser tabs, the browser profile name, an unread-mail badge, the Dock and image metadata. | Confirmed (personal data) | **Action required** | Cropped to the page and re-encoded without metadata (`6e31e40`). |
+| M1 | The screenshot was a full-desktop capture. It showed open browser tabs, the browser profile name, an unread-mail badge, the Dock and image metadata. | Confirmed (personal data) | **Action required** | Cropped to the page and re-encoded without metadata (`3f43265`). |
 | M2 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
 | M3 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
-| M4 | The file-structure list was missing `js/background-image.js`. | Confirmed (docs) | Fix | Added (`6e31e40`). |
-| M5 | The persistence section did not mention the distraction notes or the cached calendar titles, and did not say there is no export. | Confirmed (docs) | Fix | README updated (`6e31e40`). |
+| M4 | The file-structure list was missing `js/background-image.js`. | Confirmed (docs) | Fix | Added (`3f43265`). |
+| M5 | The persistence section did not mention the distraction notes or the cached calendar titles, and did not say there is no export. | Confirmed (docs) | Fix | README updated (`3f43265`). |
 | M6 | The GitHub token is stored unencrypted in `chrome.storage.local`. | Possible concern | Accepted, documented | This is the normal pattern for a local extension. The README now recommends a fine-grained, read-only token with an expiry date. |
 | M7 | The OAuth `client_id` in `manifest.json` is a placeholder. A real one could be committed by mistake later. | Possible concern | Documented | README note added. A client ID is not a secret. |
-| M8 | `.gitignore` is adequate. Packed-extension files could be added. | Recommendation | Fix | Added `*.crx`, `*.pem`, `*.zip` (`6e31e40`). |
+| M8 | `.gitignore` is adequate. Packed-extension files could be added. | Recommendation | Fix | Added `*.crx`, `*.pem`, `*.zip` (`3f43265`). |
 | M9 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
-| M11 | `img/.gitkeep` is unnecessary; a large background image uses storage quota. | Recommendation | Fix / documented | `.gitkeep` removed; quota note in README (`6e31e40`). |
+| M11 | `img/.gitkeep` is unnecessary; a large background image uses storage quota. | Recommendation | Fix / documented | `.gitkeep` removed; quota note in README (`3f43265`). |
 
 **No secrets were found** in tracked files or in the folder's history. The OAuth client ID is a placeholder. The README claims (23 tests, 10 storage keys, cache durations, timer values) matched the code.
 
@@ -47,7 +47,7 @@ No secrets or personal data were found in tracked files or in history.
 
 | ID | New finding | Decision | Fix |
 |---|---|---|---|
-| R2-2 | The uncropped screenshot is still in Git history. | Pending (author decision) | A history rewrite is needed if it must go; see Remaining limitations. |
+| R2-2 | The uncropped screenshot is still in Git history. | Fixed (history rewrite) | The history was rewritten before publication: every branch now contains only the cropped screenshot. See Remaining limitations for the PR refs GitHub keeps. |
 | R2-6 | The table skipped M10 (round-1 note: "README covers all topics", no action). | Fix | Noted here. |
 | R2-7 | The OAuth scope `calendar.events` includes write access. | Fix | Documented in the Data collection table. |
 
@@ -83,8 +83,8 @@ Tests after all fixes: 23/23 passing.
 
 ## Remaining limitations
 
-- **Old screenshot in history:** the old, uncropped screenshot is still in the Git history (commits before `6e31e40`), because the repository had already been pushed (privately). Removing it would require rewriting the published history. I am deciding on this before the repository goes public.
+- **Old screenshot:** the Git history was rewritten, so no branch contains the uncropped screenshot any more (checked on 2026-12-15: a single version of `docs/screenshots/new-tab.png` exists in all branches). **Not fixable by me:** the read-only pull request ref GitHub keeps for PR #3 still points to the commit from before the rewrite, which contains the old screenshot. Its removal was requested from GitHub Support.
 - **Not run by the audit:** the extension behaviour was not executed by the audit, as the prompt forbids it. The unit tests (23/23) were run separately, and the UI is covered by the manual test plan in the README.
 - **Rights not verified:** the quote texts and the icons were not checked for rights.
-- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
+- **Author email:** every commit on every branch uses the GitHub noreply address (re-checked with `git log --all`). One merge commit made in the GitHub web interface after round 3 still used the private address; it was corrected on 2026-12-15 and the web interface now uses the noreply address. **Not fixable by me:** GitHub keeps read-only pull request refs for PRs #1–#7 that still point to the commits from before the history rewrite, which carry the old address. Repository owners cannot delete these refs, so their removal was requested from GitHub Support.
 - **Finding no issues does not prove the project is safe.**

@@ -24,12 +24,12 @@ Sanitized record of the publication audit required by the submission guidelines.
 |---|---|---|---|---|
 | A1 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
 | A2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
-| A3 | The start screenshot showed the browser profile name and toolbar. | Confirmed (personal data, low) | Fix | Cropped to the page (`cbe2de9`). |
-| A4 | Offline PUT/PATCH with invalid JSON threw an uncaught error and froze the Send button. | Confirmed (bug) | Fix | try/catch, returns 400 like POST (`cbe2de9`). |
+| A3 | The start screenshot showed the browser profile name and toolbar. | Confirmed (personal data, low) | Fix | Cropped to the page (`8a6bf2e`). |
+| A4 | Offline PUT/PATCH with invalid JSON threw an uncaught error and froze the Send button. | Confirmed (bug) | Fix | try/catch, returns 400 like POST (`8a6bf2e`). |
 | A5 | The commit author email becomes public. | Possible concern | Fix | MIT `LICENSE` added at the repo root. |
 | A6 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
 | A7 | The rights to republish `docs/knowledge_base.md` (course notes) are unclear. | Possible concern | Accepted | The file only contains general API concepts, no secrets or personal data. It is kept. |
-| A8–A11 | README wording: "always works" was overstated; fallback triggers; reset button; privacy note on the third-party API. | Recommendation | Fix | README updated (`cbe2de9`). |
+| A8–A11 | README wording: "always works" was overstated; fallback triggers; reset button; privacy note on the third-party API. | Recommendation | Fix | README updated (`8a6bf2e`). |
 | A12 | Simulated responses are simplified. | Limitation | Documented | README Limitations. |
 
 **No secrets were found.** The lesson content uses obvious placeholders only (`abc123`, `<token>`, `example.com`). The offline sample user is JSONPlaceholder's public fake data. The page loads no external scripts or fonts.
@@ -44,7 +44,7 @@ All fixes marked as done were confirmed in place:
 
 | ID | New finding | Decision | Fix |
 |---|---|---|---|
-| R2-1 | The uncropped start screenshot (browser profile name) is still in Git history and on the remote. A3 is only fixed in the current version. | Pending (author decision) | A history rewrite would remove it; see Remaining limitations. |
+| R2-1 | The uncropped start screenshot (browser profile name) is still in Git history and on the remote. A3 is only fixed in the current version. | Fixed (history rewrite) | The history was rewritten before publication: every branch now contains only the cropped screenshot. See Remaining limitations for the PR refs GitHub keeps. |
 | R2-3 | The tool description said "prompt unchanged", but round 2 added a re-check instruction. | Fix | Wording corrected above. |
 | R2-6 | `screenshot-quiz.png` had a small, harmless XMP block. | Fix | Re-encoded without metadata. |
 
@@ -78,7 +78,7 @@ All fixes marked as done were confirmed in place:
 
 ## Remaining limitations
 
-- **Old screenshot in history:** the uncropped start screenshot (browser profile name only) remains in the Git history until the history is rewritten.
+- **Old screenshot:** the Git history was rewritten, so no branch contains the uncropped start screenshot any more (checked on 2026-12-15). **Not fixable by me:** the read-only pull request refs GitHub keeps for PRs #6 and #7 still point to commits from before the rewrite, which contain the old screenshot (browser profile name only). Their removal was requested from GitHub Support.
 - **Not executed by the audit:** runtime behaviour was not run by the audit. The A4 fix was checked by reading the code and with a syntax check. There are no automated tests.
-- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
+- **Author email:** every commit on every branch uses the GitHub noreply address (re-checked with `git log --all`). One merge commit made in the GitHub web interface after round 3 still used the private address; it was corrected on 2026-12-15 and the web interface now uses the noreply address. **Not fixable by me:** GitHub keeps read-only pull request refs for PRs #1–#7 that still point to the commits from before the history rewrite, which carry the old address. Repository owners cannot delete these refs, so their removal was requested from GitHub Support.
 - **Finding no issues does not prove the project is safe.**

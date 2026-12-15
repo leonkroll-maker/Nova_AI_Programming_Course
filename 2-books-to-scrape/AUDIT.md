@@ -24,17 +24,17 @@ Sanitized record of the publication audit required by the submission guidelines.
 |---|---|---|---|---|
 | B1 | The README links to `AUDIT.md`, which did not exist yet. | Confirmed | **Action required** | This file. |
 | B2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
-| B3 | `docs/airline_routes_full.json` was tracked but not documented. | Confirmed (docs) | Fix | README shows how it is generated; attribution (CC BY-SA) already present (`ba3f62a`). |
-| R1 | The scraper User-Agent had no contact URL (Wikimedia policy asks for one). | Recommendation | Fix | Repo URL added (`ba3f62a`). |
-| R2 | Chart.js was loaded from a CDN without Subresource Integrity. | Recommendation | Fix | `integrity` + `crossorigin` added (`ba3f62a`). |
-| R3 | API values were inserted with `innerHTML` in the offers table. | Possible concern (low risk: only the secret key can write) | Fix | Values are now escaped (`ba3f62a`). |
+| B3 | `docs/airline_routes_full.json` was tracked but not documented. | Confirmed (docs) | Fix | README shows how it is generated; attribution (CC BY-SA) already present (`a6b4a19`). |
+| R1 | The scraper User-Agent had no contact URL (Wikimedia policy asks for one). | Recommendation | Fix | Repo URL added (`a6b4a19`). |
+| R2 | Chart.js was loaded from a CDN without Subresource Integrity. | Recommendation | Fix | `integrity` + `crossorigin` added (`a6b4a19`). |
+| R3 | API values were inserted with `innerHTML` in the offers table. | Possible concern (low risk: only the secret key can write) | Fix | Values are now escaped (`a6b4a19`). |
 | R4 | The dashboard is fixed to MUC → GRU. | Limitation | Documented | Added to README Limitations. |
-| R5 | `--db` without Supabase settings failed with a raw `KeyError`. | Confirmed (usability) | Fix | Clear error message (`ba3f62a`). |
-| R6 | `open` works on macOS only; `.env.example` did not explain the variables. | Recommendation | Fix | README note; commented `.env.example` (secret vs publishable key) (`ba3f62a`). |
+| R5 | `--db` without Supabase settings failed with a raw `KeyError`. | Confirmed (usability) | Fix | Clear error message (`a6b4a19`). |
+| R6 | `open` works on macOS only; `.env.example` did not explain the variables. | Recommendation | Fix | README note; commented `.env.example` (secret vs publishable key) (`a6b4a19`). |
 | R7 | `requirements.txt` has no upper version bounds. | Recommendation | Accepted | Only two stable, widely used packages. Tested with requests 2.34 / beautifulsoup4 4.15. |
 | R8 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
-| R9 | There were unused `.gitkeep` placeholders. | Recommendation | Fix | Removed (`ba3f62a`). |
-| R10 | The origin of the dashboard demo data was undocumented. | Recommendation | Fix | README states it is a copy of a real run (`ba3f62a`). |
+| R9 | There were unused `.gitkeep` placeholders. | Recommendation | Fix | Removed (`a6b4a19`). |
+| R10 | The origin of the dashboard demo data was undocumented. | Recommendation | Fix | README states it is a copy of a real run (`a6b4a19`). |
 
 **No secrets were found** in tracked files or in the full repository history: no `.env`, `dashboard/config.js` or `.state/` was ever committed, and there is no Supabase project URL, key or JWT. The local `.env`, `dashboard/config.js`, `.state/` and `__pycache__/` are git-ignored (checked with `git check-ignore`). The schema enables Row Level Security with read-only public policies.
 
@@ -93,5 +93,5 @@ Tests after round 3: 10/10 passing. Fresh-clone check: venv install, both scrape
   - the content of the local `dashboard/config.js`
   - Ignav's terms for republishing sample fares
 - **Live database write during fix verification:** while verifying the R5 fix, `scrape_gru_airlines.py --db` was run once by mistake with the local credentials. It refreshed the `airline_route` rows with current Wikipedia data, which is the documented, idempotent upsert. No API quota was used and nothing was deleted.
-- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
+- **Author email:** every commit on every branch uses the GitHub noreply address (re-checked with `git log --all`). One merge commit made in the GitHub web interface after round 3 still used the private address; it was corrected on 2026-12-15 and the web interface now uses the noreply address. **Not fixable by me:** GitHub keeps read-only pull request refs for PRs #1–#7 that still point to the commits from before the history rewrite, which carry the old address. Repository owners cannot delete these refs, so their removal was requested from GitHub Support.
 - **Finding no issues does not prove the project is safe.**
