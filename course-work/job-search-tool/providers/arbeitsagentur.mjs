@@ -1,4 +1,4 @@
-import { DEFAULT_HEADERS } from "../lib/http.mjs";
+import { providerFetch } from "../lib/http.mjs";
 
 // Bundesagentur für Arbeit's official "Jobsuche" API — free, no per-developer
 // registration needed. The X-API-Key below is the publicly documented,
@@ -27,7 +27,7 @@ export async function searchJobs({ keywords, location } = {}) {
     url.searchParams.set("size", String(RESULTS_PER_PAGE));
 
     try {
-      const res = await fetch(url, { headers: { ...DEFAULT_HEADERS, "X-API-Key": API_KEY } });
+      const res = await providerFetch(url, { headers: { "X-API-Key": API_KEY } });
       if (!res.ok) {
         console.error(`[arbeitsagentur] HTTP ${res.status} on page ${page}`);
         break;

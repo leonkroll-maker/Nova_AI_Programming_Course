@@ -82,6 +82,11 @@ python scraper/scrape_gru_airlines.py --limit 10    # scrape 10 airline rows, pr
 open dashboard/index.html                           # demo data (macOS; on Linux/Windows open the file in any browser)
 ```
 
+**Tests** (offline, no account or key needed; run inside the activated venv):
+```bash
+python -m unittest discover -s tests -v              # 10 tests for the HTML/JSON parsers
+```
+
 **Full pipeline with a database:**
 1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor.
 2. Run `cp .env.example .env`, then fill in:
@@ -161,6 +166,8 @@ Observations are **append-only per run**, so the price history builds up over ti
 scraper/collect_flights.py       Ignav API -> JSON and/or Supabase (request cap built in)
 scraper/scrape_gru_airlines.py   Wikipedia HTML table -> JSON and/or Supabase (upsert)
 scraper/scrape_books.py          First pipeline proof: books.toscrape.com -> JSON
+scraper/common.py                Shared .env loader and User-Agent
+tests/test_parsers.py            Offline unit tests for the parsers (fixtures in tests/fixtures/)
 supabase/schema.sql              Database schema (applied to the project)
 dashboard/index.html             Dashboard (demo data without config.js, live data with it)
 docs/                            Proof: sample data, connection proof, screenshots
@@ -171,10 +178,10 @@ docs/                            Proof: sample data, connection proof, screensho
 - **No spending.** Free tier only, a local lifetime cap (`MAX_REQUESTS`, default 300) stops the collector, and an HTTP 402/429 from the API aborts the run.
 
 ### Requirements checklist
-- [x] Scraper built with AI (isolated scripts)
-- [x] Data flow verified with 5–10 observations first
-- [x] Supabase project created
-- [x] Connection tested (write + read back)
-- [x] Schema designed and applied in Supabase
-- [x] Scrapers connected to Supabase
-- [x] Dashboard screenshot: [`docs/dashboard.png`](docs/dashboard.png)
+- [x] Scraper built with AI, as isolated scripts: [`scraper/`](scraper/)
+- [x] Data flow verified with 5–10 observations first: [`docs/sample_observations.json`](docs/sample_observations.json) (5 books), [`docs/sample_airline_routes.json`](docs/sample_airline_routes.json)
+- [x] Supabase project created and connection tested (write + read back): [`docs/connection_proof.md`](docs/connection_proof.md)
+- [x] Schema designed and applied in Supabase: [`supabase/schema.sql`](supabase/schema.sql)
+- [x] Scrapers connected to Supabase: `write_supabase` in [`scraper/collect_flights.py`](scraper/collect_flights.py), `upsert_supabase` in [`scraper/scrape_gru_airlines.py`](scraper/scrape_gru_airlines.py)
+- [x] Dashboard: [`dashboard/index.html`](dashboard/index.html), screenshot [`docs/dashboard.png`](docs/dashboard.png) (rendered from the real collector run in `dashboard/sample-data.js`)
+- [x] Parsers covered by offline unit tests: [`tests/test_parsers.py`](tests/test_parsers.py) (10 tests)

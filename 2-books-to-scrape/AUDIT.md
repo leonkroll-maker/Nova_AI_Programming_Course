@@ -53,6 +53,39 @@ Not verifiable for the auditor (no network): the SRI hash. I checked it separate
 **Still open after round 2 (my own decisions, outside the code):**
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
+## Round 3 – code quality and README review
+
+- **Date:** 2026-12-15
+- **Tool:** Claude Code (Anthropic), working on the branch `feature/audit-round-3`. Unlike rounds 1 and 2, this round also fixed the findings, so the agent was allowed to edit files and run project code. Every fix is a separate commit, merged via pull request.
+- **What was done:**
+  - the code was read file by file for structure, duplication, error handling, naming and test coverage
+  - the README setup was followed literally on a fresh clone
+  - the full Git history of all branches was scanned again for secrets and personal data
+  - every screenshot was opened and checked for personal data
+- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (demo accounts only, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
+
+**What is good / clean**
+- The API budget is protected twice: a persistent lifetime cap counts each request *before* it is sent, and HTTP 402/429 aborts the run ([`scraper/collect_flights.py`](scraper/collect_flights.py)).
+- Clear errors for missing configuration, polite scraping (identifying User-Agent, delay, one Wikipedia request per run).
+- The schema uses Row Level Security with read-only public policies ([`supabase/schema.sql`](supabase/schema.sql)). The dashboard escapes API values and works offline with demo data.
+
+**Findings**
+
+| ID | Finding | Category | Decision | Fix |
+|---|---|---|---|---|
+| B3-1 | This was the only project without automated tests, although the parsers are pure functions. | Test coverage | Fix | [`tests/test_parsers.py`](tests/test_parsers.py): 10 offline tests with trimmed HTML fixtures (`7a415dc`). |
+| B3-2 | The dashboard title was Portuguese ("Voo para São Paulo"), while the repository promises English UI text. | Consistency | Fix | Title changed to "Flights to São Paulo". Screenshot re-taken in demo mode, which shows the real run stored in `sample-data.js` (`7a415dc`). |
+| B3-3 | Many one-letter names (`a`, `h`, `o`, `d`, `x`, `r`), and `USER_AGENT` / `load_env` were defined twice. | Readability | Fix | Descriptive names; shared [`scraper/common.py`](scraper/common.py); `parse_day_price` extracted. Behaviour was re-checked with live runs (`7a415dc`). |
+| B3-4 | The README checklist did not link its proof. | Docs | Fix | Every item now links the file that proves it; tests and new files added to the setup and layout sections (`7a415dc`). |
+| B3-5 | `write_supabase` makes three separate inserts, so a failure after the first leaves a `search_run` without prices. | Robustness | Accepted | Runs are started by hand, one at a time, and the script stops with an error, so a failed run is noticed. Such a run would appear on the dashboard as an empty latest run until its `search_run` row is deleted, and the delete cascades. A database function for atomic writes is out of scope. |
+| B3-6 | `.gitignore` lacked the `.env.*` / `!.env.example` rules. | Consistency | Fix | Added (`f2e0015`). |
+
+Tests after round 3: 10/10 passing. Fresh-clone check: venv install, both scrapers live with `--limit`, demo dashboard, and a clear error when the Ignav key is missing.
+
+**Transparency notes**
+- While checking the refactored collector, one run with `--no-db` was made by mistake with the local `.env`. It used 3 of the free Ignav requests (local counter now 11 of 300; free quota 1,000). Nothing was written to the database and nothing was charged.
+- On 2026-12-15 the Supabase project was paused by Supabase (free tier inactivity). With a local `dashboard/config.js`, the live dashboard shows "Failed to load" until the project is restored. Without `config.js`, which is the case for everyone who clones the repository, it shows the demo data as documented.
+
 ## Remaining limitations
 
 - **Not verified by the audit** (read-only, as instructed):
@@ -60,5 +93,5 @@ Not verifiable for the auditor (no network): the SRI hash. I checked it separate
   - the content of the local `dashboard/config.js`
   - Ignav's terms for republishing sample fares
 - **Live database write during fix verification:** while verifying the R5 fix, `scrape_gru_airlines.py --db` was run once by mistake with the local credentials. It refreshed the `airline_route` rows with current Wikipedia data, which is the documented, idempotent upsert. No API quota was used and nothing was deleted.
-- **Author email:** the commit author email (my personal address) is part of the Git metadata of the whole repository. Whether to rewrite it to a GitHub noreply address before publishing is a repo-wide decision I make before the repository goes public.
+- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
 - **Finding no issues does not prove the project is safe.**

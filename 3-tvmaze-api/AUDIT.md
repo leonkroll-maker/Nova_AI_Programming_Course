@@ -52,9 +52,37 @@ Checked separately (the auditor cannot run code):
 **Still open after round 2 (my own decisions, outside the code):**
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
+## Round 3 – code quality and README review
+
+- **Date:** 2026-12-15
+- **Tool:** Claude Code (Anthropic), working on the branch `feature/audit-round-3`. Unlike rounds 1 and 2, this round also fixed the findings, so the agent was allowed to edit files and run project code. Every fix is a separate commit, merged via pull request.
+- **What was done:**
+  - the code was read file by file for structure, duplication, error handling, naming and test coverage
+  - the README setup was followed literally on a fresh clone
+  - the full Git history of all branches was scanned again for secrets and personal data
+  - every screenshot was opened and checked for personal data
+- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (demo accounts only, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
+
+**What is good / clean**
+- No framework and no npm dependencies; the code is small, focused ES modules (`api`, `store`, `mappers`, one file per view).
+- OMDb/TMDB keys never reach the browser: [`server.mjs`](server.mjs) proxies them, validates the IMDb id, caches responses and strips keys from error messages.
+- The static file server blocks path traversal (checked on a fresh clone: `/../server.mjs` → 404). The API client has a timeout, a cache and a 429 back-off ([`public/js/api.js`](public/js/api.js)).
+
+**Findings**
+
+| ID | Finding | Category | Decision | Fix |
+|---|---|---|---|---|
+| T3-1 | In the README, `npm start` (runs until Ctrl+C) came before `npm test` in the same block, so running the block from top to bottom would hang. | Docs / agent-friendliness | Fix | `npm start` moved to its own block (`f2e0015`). |
+| T3-2 | The README checklist did not link its proof. | Docs | Fix | Every item links the implementing file or screenshot (`f2e0015`). |
+| T3-3 | Only the data mappers are unit-tested; `server.mjs` has no automated tests, because the server starts when the module is imported. | Test coverage | Accepted | Small, manually verified surface (static files, two proxy routes, id validation). Testing it would need a refactor that is not worth it for this size. |
+| T3-4 | The browser-side cache in `api.js` has no size limit. | Robustness | Accepted | It only lives as long as the tab, holds one entry per viewed URL, and entries expire after 5 minutes. |
+| T3-5 | Screenshots show a TV poster and a Wikipedia summary. | Third-party content | Accepted | Shown as API output for documentation, with credits to TVmaze and Wikipedia (CC BY-SA) in the README. |
+
+Tests after round 3: 8/8 passing (fresh clone).
+
 ## Remaining limitations
 
 - **Not executed by the audit:** the app was not run by the audit, as the prompt forbids it. Tests (8/8) and a local smoke test were run separately.
 - **Third-party rights:** licence terms of third-party images in screenshots were not verified.
-- **Author email:** the commit author email (my personal address) is part of the Git metadata of the whole repository. Whether to rewrite it to a GitHub noreply address before publishing is a repo-wide decision I make before the repository goes public.
+- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
 - **Finding no issues does not prove the project is safe.**

@@ -1,4 +1,4 @@
-import { DEFAULT_HEADERS } from "../lib/http.mjs";
+import { providerFetch } from "../lib/http.mjs";
 import { htmlToText } from "../lib/html-text.mjs";
 
 // Arbeitnow is a keyless European/remote job board aggregator. Its API has no
@@ -41,7 +41,7 @@ export async function searchJobs() {
   for (let page = 1; page <= MAX_PAGES; page++) {
     const url = `https://www.arbeitnow.com/api/job-board-api?page=${page}`;
     try {
-      const res = await fetch(url, { headers: DEFAULT_HEADERS });
+      const res = await providerFetch(url);
       if (!res.ok) {
         console.error(`[arbeitnow] HTTP ${res.status} on page ${page}`);
         break;

@@ -58,9 +58,36 @@ Not verified: the deep-search hardening was not run against the live CLI (it use
 **Still open after round 2 (my own decisions, outside the code):**
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
+## Round 3 – code quality and README review
+
+- **Date:** 2026-12-15
+- **Tool:** Claude Code (Anthropic), working on the branch `feature/audit-round-3`. Unlike rounds 1 and 2, this round also fixed the findings, so the agent was allowed to edit files and run project code. Every fix is a separate commit, merged via pull request.
+- **What was done:**
+  - the code was read file by file for structure, duplication, error handling, naming and test coverage
+  - the README setup was followed literally on a fresh clone
+  - the full Git history of all branches was scanned again for secrets and personal data
+  - every screenshot was opened and checked for personal data
+- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (demo accounts only, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
+
+**What is good / clean**
+- Clean layering: providers map each API to one job shape, `lib/` holds storage, auth and search logic, and `public/` is a framework-free frontend.
+- Secure by default: login on every API route, scrypt hashing, rate limits, same-origin check, body size limit, localhost binding. `execFile` without a shell is used for the optional Deep search.
+- Fresh clone: `npm ci` gives 0 vulnerabilities, and only git-ignored files are created (`node_modules/`, `public/vendor/`, `data/`).
+
+**Findings**
+
+| ID | Finding | Category | Decision | Fix |
+|---|---|---|---|---|
+| J3-1 | None of the 14 provider requests had a timeout. One API that accepts the connection but never answers would stall a whole scan or search. | Robustness | Fix | `providerFetch()` in [`lib/http.mjs`](lib/http.mjs) adds a 15 s timeout and the default headers to every provider request (`5d1714b`). |
+| J3-2 | The six company-board providers repeated the same ~15 lines (fetch, 404 → null, error → [], catch). | Duplication | Fix | Shared `fetchBoard()` documents the null / [] / Job[] contract once. 5 new tests run against a local server, including the timeout (`5d1714b`). |
+| J3-3 | The README said all sources are "queried in parallel", but the job boards run one after another. | Docs accuracy | Fix | The wording now describes exactly what runs in parallel. Test counts updated and `docs/test_run.txt` regenerated (`5d1714b`). |
+| J3-4 | In the README, `npm start` came before `npm test` in the same block. | Docs / agent-friendliness | Fix | Separate blocks for tests, the server and the optional live runs (`f2e0015`). |
+
+Tests after round 3: 75/75 passing. Live re-check after the refactor: Greenhouse (existing board → jobs, unknown slug → null), Lever (unknown slug → null), RemoteOK (100 jobs).
+
 ## Remaining limitations
 
 - **Not verified:** a clean-machine `npm install` was not verified by the audit. Tests (70/70) were run separately.
 - **Fixture licensing:** the terms of the job APIs for republishing fixture text were not checked.
-- **Author email:** the commit author email (my personal address) is part of the Git metadata of the whole repository. Whether to rewrite it to a GitHub noreply address before publishing is a repo-wide decision I make before the repository goes public.
+- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
 - **Finding no issues does not prove the project is safe.**

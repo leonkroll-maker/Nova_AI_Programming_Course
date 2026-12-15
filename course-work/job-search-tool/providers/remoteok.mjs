@@ -1,4 +1,4 @@
-import { DEFAULT_HEADERS } from "../lib/http.mjs";
+import { providerFetch } from "../lib/http.mjs";
 import { htmlToText } from "../lib/html-text.mjs";
 
 export function mapJobs(data) {
@@ -23,9 +23,7 @@ export function mapJobs(data) {
 // "legal" notice object, not a job, and is skipped.
 export async function searchJobs() {
   try {
-    const res = await fetch("https://remoteok.com/api", {
-      headers: DEFAULT_HEADERS,
-    });
+    const res = await providerFetch("https://remoteok.com/api");
     if (!res.ok) {
       console.error(`[remoteok] HTTP ${res.status}`);
       return [];

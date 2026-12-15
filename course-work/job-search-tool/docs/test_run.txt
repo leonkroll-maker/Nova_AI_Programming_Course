@@ -1,4 +1,4 @@
-# npm test  (v20.20.2, 2026-11-17T21:18Z)
+# npm test  (v20.20.2, 2026-12-15T14:22Z)
 # Subtest: matches aliases without treating JavaScript as Java or salesforce as sales
 ok 1 - matches aliases without treating JavaScript as Java or salesforce as sales
 # Subtest: scores recognized job skills, deduplicating repeated aliases
@@ -45,101 +45,111 @@ ok 21 - returns null for empty or non-string input
 ok 22 - caps very long descriptions
 # Subtest: joinDescription merges parts and skips empty ones
 ok 23 - joinDescription merges parts and skips empty ones
+# Subtest: providerFetch sends the default User-Agent and merges extra headers
+ok 24 - providerFetch sends the default User-Agent and merges extra headers
+# Subtest: fetchBoard maps a successful response
+ok 25 - fetchBoard maps a successful response
+# Subtest: fetchBoard returns null on 404 so auto-detection can skip the provider
+ok 26 - fetchBoard returns null on 404 so auto-detection can skip the provider
+# Subtest: fetchBoard returns [] on HTTP errors and unexpected shapes
+ok 27 - fetchBoard returns [] on HTTP errors and unexpected shapes
+# Subtest: fetchBoard gives up on a board that never answers
+ok 28 - fetchBoard gives up on a board that never answers
 # Subtest: upgrades a v1 database to the current schema version
-ok 24 - upgrades a v1 database to the current schema version
+ok 29 - upgrades a v1 database to the current schema version
 # Subtest: keeps existing jobs and adds the description column
-ok 25 - keeps existing jobs and adds the description column
+ok 30 - keeps existing jobs and adds the description column
 # Subtest: rebuilds bookmarks per user (old global bookmarks are dropped)
-ok 26 - rebuilds bookmarks per user (old global bookmarks are dropped)
+ok 31 - rebuilds bookmarks per user (old global bookmarks are dropped)
 # Subtest: creates the per-user status and application tables with constraints
-ok 27 - creates the per-user status and application tables with constraints
+ok 32 - creates the per-user status and application tables with constraints
 # Subtest: greenhouse maps fields and decodes the escaped HTML content
-ok 28 - greenhouse maps fields and decodes the escaped HTML content
+ok 33 - greenhouse maps fields and decodes the escaped HTML content
 # Subtest: ashby maps plain-text descriptions
-ok 29 - ashby maps plain-text descriptions
+ok 34 - ashby maps plain-text descriptions
 # Subtest: ashby falls back to descriptionHtml when no plain text is given
-ok 30 - ashby falls back to descriptionHtml when no plain text is given
+ok 35 - ashby falls back to descriptionHtml when no plain text is given
 # Subtest: lever joins intro, lists and closing text
-ok 31 - lever joins intro, lists and closing text
+ok 36 - lever joins intro, lists and closing text
 # Subtest: arbeitnow maps remote flag, unix timestamp and description
-ok 32 - arbeitnow maps remote flag, unix timestamp and description
+ok 37 - arbeitnow maps remote flag, unix timestamp and description
 # Subtest: remotive maps fields and description
-ok 33 - remotive maps fields and description
+ok 38 - remotive maps fields and description
 # Subtest: remoteok skips the legal-notice element and maps descriptions
-ok 34 - remoteok skips the legal-notice element and maps descriptions
+ok 39 - remoteok skips the legal-notice element and maps descriptions
 # Subtest: recruitee combines description and requirements
-ok 35 - recruitee combines description and requirements
+ok 40 - recruitee combines description and requirements
 # Subtest: teamtailor reads the JSON Feed content_html
-ok 36 - teamtailor reads the JSON Feed content_html
+ok 41 - teamtailor reads the JSON Feed content_html
 # Subtest: providers tolerate empty responses
-ok 37 - providers tolerate empty responses
+ok 42 - providers tolerate empty responses
 # Subtest: login attempts are rate limited per IP (brute-force protection)
-ok 38 - login attempts are rate limited per IP (brute-force protection)
+ok 43 - login attempts are rate limited per IP (brute-force protection)
 # Subtest: registration shares the same limiter and recovers after a reset
-ok 39 - registration shares the same limiter and recovers after a reset
+ok 44 - registration shares the same limiter and recovers after a reset
 # Subtest: expensive search endpoints are limited per user
-ok 40 - expensive search endpoints are limited per user
+ok 45 - expensive search endpoints are limited per user
 # Subtest: deep search (uses the Claude subscription) has a much stricter limit
-ok 41 - deep search (uses the Claude subscription) has a much stricter limit
+ok 46 - deep search (uses the Claude subscription) has a much stricter limit
 # Subtest: rate limiter allows `max` hits per window, then blocks with a retry hint
-ok 42 - rate limiter allows `max` hits per window, then blocks with a retry hint
+ok 47 - rate limiter allows `max` hits per window, then blocks with a retry hint
 # Subtest: rate limiter tracks keys independently and resets after the window
-ok 43 - rate limiter tracks keys independently and resets after the window
+ok 48 - rate limiter tracks keys independently and resets after the window
 # Subtest: rate limiter reset() clears all counters
-ok 44 - rate limiter reset() clears all counters
+ok 49 - rate limiter reset() clears all counters
 # Subtest: same-origin check: safe methods are always allowed
-ok 45 - same-origin check: safe methods are always allowed
+ok 50 - same-origin check: safe methods are always allowed
 # Subtest: same-origin check: state-changing requests need a matching Origin
-ok 46 - same-origin check: state-changing requests need a matching Origin
+ok 51 - same-origin check: state-changing requests need a matching Origin
 # Subtest: same-origin check: falls back to Sec-Fetch-Site, allows non-browser clients
-ok 47 - same-origin check: falls back to Sec-Fetch-Site, allows non-browser clients
+ok 52 - same-origin check: falls back to Sec-Fetch-Site, allows non-browser clients
 # Subtest: every protected API route answers 401 without a session
-ok 48 - every protected API route answers 401 without a session
+ok 53 - every protected API route answers 401 without a session
 # Subtest: the static UI is public and carries security headers
-ok 49 - the static UI is public and carries security headers
+ok 54 - the static UI is public and carries security headers
 # Subtest: static file serving blocks path traversal
-ok 50 - static file serving blocks path traversal
+ok 55 - static file serving blocks path traversal
 # Subtest: registration validates input and rejects duplicates
-ok 51 - registration validates input and rejects duplicates
+ok 56 - registration validates input and rejects duplicates
 # Subtest: login, session lookup and logout
-ok 52 - login, session lookup and logout
+ok 57 - login, session lookup and logout
 # Subtest: job list shows excerpts, detail shows the full description
-ok 53 - job list shows excerpts, detail shows the full description
+ok 58 - job list shows excerpts, detail shows the full description
 # Subtest: triage status is validated and private to each user
-ok 54 - triage status is validated and private to each user
+ok 59 - triage status is validated and private to each user
 # Subtest: bookmarks are private and include the full description for CV matching
-ok 55 - bookmarks are private and include the full description for CV matching
+ok 60 - bookmarks are private and include the full description for CV matching
 # Subtest: application tracker: create, update stage and notes, validate, delete, stay private
-ok 56 - application tracker: create, update stage and notes, validate, delete, stay private
+ok 61 - application tracker: create, update stage and notes, validate, delete, stay private
 # Subtest: cross-origin state-changing requests are rejected even with a valid session
-ok 57 - cross-origin state-changing requests are rejected even with a valid session
+ok 62 - cross-origin state-changing requests are rejected even with a valid session
 # Subtest: malformed or oversized request bodies produce 4xx, not 500
-ok 58 - malformed or oversized request bodies produce 4xx, not 500
+ok 63 - malformed or oversized request bodies produce 4xx, not 500
 # Subtest: mergeJobs inserts new jobs and reports counts
-ok 59 - mergeJobs inserts new jobs and reports counts
+ok 64 - mergeJobs inserts new jobs and reports counts
 # Subtest: mergeJobs ignores known ids, duplicates inside one batch and malformed rows
-ok 60 - mergeJobs ignores known ids, duplicates inside one batch and malformed rows
+ok 65 - mergeJobs ignores known ids, duplicates inside one batch and malformed rows
 # Subtest: mergeJobs keeps first_seen_at but fills in descriptions of known jobs later
-ok 61 - mergeJobs keeps first_seen_at but fills in descriptions of known jobs later
+ok 66 - mergeJobs keeps first_seen_at but fills in descriptions of known jobs later
 # Subtest: a later fetch without description does not erase a stored one
-ok 62 - a later fetch without description does not erase a stored one
+ok 67 - a later fetch without description does not erase a stored one
 # Subtest: list view sends an excerpt, detail view the full description
-ok 63 - list view sends an excerpt, detail view the full description
+ok 68 - list view sends an excerpt, detail view the full description
 # Subtest: triage status is per user
-ok 64 - triage status is per user
+ok 69 - triage status is per user
 # Subtest: setUserJobStatus validates input and unknown jobs
-ok 65 - setUserJobStatus validates input and unknown jobs
+ok 70 - setUserJobStatus validates input and unknown jobs
 # Subtest: bookmarks are per user, need an existing job and carry the full description
-ok 66 - bookmarks are per user, need an existing job and carry the full description
+ok 71 - bookmarks are per user, need an existing job and carry the full description
 # Subtest: applications: created as planned, partial updates keep other fields
-ok 67 - applications: created as planned, partial updates keep other fields
+ok 72 - applications: created as planned, partial updates keep other fields
 # Subtest: applications validate stage, notes and job
-ok 68 - applications validate stage, notes and job
+ok 73 - applications validate stage, notes and job
 # Subtest: applications are per user and removable
-ok 69 - applications are per user and removable
+ok 74 - applications are per user and removable
 # Subtest: deleting a user removes their bookmarks, statuses and applications
-ok 70 - deleting a user removes their bookmarks, statuses and applications
-# tests 70
-# pass 70
+ok 75 - deleting a user removes their bookmarks, statuses and applications
+# tests 75
+# pass 75
 # fail 0
-# duration_ms 786.649333
+# duration_ms 816.648

@@ -2,7 +2,7 @@
 // eures.europa.eu itself (undocumented officially, but stable and verified
 // against the live endpoint). Job detail pages live at
 // europa.eu/eures/portal/jv-se/jv-details/{id}.
-import { DEFAULT_HEADERS } from "../lib/http.mjs";
+import { providerFetch } from "../lib/http.mjs";
 
 const RESULTS_PER_PAGE = 50;
 const MAX_PAGES = 5;
@@ -33,9 +33,9 @@ export async function searchJobs({ keywords, country } = {}) {
     };
 
     try {
-      const res = await fetch("https://europa.eu/eures/api/jv-searchengine/public/jv-search/search", {
+      const res = await providerFetch("https://europa.eu/eures/api/jv-searchengine/public/jv-search/search", {
         method: "POST",
-        headers: { ...DEFAULT_HEADERS, "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
       if (!res.ok) {

@@ -56,10 +56,35 @@ Tests after all fixes: 23/23 passing.
 **Still open after round 2 (my own decisions, outside the code):**
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
+## Round 3 – code quality and README review
+
+- **Date:** 2026-12-15
+- **Tool:** Claude Code (Anthropic), working on the branch `feature/audit-round-3`. Unlike rounds 1 and 2, this round also fixed the findings, so the agent was allowed to edit files and run project code. Every fix is a separate commit, merged via pull request.
+- **What was done:**
+  - the code was read file by file for structure, duplication, error handling, naming and test coverage
+  - the README setup was followed literally on a fresh clone
+  - the full Git history of all branches was scanned again for secrets and personal data
+  - every screenshot was opened and checked for personal data
+- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (demo accounts only, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
+
+**What is good / clean**
+- Clear ownership: the service worker is the only place that creates alarms and sets the badge, and the UI only writes state ([`background.js`](background.js)).
+- The Pomodoro timer logic is pure functions with absolute timestamps, so it is unit-tested without a browser ([`js/pomodoro-engine.js`](js/pomodoro-engine.js)).
+- `innerHTML` is only used for static templates and internal chart labels; no user or API text goes through it.
+- No dependencies, no build step, no remote font requests, minimal permissions (`storage`, `alarms`, `identity`).
+
+**Findings**
+
+| ID | Finding | Category | Decision | Fix |
+|---|---|---|---|---|
+| M3-1 | `.gitignore` lacked the `.env.*` / `!.env.example` rules that the other projects use (the root `.gitignore` already covered them). | Consistency | Fix | Same rules added (`f2e0015`). |
+| M3-2 | The GitHub token is stored unencrypted in `chrome.storage.local`. | Security note | Accepted | Usual for extensions: the data stays in the local browser profile. The README tells the user to use a fine-grained, read-only token with an expiry date. |
+| M3-3 | Setup and tests were re-run on a fresh clone. | Verification | – | Worked as documented: 23/23 tests passing. |
+
 ## Remaining limitations
 
 - **Old screenshot in history:** the old, uncropped screenshot is still in the Git history (commits before `6e31e40`), because the repository had already been pushed (privately). Removing it would require rewriting the published history. I am deciding on this before the repository goes public.
 - **Not run by the audit:** the extension behaviour was not executed by the audit, as the prompt forbids it. The unit tests (23/23) were run separately, and the UI is covered by the manual test plan in the README.
 - **Rights not verified:** the quote texts and the icons were not checked for rights.
-- **Author email:** the commit author email (my personal address) is part of the Git metadata of the whole repository. Whether to rewrite it to a GitHub noreply address is a repo-wide decision I make before the repository goes public.
+- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
 - **Finding no issues does not prove the project is safe.**

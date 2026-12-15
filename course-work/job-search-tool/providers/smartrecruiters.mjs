@@ -1,4 +1,4 @@
-import { DEFAULT_HEADERS } from "../lib/http.mjs";
+import { providerFetch } from "../lib/http.mjs";
 
 // SmartRecruiters' public postings API returns HTTP 200 with totalFound: 0
 // for ANY slug, even nonexistent ones — it never 404s. So totalFound === 0
@@ -13,7 +13,7 @@ export async function fetchJobs(slug) {
   for (let page = 0; page < MAX_PAGES; page++) {
     const url = `https://api.smartrecruiters.com/v1/companies/${slug}/postings?limit=${PAGE_LIMIT}&offset=${page * PAGE_LIMIT}`;
     try {
-      const res = await fetch(url, { headers: DEFAULT_HEADERS });
+      const res = await providerFetch(url);
       if (res.status === 404) return page === 0 ? null : jobs;
       if (!res.ok) {
         console.error(`[smartrecruiters:${slug}] HTTP ${res.status} on page ${page}`);

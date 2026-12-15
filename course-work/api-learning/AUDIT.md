@@ -53,9 +53,32 @@ All fixes marked as done were confirmed in place:
 - Decide whether to rewrite the commit author email to a GitHub noreply address before going public.
 
 
+## Round 3 – code quality and README review
+
+- **Date:** 2026-12-15
+- **Tool:** Claude Code (Anthropic), working on the branch `feature/audit-round-3`. Unlike rounds 1 and 2, this round also fixed the findings, so the agent was allowed to edit files and run project code. Every fix is a separate commit, merged via pull request.
+- **What was done:**
+  - the code was read file by file for structure, duplication, error handling, naming and test coverage
+  - the README setup was followed literally on a fresh clone
+  - the full Git history of all branches was scanned again for secrets and personal data
+  - every screenshot was opened and checked for personal data
+- **Privacy re-check:** no secrets and no personal data in tracked files, screenshots (demo accounts only, metadata empty) or history. All commits in all branches use the GitHub noreply address, so the author-email decision from round 2 is resolved.
+
+**What is good / clean**
+- Course content is plain data ([`js/lessons.js`](js/lessons.js)), separate from the app logic ([`js/app.js`](js/app.js)).
+- `innerHTML` is only used for the hand-written course content; all `localStorage` access is wrapped against blocked storage.
+- The live widget falls back to simulated responses, so the course also works offline.
+
+**Findings**
+
+| ID | Finding | Category | Decision | Fix |
+|---|---|---|---|---|
+| A3-1 | The README checklist did not link its proof (lesson ids, minutes, files). | Docs | Fix | Every item links its file; the 27 + 3 minutes come from the lesson data (`f2e0015`). |
+| A3-2 | There are no automated tests, and the code is an IIFE script rather than ES modules like the other projects. | Test coverage / consistency | Accepted | A static course page that is opened directly or served by `python3 -m http.server`; its logic is mostly rendering. Manually checked in the browser (screenshots in `docs/`). |
+
 ## Remaining limitations
 
 - **Old screenshot in history:** the uncropped start screenshot (browser profile name only) remains in the Git history until the history is rewritten.
 - **Not executed by the audit:** runtime behaviour was not run by the audit. The A4 fix was checked by reading the code and with a syntax check. There are no automated tests.
-- **Author email:** the commit author email (my personal address) is part of the Git metadata of the whole repository. Whether to rewrite it to a GitHub noreply address before publishing is a repo-wide decision I make before the repository goes public.
+- **Author email:** resolved. Every commit in every branch uses the GitHub noreply address (checked in round 3 with `git log --all`).
 - **Finding no issues does not prove the project is safe.**

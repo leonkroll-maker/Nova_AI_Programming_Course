@@ -15,16 +15,17 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
+from common import USER_AGENT
+
 BASE = "https://books.toscrape.com/catalogue/"
-USER_AGENT = "nova-course-scraper/0.1 (educational; +https://github.com/leonkroll-maker/Nova_AI_Programming_Course)"
 RATINGS = {"One": 1, "Two": 2, "Three": 3, "Four": 4, "Five": 5}
 
 
 def parse_listing(html: str, page_url: str) -> list[str]:
     """Product URLs of one listing page."""
     soup = BeautifulSoup(html, "html.parser")
-    return [urljoin(page_url, a["href"])
-            for a in soup.select("article.product_pod h3 a")]
+    return [urljoin(page_url, link["href"])
+            for link in soup.select("article.product_pod h3 a")]
 
 
 def parse_product(html: str, url: str) -> dict:
@@ -33,17 +34,17 @@ def parse_product(html: str, url: str) -> dict:
     title = soup.select_one("div.product_main h1").get_text(strip=True)
 
     price_text = soup.select_one("p.price_color").get_text(strip=True)
-    m = re.search(r"([£$€])\s*(\d+(?:\.\d+)?)", price_text)
-    if not m:
+    price_match = re.search(r"([£$€])\s*(\d+(?:\.\d+)?)", price_text)
+    if not price_match:
         raise ValueError(f"Could not parse price: {price_text!r}")
-    currency = {"£": "GBP", "$": "USD", "€": "EUR"}[m.group(1)]
+    currency = {"£": "GBP", "$": "USD", "€": "EUR"}[price_match.group(1)]
 
     avail = soup.select_one("p.availability").get_text(" ", strip=True)
     in_stock = avail.lower().startswith("in stock")
-    n = re.search(r"\((\d+) available\)", avail)
+    stock_match = re.search(r"\((\d+) available\)", avail)
 
-    rating_cls = next((c for c in soup.select_one("p.star-rating")["class"]
-                       if c in RATINGS), None)
+    rating_cls = next((cls for cls in soup.select_one("p.star-rating")["class"]
+                       if cls in RATINGS), None)
     if rating_cls is None:
         raise ValueError("Rating not found")
 
@@ -54,20 +55,20 @@ def parse_product(html: str, url: str) -> dict:
         "url": url,
         "title": title,
         "category": category,
-        "price": float(m.group(2)),
+        "price": float(price_match.group(2)),
         "currency": currency,
         "in_stock": in_stock,
-        "stock_count": int(n.group(1)) if n else None,
+        "stock_count": int(stock_match.group(1)) if stock_match else None,
         "rating": RATINGS[rating_cls],
         "scraped_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
 
 
 def fetch(session: requests.Session, url: str) -> str:
-    r = session.get(url, timeout=15)
-    r.raise_for_status()
-    r.encoding = "utf-8"  # Site sends no charset -> '£' would be garbled otherwise
-    return r.text
+    response = session.get(url, timeout=15)
+    response.raise_for_status()
+    response.encoding = "utf-8"  # Site sends no charset -> '£' would be garbled otherwise
+    return response.text
 
 
 def scrape(limit: int, delay: float) -> list[dict]:
@@ -95,11 +96,11 @@ def scrape(limit: int, delay: float) -> list[dict]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--limit", type=int, default=5)
-    ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
-    ap.add_argument("--out", default="-", help="output file (JSON) or - for stdout")
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
+    parser.add_argument("--out", default="-", help="output file (JSON) or - for stdout")
+    args = parser.parse_args()
 
     data = scrape(args.limit, args.delay)
     out = json.dumps(data, ensure_ascii=False, indent=2)

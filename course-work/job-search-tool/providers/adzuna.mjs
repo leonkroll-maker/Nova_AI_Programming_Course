@@ -1,4 +1,4 @@
-import { DEFAULT_HEADERS } from "../lib/http.mjs";
+import { providerFetch } from "../lib/http.mjs";
 import { htmlToText } from "../lib/html-text.mjs";
 
 // Adzuna requires a free app_id/app_key pair (developer.adzuna.com) and is
@@ -45,7 +45,7 @@ export async function searchJobs({ keywords, location, country } = {}) {
     if (location) url.searchParams.set("where", location);
 
     try {
-      const res = await fetch(url, { headers: DEFAULT_HEADERS });
+      const res = await providerFetch(url);
       if (!res.ok) {
         console.error(`[adzuna:${country}] HTTP ${res.status} on page ${page}`);
         break;
