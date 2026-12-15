@@ -19,7 +19,7 @@ My version of the [Momentum Dash](https://momentumdash.com) browser extension. F
 
 | Data | Source | How it is obtained |
 |---|---|---|
-| Quotes (50, with authors) | [`data/quotes.json`](data/quotes.json), bundled with the extension | Read locally with `fetch(chrome.runtime.getURL(...))`. No network request is made. |
+| Quotes (50, 38 of them with an author) | [`data/quotes.json`](data/quotes.json), bundled with the extension | Read locally with `fetch(chrome.runtime.getURL(...))`. No network request is made. |
 | Daily goal, Pomodoro sessions, ratings, optional "What distracted you?" note | The user | Typed or clicked on the New Tab page. |
 | Custom background | The user | Image upload on the Options page, resized to 1920 px in the browser. |
 | GitHub top task + streak (optional) | GitHub REST and GraphQL API | `fetch` with the user's own token, cached for 10 min. No token means no request. |
@@ -96,7 +96,7 @@ node --test test/        # 23 tests
 ### Requirements checklist
 
 - [x] New tab override with gradient background, greeting, 24h clock (`newtab.js`)
-- [x] 50 motivational quotes with authors, changing every full hour, also in an open tab (`data/quotes.json`, `quoteIndex` in `js/dates.js`, `test/dates-quotes.test.js`)
+- [x] 50 motivational quotes (38 with an author), changing every full hour, also in an open tab (`data/quotes.json`, `quoteIndex` in `js/dates.js`, `test/dates-quotes.test.js`)
 - [x] If-Then daily goal saved per local day, Done checkbox, yesterday's goal, multi-tab sync (`js/intentions.js`)
 - [x] Pomodoro 25/5 that survives tab close, service-worker alarms and badge (`js/pomodoro-engine.js`, `background.js`, `test/pomodoro-engine.test.js`)
 - [x] Session rating modal and weekly SVG charts (`js/pomodoro.js`, `js/pomodoro-chart.js`)
@@ -168,7 +168,7 @@ Until the placeholder is replaced, the Calendar widget shows "Not connected" and
 
 - **Skip** ends the current phase directly via `finishPhase` instead of backdating `phaseStartedAt`.
 - **Greeting** refreshes with the clock (every 30 s), so it changes at noon / 18:00.
-- **Quote** rotates every full local hour (instead of daily) from a 50-quote list with authors, using the local time zone like the goal date key. The original 12 quotes keep no author because their attribution is unreliable.
+- **Quote** rotates every full local hour (instead of daily) from a 50-quote list (38 with an author), using the local time zone like the goal date key. The original 12 quotes keep no author because their attribution is unreliable.
 - **Options page** links to the Google Cloud Console instead of a non-resolvable `README.md`.
 
 ### Known limitations (kept as specified)

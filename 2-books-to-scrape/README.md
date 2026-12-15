@@ -88,7 +88,7 @@ python -m unittest discover -s tests -v              # 10 tests for the HTML/JSO
 ```
 
 **Full pipeline with a database:**
-1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor.
+1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) once in its SQL editor (on an empty project: it creates the tables and policies and fails if they already exist).
 2. Run `cp .env.example .env`, then fill in:
    - `IGNAV_API_KEY`
    - `SUPABASE_URL`
@@ -124,6 +124,7 @@ Regenerate the full airline list used as proof: `python scraper/scrape_gru_airli
 - Prices are in USD.
 - The Wikipedia table is community-edited and shows which airlines serve a route, not fares.
 - Collection runs manually. There is no scheduler.
+- The default date window (`--start 2027-01-10 --end 2027-01-20`) is in the past after January 2027; pass `--start` and `--end` to track another window.
 - The dashboard is fixed to the route MUC → GRU. Other `--origin` / `--destination` values are stored but not shown.
 - Republishing sample fares from the Ignav API in `docs/` was not checked against Ignav's terms of use.
 - Live data needs your own Supabase project and Ignav key.
@@ -133,7 +134,7 @@ Regenerate the full airline list used as proof: `python scraper/scrape_gru_airli
 - **Libraries:** `requests`, `beautifulsoup4`, [Chart.js](https://www.chartjs.org) (CDN, dashboard).
 - **Data:**
   - Fares: Ignav API.
-  - Airline and route data © Wikipedia contributors, CC BY-SA 4.0.
+  - Airline and route data © Wikipedia contributors, CC BY-SA 4.0. The files with this data (`docs/airline_routes_full.json`, `docs/sample_airline_routes.json`, `tests/fixtures/gru_airlines.html`) stay under CC BY-SA 4.0 and are not covered by the repository's MIT License.
   - books.toscrape.com is a public practice site.
 
 ---

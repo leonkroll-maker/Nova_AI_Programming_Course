@@ -26,7 +26,7 @@ Sanitized record of the publication audit required by the submission guidelines.
 | A2 | A `TODO-REVIEW` marker is in the Learning section. | Confirmed | **Accepted, author action** | Done: the Learning section was rewritten from my own answers and the marker removed. |
 | A3 | The start screenshot showed the browser profile name and toolbar. | Confirmed (personal data, low) | Fix | Cropped to the page (`8a6bf2e`). |
 | A4 | Offline PUT/PATCH with invalid JSON threw an uncaught error and froze the Send button. | Confirmed (bug) | Fix | try/catch, returns 400 like POST (`8a6bf2e`). |
-| A5 | The commit author email becomes public. | Possible concern | Fix | MIT `LICENSE` added at the repo root. |
+| A5 | The commit author email becomes public. | Possible concern | Fix | All commits were rewritten to the GitHub noreply address (see Round 3 and Remaining limitations). |
 | A6 | There is no LICENSE file. | Recommendation | Fix | MIT `LICENSE` added at the repo root. |
 | A7 | The rights to republish `docs/knowledge_base.md` (course notes) are unclear. | Possible concern | Accepted | The file only contains general API concepts, no secrets or personal data. It is kept. |
 | A8–A11 | README wording: "always works" was overstated; fallback triggers; reset button; privacy note on the third-party API. | Recommendation | Fix | README updated (`8a6bf2e`). |
