@@ -137,16 +137,15 @@
       const hasBody = ["POST", "PUT", "PATCH"].includes(m);
       const started = performance.now();
       let status, headers = {}, data, simulated = false;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 6000);
       try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 6000);
         const res = await fetch(BASE + p, {
           method: m,
           headers: hasBody ? { "Content-Type": "application/json; charset=UTF-8" } : {},
           body: hasBody ? body.value : undefined,
           signal: ctrl.signal
         });
-        clearTimeout(timer);
         status = res.status;
         ["content-type", "cache-control", "x-ratelimit-limit", "x-ratelimit-remaining"].forEach((h) => {
           const v = res.headers.get(h);
@@ -159,6 +158,8 @@
         const r = simulate(m, p, body.value);
         status = r.status; data = r.data;
         headers = { "content-type": "application/json (simulated)" };
+      } finally {
+        clearTimeout(timer);
       }
       const ms = Math.round(performance.now() - started);
       const cls = "s" + String(status)[0];
@@ -236,6 +237,7 @@
         result.replaceChildren(
           el("div", { class: "score" }, [`${correct} / ${n}`]),
           el("p", {}, [correct >= 8 ? "Excellent. You know your API basics." : correct >= 6 ? "Good job. Review the lessons for the questions you missed." : "Worth another pass through the lessons. You can retake the quiz any time."]),
+          el("button", { class: "btn secondary", onclick: render }, ["Retake quiz"]),
           el("button", { class: "btn", onclick: () => go("end") }, ["See key takeaways →"])
         );
       }
